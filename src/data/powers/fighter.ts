@@ -129,7 +129,10 @@ const reaping_strike: IRPower = {
 
 const tide_of_iron: IRPower = {
     name: "Tide of Iron",
-    description: "You punctuate your scything attacks with wicked jabs and small cutting blows that slip through your enemy's defenses.",
+    class: "Fighter",
+    level: 1,
+    description: "After each swing, you use your shield to shove your foe backward, then you surge ahead.",
+    keywords: ["Martial", "Weapon"],
     type: {
         action: "standard",
         cooldown: "at-will",
@@ -140,10 +143,13 @@ const tide_of_iron: IRPower = {
     ],
     targeting: {
         targeting_type: "melee_weapon",
-        target_type: "enemy",
+        target_type: "creature",
         amount: 1
     },
-    damage: '$add({1W},$attr_mod(owner, "str"))',
+    damage: {
+        lvl_1: '$add({1W},$attr_mod(owner, "str"))',
+        lvl_21: '$add({2W},$attr_mod(owner, "str"))',
+    },
     roll: {
         attack: "str",
         defense: "ac",
@@ -154,58 +160,64 @@ const tide_of_iron: IRPower = {
                 target_label: "primary_target"
             },
             {
-                type: INSTRUCTION_TYPE.OPTIONS,
-                options: [
+                type: IR_INSTRUCTION_TYPE.CONDITION,
+                condition: `$is_greater_or_equal($add($size(owner),1),$size(primary_target))`,
+                instructions_true: [
                     {
-                        text: "Push",
-                        instructions: [
+                        type: INSTRUCTION_TYPE.OPTIONS,
+                        options: [
                             {
-                                type: INSTRUCTION_TYPE.SAVE_VARIABLE,
-                                value: "$position(primary_target)",
-                                label: "primary_target_original_position"
-                            },
-                            {
-                                type: "push",
-                                amount: 1,
-                                target_label: "primary_target"
-                            },
-                            {
-                                type: IR_INSTRUCTION_TYPE.CONDITION,
-                                condition: "$not_equals($position(primary_target),primary_target_original_position)",
-                                instructions_true: [
+                                text: "Push",
+                                instructions: [
                                     {
-                                        type: INSTRUCTION_TYPE.OPTIONS,
-                                        options: [
+                                        type: INSTRUCTION_TYPE.SAVE_VARIABLE,
+                                        value: "$position(primary_target)",
+                                        label: "primary_target_original_position"
+                                    },
+                                    {
+                                        type: "push",
+                                        amount: 1,
+                                        target_label: "primary_target"
+                                    },
+                                    {
+                                        type: IR_INSTRUCTION_TYPE.CONDITION,
+                                        condition: "$not_equals($position(primary_target),primary_target_original_position)",
+                                        instructions_true: [
                                             {
-                                                text: "Follow",
-                                                instructions: [
+                                                type: INSTRUCTION_TYPE.OPTIONS,
+                                                options: [
                                                     {
-                                                        type: INSTRUCTION_TYPE.SELECT_TARGET,
-                                                        targeting_type: "movement",
-                                                        distance: 1,
-                                                        destination_requirement: "primary_target_original_position",
-                                                        target_label: "path_to_follow"
+                                                        text: "Follow",
+                                                        instructions: [
+                                                            {
+                                                                type: INSTRUCTION_TYPE.SELECT_TARGET,
+                                                                targeting_type: "movement",
+                                                                distance: 1,
+                                                                destination_requirement: "primary_target_original_position",
+                                                                target_label: "path_to_follow"
+                                                            },
+                                                            {
+                                                                type: INSTRUCTION_TYPE.SHIFT,
+                                                                target_label: "owner",
+                                                                destination_label: "path_to_follow"
+                                                            }
+                                                        ]
                                                     },
                                                     {
-                                                        type: INSTRUCTION_TYPE.SHIFT,
-                                                        target_label: "owner",
-                                                        destination_label: "path_to_follow"
+                                                        text: "Don't Follow",
+                                                        instructions: []
                                                     }
                                                 ]
                                             },
-                                            {
-                                                text: "Don't Follow",
-                                                instructions: []
-                                            }
                                         ]
                                     },
                                 ]
                             },
-                        ]
-                    },
-                    {
-                        text: "Don't Push",
-                        instructions: []
+                            {
+                                text: "Don't Push",
+                                instructions: []
+                            }
+                        ],
                     }
                 ],
             }
@@ -290,75 +302,6 @@ const crushing_surge: IRPower = {
     },
 }
 
-//TODO NEXT deduplicate tide of iron
-const tide_of_iron_true = {
-    name: "Tide of Iron",
-    description: "You punctuate your scything attacks with wicked jabs and small cutting blows that slip through your enemy's defenses.",
-    type: {
-        action: "standard",
-        cooldown: "at-will",
-        attack: true,
-    },
-    prerequisites: [
-        `$equipped(owner,"shield")`
-    ],
-    targeting: {
-        type: "melee_weapon",
-        target_type: "enemy",
-        amount: 1
-    },
-    damage: '$add({1W},$attr_mod(owner, "str"))',
-    roll: {
-        attack: "str",
-        defense: "ac",
-        hit: [
-            {
-                type: INSTRUCTION_TYPE.APPLY_DAMAGE,
-                value: "primary_damage",
-                target_label: "primary_target"
-            },
-            {
-                type: IR_INSTRUCTION_TYPE.CONDITION,
-                condition: '$is_greater_or_equal($add($size(owner),1),$size(target))',
-                instructions_true: [
-                    {
-                        type: "question_yes_no",
-                        question: "Push?",
-                        instructions_true: [
-                            {
-                                type: INSTRUCTION_TYPE.SAVE_VARIABLE,
-                                value: "$position(primary_target)",
-                                label: "primary_target_original_position"
-                            },
-                            {
-                                type: "push",
-                                amount: 1,
-                                target_label: "primary_target"
-                            },
-                            {
-                                type: IR_INSTRUCTION_TYPE.CONDITION,
-                                condition: "$and($not_equals($position(primary_target),primary_target_last_position),$equals($movement_distance($position(owner),primary_target_last_position),1))",
-                                instructions_true: [
-                                    {
-                                        type: "question_yes_no",
-                                        question: "Follow?",
-                                        instructions_true: [
-                                            {
-                                                type: INSTRUCTION_TYPE.SHIFT,
-                                                target_label: "owner",
-                                                destination_label: "primary_target_last_position"
-                                            }
-                                        ]
-                                    },
-                                ]
-                            },
-                        ]
-                    }
-                ]
-            },
-        ],
-    },
-}
 
 export const FIGHTER_POWERS = [
     sure_strike,
