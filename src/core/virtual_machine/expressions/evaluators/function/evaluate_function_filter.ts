@@ -1,3 +1,4 @@
+import {cast_boolean} from "core/game_state/GameQueries";
 import type {ExprPositions} from "core/virtual_machine/expressions/types";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
@@ -15,7 +16,7 @@ export const evaluate_function_filter = ({node, game_state, game_queries}: Evalu
 
     for (const position of positions) {
         vm_state.set_variable(variable_name, {type: "positions", value: [position]})
-        if (game_queries.evaluate_boolean(game_queries.evaluate(condition)))
+        if (cast_boolean(game_queries.evaluate(condition)))
             filtered.push(position)
     }
 

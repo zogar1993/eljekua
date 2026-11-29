@@ -1,4 +1,4 @@
-import {cast_creatures} from "core/game_state/GameQueries";
+import {cast_boolean, cast_creatures} from "core/game_state/GameQueries";
 import type {ExprCreatures} from "core/virtual_machine/expressions/types";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
@@ -15,7 +15,7 @@ export const evaluate_function_filter_creatures = ({node, game_state, game_queri
 
     for (const creature of creatures) {
         vm_state.set_variable(SYSTEM_KEYWORD.FILTER_CREATURE, {type: "creatures", value: [creature]})
-        if (game_queries.evaluate_boolean(game_queries.evaluate(condition)))
+        if (cast_boolean(game_queries.evaluate(condition)))
             filtered.push(creature)
     }
 

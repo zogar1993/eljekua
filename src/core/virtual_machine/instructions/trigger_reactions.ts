@@ -1,4 +1,4 @@
-import {cast_creatures, type GameQueries} from "core/game_state/GameQueries";
+import {cast_boolean, cast_creatures, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import {type Creature, has_creature_action_available} from "core/battlegrid/creatures/Creature";
 import type {Power, TriggerInterception, TriggerTiming} from "core/expressions/parser/transform_power_ir_into_vm_representation";
@@ -43,7 +43,7 @@ export const get_potential_triggers = ({
                 if (power.trigger.type !== timing) return false
                 if (!can_use_power_on_own_turn(power) && creature === current_turn_creature) return false
                 if (!has_creature_action_available({creature, action: power.type.action})) return false
-                return power.trigger.conditions.every(condition => game_queries.evaluate_boolean(condition))
+                return power.trigger.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))
             })
             return {creature, powers}
         })

@@ -32,8 +32,6 @@ export const create_game_queries = ({game_state}: {
             cast_numbers_resolved(resolve_expr(input)),
         evaluate_number: (input: AstNode | Expr): number =>
             cast_number(resolve_expr(input)),
-        evaluate_boolean: (input: AstNode | Expr): boolean =>
-            cast_boolean(resolve_expr(input)),
         evaluate_string: (input: AstNode | Expr): string =>
             cast_string(resolve_expr(input)),
         evaluate_power: (input: AstNode | Expr): Power =>
@@ -113,7 +111,7 @@ const cast_number = (expr: Expr): number => {
     return throw_could_not_cast({expr, to: "number_resolved"})
 }
 
-const cast_boolean = (expr: Expr): boolean => {
+export const cast_boolean = (expr: Expr): boolean => {
     if (expr.type === "boolean") return expr.value
     return throw_could_not_cast({expr, to: "boolean"})
 }

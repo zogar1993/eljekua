@@ -1,3 +1,4 @@
+import {cast_boolean} from "core/game_state/GameQueries";
 import {add_creature_status} from "core/battlegrid/creatures/Creature";
 import {
     create_expression_test_context,
@@ -14,7 +15,7 @@ const evaluate_has_combat_advantage = (
     game_queries: ReturnType<typeof create_expression_test_context>["game_queries"],
     attacker_id: number,
     defender_id: number,
-) => game_queries.evaluate_boolean(evaluate_expression(
+) => cast_boolean(evaluate_expression(
     `$has_combat_advantage($creature_by_id(${attacker_id}), $creature_by_id(${defender_id}))`,
 ))
 

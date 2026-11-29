@@ -1,4 +1,4 @@
-import {cast_creature, cast_creatures} from "core/game_state/GameQueries";
+import {cast_boolean, cast_creature, cast_creatures} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionAssessAttackHitStatus} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
@@ -37,7 +37,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
 
             game_state.vm_state.set_variables(rule.variables)
 
-            if (rule.conditions.every(condition => game_queries.evaluate_boolean(condition)))
+            if (rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition))))
                 attack_parts.push(rule.value)
         }
 

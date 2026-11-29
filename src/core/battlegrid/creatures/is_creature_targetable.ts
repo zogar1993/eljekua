@@ -1,4 +1,4 @@
-import type {GameQueries} from "core/game_state/GameQueries";
+import {cast_boolean, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import {are_creatures_allied} from "core/battlegrid/creatures/are_creatures_allied";
@@ -24,7 +24,7 @@ export const is_creature_targetable = ({creature, attacker, game_queries, game_s
         vm_state.set_variable(SYSTEM_KEYWORD.TRIGGER_OWNER, {type: "creatures", value: [creature]})
         vm_state.set_variable(SYSTEM_KEYWORD.TARGETS, {type: "creatures", value: targets})
 
-        const targetable = game_queries.evaluate_boolean(rule.targetable_when)
+        const targetable = cast_boolean(game_queries.evaluate(rule.targetable_when))
 
         if (!targetable)
             return false

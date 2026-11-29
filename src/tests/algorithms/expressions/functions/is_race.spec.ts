@@ -1,3 +1,4 @@
+import {cast_boolean} from "core/game_state/GameQueries";
 import {create_expression_test_context} from "tests/utils/create_expression_test_context";
 
 describe("$is_race", () => {
@@ -5,7 +6,7 @@ describe("$is_race", () => {
         const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
         const kobold = create_test_creature({name: "kobold", race: "kobold"})
 
-        expect(game_queries.evaluate_boolean(evaluate_expression(
+        expect(cast_boolean(evaluate_expression(
             `$is_race($creature_by_id(${kobold.id}), "kobold")`,
         ))).toBe(true)
     })
@@ -14,7 +15,7 @@ describe("$is_race", () => {
         const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
         const kobold = create_test_creature({name: "kobold", race: "kobold"})
 
-        expect(game_queries.evaluate_boolean(evaluate_expression(
+        expect(cast_boolean(evaluate_expression(
             `$is_race($creature_by_id(${kobold.id}), "human")`,
         ))).toBe(false)
     })
@@ -23,7 +24,7 @@ describe("$is_race", () => {
         const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
         const unknown = create_test_creature({name: "unknown", race: null})
 
-        expect(game_queries.evaluate_boolean(evaluate_expression(
+        expect(cast_boolean(evaluate_expression(
             `$is_race($creature_by_id(${unknown.id}), "kobold")`,
         ))).toBe(false)
     })
