@@ -1,12 +1,7 @@
 import {cast_creatures, cast_number_resolved_expr, type GameQueries} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
-import {
-    add_creature_status,
-    type Creature,
-    type CreatureRule,
-    type CreatureRuleScope,
-    type StatusDuration,
-} from "core/battlegrid/creatures/Creature";
+import {add_creature_status, type Creature, type StatusDuration} from "core/battlegrid/creatures/Creature";
+import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
 import type {InstructionApplyStatus} from "core/virtual_machine/instructions/instructions";
 import type {VMState} from "core/virtual_machine/VMState";
 import {assert_unreachable} from "stdlib/assert";

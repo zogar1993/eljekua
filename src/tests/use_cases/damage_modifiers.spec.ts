@@ -2,8 +2,8 @@ import {
     Power,
     transform_power_ir_into_vm_representation
 } from "core/expressions/parser/transform_power_ir_into_vm_representation";
-import type {CreatureRule} from "core/battlegrid/creatures/Creature";
-import {create_gain_resistance_rule, create_gain_vulnerability_rule} from "core/battlegrid/creatures/Creature";
+import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
+import {create_gain_resistance_rule, create_gain_vulnerability_rule} from "tests/utils/creature_rule_test_helpers";
 import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";

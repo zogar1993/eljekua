@@ -9,7 +9,7 @@ import {
     subtract_numbers_resolved,
 } from "core/virtual_machine/expressions/number_utils";
 import type {Creature} from "core/battlegrid/creatures/Creature";
-import {creature_rule_applies_to_damage_type} from "core/battlegrid/creatures/Creature";
+import {creature_rule_applies_to_damage_type} from "core/battlegrid/creatures/creature_rule";
 import {evaluate_creature_rule_conditions} from "core/battlegrid/creatures/evaluate_creature_rule_conditions";
 import type {InstructionApplyDamage} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";

@@ -6,25 +6,6 @@ import {remove_from_array_by_index} from "stdlib/array";
 import {assert_unreachable} from "stdlib/assert";
 import {BASIC_ATTACK_ACTIONS, BASIC_MOVEMENT_ACTIONS} from "data/powers/basic";
 
-//TODO wft this exports
-export type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
-export type {
-    CreatureRuleScope,
-    CreatureRuleGrantCombatAdvantage,
-    CreatureRuleGainResistance,
-    CreatureRuleGainVulnerability,
-    CreatureRuleGainAttackBonus,
-    CreatureRuleGainDefenseBonus,
-    CreatureRuleSlowed,
-    CreatureRuleRestrictTargeting,
-    CreatureRuleDamageModifier,
-} from "core/battlegrid/creatures/creature_rule";
-export {
-    create_gain_resistance_rule,
-    create_gain_vulnerability_rule,
-    creature_rule_applies_to_damage_type,
-} from "core/battlegrid/creatures/creature_rule";
-
 export type Status = {
     durations: Array<StatusDuration>
     rule: CreatureRule
