@@ -1,3 +1,4 @@
+import {cast_attack_rolls} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {
     Instruction,
@@ -16,7 +17,7 @@ export const interpret_attack_roll_consequence = ({
                                                       game_queries,
                                                   }: InterpretInstructionProps<InstructionAttackRollConsequence>) => {
     const {vm_state} = game_state
-    const attack_rolls = game_queries.evaluate_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
+    const attack_rolls = cast_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
     const entries = [...attack_rolls.entries()]
 
     const new_instructions: Array<Instruction> = []

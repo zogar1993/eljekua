@@ -1,4 +1,4 @@
-import {cast_creature} from "core/game_state/GameQueries";
+import {cast_creature, cast_attack_rolls} from "core/game_state/GameQueries";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
@@ -14,7 +14,7 @@ export const interpret_set_hit_status = ({
     const target = cast_creature(vm_state.get_variable(instruction.target_label))
 
     const attack_rolls: Map<Creature, HitStatus> = vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS) ?
-         game_queries.evaluate_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS)) :
+         cast_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS)) :
          new Map()
 
     attack_rolls.set(target, instruction.status)

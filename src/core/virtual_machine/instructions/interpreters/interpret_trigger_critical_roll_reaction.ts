@@ -1,4 +1,4 @@
-import {cast_creature} from "core/game_state/GameQueries";
+import {cast_creature, cast_attack_rolls} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionTriggerCriticalRollReaction} from "core/virtual_machine/instructions/instructions";
 import {
@@ -13,7 +13,7 @@ export const interpret_trigger_critical_roll_reaction = ({
                                                              game_state,
                                                              game_queries,
                                                          }: InterpretInstructionProps<InstructionTriggerCriticalRollReaction>) => {
-    const attack_rolls = game_queries.evaluate_attack_rolls(game_state.vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
+    const attack_rolls = cast_attack_rolls(game_state.vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
     const has_critical_hit = [...attack_rolls.values()].some(hit_status => hit_status === HIT_STATUS.CRIT)
 
     if (!has_critical_hit) return

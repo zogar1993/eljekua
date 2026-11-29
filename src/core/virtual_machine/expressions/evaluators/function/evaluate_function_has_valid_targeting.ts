@@ -1,3 +1,4 @@
+import {cast_power} from "core/game_state/GameQueries";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import type {ExprBoolean} from "core/virtual_machine/expressions/types";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
@@ -9,7 +10,7 @@ export const evaluate_function_has_valid_targeting = ({node, game_state, game_qu
     assert_parameters_amount_equals(node, 1)
     const {vm_state, battle_grid} = game_state
     const power_name = AST_NODE.as_keyword(node.parameters[0]).value
-    const power = game_queries.evaluate_power(vm_state.get_variable(power_name))
+    const power = cast_power(vm_state.get_variable(power_name))
 
     const targeting_instruction = power.instructions.find(instruction => instruction.type === INSTRUCTION_TYPE.SELECT_TARGET)
 

@@ -1,4 +1,4 @@
-import {cast_creature} from "core/game_state/GameQueries";
+import {cast_creature, cast_string} from "core/game_state/GameQueries";
 import {has_creature_equipped} from "core/battlegrid/creatures/Creature";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import type {ExprBoolean} from "core/virtual_machine/expressions/types";
@@ -10,7 +10,7 @@ export const evaluate_function_equipped = ({node, game_state, game_queries}: Eva
     const creature_expr = game_queries.evaluate(AST_NODE.as_keyword(node.parameters[0]))
     const creature = cast_creature(creature_expr)
     const text_expr = game_queries.evaluate(AST_NODE.as_string(node.parameters[1]))
-    const text = game_queries.evaluate_string(text_expr)
+    const text = cast_string(text_expr)
 
     return {
         type: "boolean",

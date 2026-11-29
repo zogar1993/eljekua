@@ -1,4 +1,4 @@
-import {cast_boolean, cast_creature, cast_creatures, cast_number_resolved_expr} from "core/game_state/GameQueries";
+import {cast_boolean, cast_creature, cast_creatures, cast_number_resolved_expr, cast_power, cast_attack_d20_rolls} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionAssessAttackHitStatus} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
@@ -14,10 +14,10 @@ import {assert_is_not_undefined} from "stdlib/assert";
 export const interpret_assess_attack_hit_status = (props: InterpretInstructionProps<InstructionAssessAttackHitStatus>) => {
     const {instruction, game_state, game_queries, game_events} = props
     const {vm_state, battle_grid} = game_state
-    const d20_rolls = game_queries.evaluate_attack_d20_rolls(vm_state.get_variable(SYSTEM_KEYWORD.ATTACK_D20_ROLLS))
+    const d20_rolls = cast_attack_d20_rolls(vm_state.get_variable(SYSTEM_KEYWORD.ATTACK_D20_ROLLS))
     const attacker = cast_creature(vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
     const defenders = cast_creatures(vm_state.get_variable(instruction.defender_label))
-    const power_name = game_queries.evaluate_power(vm_state.get_variable(SYSTEM_KEYWORD.CURRENT_POWER)).name
+    const power_name = cast_power(vm_state.get_variable(SYSTEM_KEYWORD.CURRENT_POWER)).name
 
     const roll_results = new Map<Creature, HitStatus>()
 

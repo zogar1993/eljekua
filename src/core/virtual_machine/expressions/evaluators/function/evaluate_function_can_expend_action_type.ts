@@ -1,4 +1,4 @@
-import {cast_creature} from "core/game_state/GameQueries";
+import {cast_creature, cast_string} from "core/game_state/GameQueries";
 import {has_creature_action_available} from "core/battlegrid/creatures/Creature";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import type {ExprBoolean} from "core/virtual_machine/expressions/types";
@@ -9,7 +9,7 @@ export const evaluate_function_can_expend_action_type = ({node, game_state, game
     assert_parameters_amount_equals(node, 2)
 
     const creature = cast_creature(game_queries.evaluate(node.parameters[0]))
-    const action_type = game_queries.evaluate_string(game_queries.evaluate(node.parameters[1]))
+    const action_type = cast_string(game_queries.evaluate(node.parameters[1]))
     assert_is_action_type(action_type)
 
     return {

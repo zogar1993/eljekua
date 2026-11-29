@@ -1,3 +1,4 @@
+import {cast_power} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionExecutePower} from "core/virtual_machine/instructions/instructions";
 import type {Expr} from "core/virtual_machine/expressions/types";
@@ -9,7 +10,7 @@ export const interpret_execute_power = ({
                                             game_queries,
                                         }: InterpretInstructionProps<InstructionExecutePower>) => {
     const {vm_state} = game_state
-    const power = game_queries.evaluate_power(vm_state.get_variable(instruction.power_label))
+    const power = cast_power(vm_state.get_variable(instruction.power_label))
 
     const initialization = instruction.initialization ?? []
     const variables: Record<string, Expr> = {}

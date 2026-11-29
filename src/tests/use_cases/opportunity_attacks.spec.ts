@@ -1,4 +1,4 @@
-import {cast_creature} from "core/game_state/GameQueries";
+import {cast_creature, cast_power} from "core/game_state/GameQueries";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import type {AttackLogEntry} from "tests/utils/creature_test_helpers";
 import {create_creature_test_helpers} from "tests/utils/creature_test_helpers";
@@ -12,7 +12,7 @@ const attack_log: Array<AttackLogEntry> = []
 
 game_events.on_creature_missed.add_handler((creature) => {
     const attacker = cast_creature(vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
-    const power_name = game_queries.evaluate_power(vm_state.get_variable(SYSTEM_KEYWORD.CURRENT_POWER)).name
+    const power_name = cast_power(vm_state.get_variable(SYSTEM_KEYWORD.CURRENT_POWER)).name
     attack_log.push({attacker: attacker.data.name, target: creature.data.name, power_name})
 })
 

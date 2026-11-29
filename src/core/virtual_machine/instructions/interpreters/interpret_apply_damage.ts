@@ -1,4 +1,4 @@
-import {cast_creature, cast_number_expr} from "core/game_state/GameQueries";
+import {cast_creature, cast_number_expr, cast_attack_rolls} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {
@@ -29,7 +29,7 @@ export const interpret_apply_damage = ({
 
     const target = cast_creature(vm_state.get_variable(instruction.target_label))
 
-    const hit_status = game_queries.evaluate_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
+    const hit_status = cast_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
     const hit_status_value = hit_status.get(target)
 
     //TODO reevaluate hit status. If an attack misses and does damage to adjacent units on miss, it shouldnt hit.
