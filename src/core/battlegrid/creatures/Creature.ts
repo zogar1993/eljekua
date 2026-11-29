@@ -6,6 +6,7 @@ import {remove_from_array_by_index} from "stdlib/remove_from_array_by_index";
 import {assert_unreachable} from "stdlib/assert";
 import {BASIC_ATTACK_ACTIONS, BASIC_MOVEMENT_ACTIONS} from "data/powers/basic";
 
+//TODO wft this exports
 export type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
 export type {
     CreatureRuleGrantCombatAdvantage,

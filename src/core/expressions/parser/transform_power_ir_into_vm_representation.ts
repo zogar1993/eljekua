@@ -427,13 +427,17 @@ const transform_apply_status_ir = (ir: IRInstructionApplyStatus): InstructionApp
                 )),
             }
         }
-        case "gain_resistance":
+        case "gain_resistance": {
+            const conditions = status.conditions?.map(condition => to_ast(condition)) ?? []
             return {
                 type: "gain_resistance",
-                against_creatures: status.against_creatures ? to_ast(status.against_creatures) : null,
+                conditions: conditions.map(condition => rename_ast_keywords(condition,
+                    (key) => SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`,
+                )),
                 against_damage_types: status.against_damage_types ? status.against_damage_types : null,
-                value: to_ast(status.value)
+                value: to_ast(status.value),
             }
+        }
         case "gain_vulnerability":
             if (status.against_damage_types) assert_is_not_empty(status.against_damage_types)
             return {

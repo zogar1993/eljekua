@@ -1,4 +1,4 @@
-import {cast_creature, cast_number_expr, cast_attack_rolls} from "core/game_state/GameQueries";
+import {cast_boolean, cast_creature, cast_number_expr, cast_attack_rolls} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {
@@ -15,6 +15,9 @@ import {
 } from "core/battlegrid/creatures/Creature";
 import type {InstructionApplyDamage} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
+import type {GameQueries} from "core/game_state/GameQueries";
+import type {VMState} from "core/virtual_machine/VMState";
+import type {CreatureRuleGainResistance} from "core/battlegrid/creatures/creature_rule";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {subtract_damage_from_creature} from "core/battlegrid/creatures/temporary_hit_points";
 
@@ -37,7 +40,13 @@ export const interpret_apply_damage = ({
 
     let damage = resolve_number(cast_number_expr(game_queries.evaluate(instruction.value)))
 
-    const modifier = get_damage_modifier({creature: target, damage_types: instruction.damage_types, attacker})
+    const modifier = get_damage_modifier({
+        creature: target,
+        damage_types: instruction.damage_types,
+        attacker,
+        game_queries,
+        vm_state,
+    })
 
     damage = add_numbers_resolved([damage, modifier])
 
@@ -58,12 +67,20 @@ const apply_half_damage = (number: ExprNumberResolved): ExprNumberResolved => ({
 
 const effect_applies_to_damage_type = creature_rule_applies_to_damage_type
 
-function get_modifier_for_damage_type({creature, attacker, damage_type}: {
+function get_modifier_for_damage_type({creature, attacker, damage_type, game_queries, vm_state}: {
     creature: Creature,
     attacker: Creature,
     damage_type: string | null
+    game_queries: GameQueries
+    vm_state: VMState
 }) {
-    const type_resistances = get_creature_resistances({defender: creature, attacker, damage_type})
+    const type_resistances = get_creature_resistances({
+        defender: creature,
+        attacker,
+        damage_type,
+        game_queries,
+        vm_state,
+    })
     const type_vulnerabilities = get_creature_vulnerabilities({defender: creature, attacker, damage_type})
 
     if (type_resistances.length === 0) {
@@ -83,25 +100,58 @@ function get_modifier_for_damage_type({creature, attacker, damage_type}: {
 const get_damage_modifier = ({
                                  creature,
                                  damage_types,
-                                 attacker
+                                 attacker,
+                                 game_queries,
+                                 vm_state,
                              }: {
     attacker: Creature
     creature: Creature
     damage_types: Array<string>
+    game_queries: GameQueries
+    vm_state: VMState
 }): ExprNumberResolved => {
     if (damage_types.length === 0)
-        return get_modifier_for_damage_type({creature, attacker, damage_type: null})
+        return get_modifier_for_damage_type({creature, attacker, damage_type: null, game_queries, vm_state})
 
     if (damage_types.length === 1)
-        return get_modifier_for_damage_type({creature, attacker, damage_type: damage_types[0]})
+        return get_modifier_for_damage_type({creature, attacker, damage_type: damage_types[0], game_queries, vm_state})
 
-    const modifiers = damage_types.map((damage_type) => get_modifier_for_damage_type({creature, attacker, damage_type}))
+    const modifiers = damage_types.map((damage_type) => get_modifier_for_damage_type({
+        creature,
+        attacker,
+        damage_type,
+        game_queries,
+        vm_state,
+    }))
     return max_number_resolved(modifiers)
 }
 
 export const BASE_RESISTANCE: ExprNumberResolved = {type: "number_resolved", description: "base resistance", value: 0}
 
-const get_creature_resistances = ({defender, attacker, damage_type}: {defender: Creature, attacker: Creature, damage_type: string | null}) => {
+const gain_resistance_applies_to_attacker = (
+    rule: CreatureRuleGainResistance,
+    attacker: Creature,
+    game_queries: GameQueries,
+    vm_state: VMState,
+): boolean => {
+    vm_state.set_variables(rule.variables)
+    vm_state.set_variable(SYSTEM_KEYWORD.ATTACKER, {type: "creatures", value: [attacker]})
+    return rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))
+}
+
+const get_creature_resistances = ({
+    defender,
+    attacker,
+    damage_type,
+    game_queries,
+    vm_state,
+}: {
+    defender: Creature
+    attacker: Creature
+    damage_type: string | null
+    game_queries: GameQueries
+    vm_state: VMState
+}) => {
     const type_resistances: Array<ExprNumberResolved> = []
 
     for (const rule of defender.constant_rules) {
@@ -111,7 +161,8 @@ const get_creature_resistances = ({defender, attacker, damage_type}: {defender: 
 
     for (const {rule} of defender.statuses) {
         if (rule.type === "gain_resistance") {
-            if (creature_rule_applies_to_attacker({rule, attacker}) && effect_applies_to_damage_type(rule, damage_type))
+            if (gain_resistance_applies_to_attacker(rule, attacker, game_queries, vm_state)
+                && effect_applies_to_damage_type(rule, damage_type))
                 type_resistances.push(rule.value)
         }
     }

@@ -130,7 +130,7 @@ export type IRInstructionApplyStatus = {
     } | {
         type: "gain_resistance"
         value: number | string
-        against_creatures?: string,
+        conditions?: Array<string>
         against_damage_types?: Array<string>,
     } | {
         type: "gain_vulnerability"

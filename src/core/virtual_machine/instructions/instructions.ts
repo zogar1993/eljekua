@@ -188,7 +188,7 @@ export type InstructionApplyStatus = {
     } | {
         type: "gain_resistance"
         value: AstNode
-        against_creatures: AstNode | null,
+        conditions: Array<AstNode>
         against_damage_types: Array<string> | null
     } | {
         type: "gain_vulnerability"

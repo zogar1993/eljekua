@@ -36,11 +36,12 @@ export const power_resolute_shield: IRPower = {
                 type: INSTRUCTION_TYPE.APPLY_STATUS,
                 target_label: "owner",
                 duration: "until_end_of_your_next_turn",
+                variables: {afflicted_creature: "primary_target"},
                 status: {
                     type: "gain_resistance",
                     value: '$attr_mod(owner, "con")',
                     //TODO get rid of the against_creatures pattern completely, favor conditions
-                    against_creatures: "primary_target",
+                    conditions: ["$includes(afflicted_creature, attacker)"],
                 }
             }
         ],
