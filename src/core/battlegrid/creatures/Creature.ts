@@ -2,7 +2,7 @@ import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import {ACTION_TYPE_EXPENDITURE_ORDER} from "core/battlegrid/creatures/ActionType";
-import {remove_from_array_by_index} from "stdlib/remove_from_array_by_index";
+import {remove_from_array_by_index} from "stdlib/array";
 import {assert_unreachable} from "stdlib/assert";
 import {BASIC_ATTACK_ACTIONS, BASIC_MOVEMENT_ACTIONS} from "data/powers/basic";
 

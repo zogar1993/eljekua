@@ -1,7 +1,7 @@
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import type {GameEvents} from "core/events/GameEvents";
-import {insert_to_array} from "stdlib/insert_to_array";
+import {insert_to_array} from "stdlib/array";
 import {assert_is_not_empty, assert_is_valid_index} from "stdlib/assert";
 import {get_creature_initiative_modifier} from "core/character_sheet/get_creature_initiative_modifier";
 import {
