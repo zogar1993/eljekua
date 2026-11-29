@@ -33,7 +33,8 @@ export type CreatureRuleGainResistance = {
 export type CreatureRuleGainVulnerability = {
     type: "gain_vulnerability"
     value: ExprNumberResolved
-    against_creatures: Array<Creature> | null
+    conditions: Array<AstNode>
+    variables: Record<string, Expr>
     against_damage_types: Array<string> | null
 }
 
@@ -70,7 +71,8 @@ export const create_gain_resistance_rule = (value: number, ...against_damage_typ
 export const create_gain_vulnerability_rule = (value: number, ...against_damage_types: Array<string>): CreatureRuleGainVulnerability => ({
     type: "gain_vulnerability",
     value: {type: "number_resolved", value, description: "gain vulnerability"},
-    against_creatures: null,
+    conditions: [],
+    variables: {},
     against_damage_types: against_damage_types.length > 0 ? against_damage_types : null,
 })
 
@@ -84,7 +86,7 @@ export const creature_rule_applies_to_damage_type = (
 }
 
 export const creature_rule_applies_to_attacker = ({rule, attacker}: {
-    rule: CreatureRuleGainVulnerability | CreatureRuleGainDefenseBonus
+    rule: CreatureRuleGainDefenseBonus
     attacker: Creature
 }): boolean =>
     rule.against_creatures === null || rule.against_creatures.includes(attacker)
