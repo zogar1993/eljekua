@@ -184,7 +184,7 @@ export type InstructionApplyStatus = {
     variables: Record<string, string>,
     status: {
         type: "grant_combat_advantage",
-        against_creatures: AstNode | null,
+        conditions: Array<AstNode>,
     } | {
         type: "gain_resistance"
         value: AstNode

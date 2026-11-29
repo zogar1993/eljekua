@@ -1,10 +1,20 @@
 import {cast_boolean} from "core/game_state/GameQueries";
 import {add_creature_status} from "core/battlegrid/creatures/Creature";
+import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunction";
 import {
     create_expression_test_context,
     IRRELEVANT_POSITIONS,
     ISOLATED_POSITION,
 } from "tests/utils/create_expression_test_context";
+
+const INCLUDES_AFFLICTED_CREATURE_ATTACKER = {
+    type: "function",
+    name: "includes",
+    parameters: [
+        {type: "keyword", value: "#afflicted_creature"},
+        {type: "keyword", value: "attacker"},
+    ],
+} as const satisfies AstNodeFunction
 
 const FLANKING_ATTACKER_POSITION = {x: 0, y: 1, footprint: 1} as const
 const FLANKING_TARGET_POSITION = {x: 1, y: 1, footprint: 1} as const
@@ -44,7 +54,11 @@ describe("$has_combat_advantage", () => {
             creature: defender,
             status: {
                 durations: [],
-                rule: {type: "grant_combat_advantage", against_creatures: [attacker]},
+                rule: {
+                    type: "grant_combat_advantage",
+                    conditions: [INCLUDES_AFFLICTED_CREATURE_ATTACKER],
+                    variables: {"#afflicted_creature": {type: "creatures", value: [attacker]}},
+                },
             },
         })
 
@@ -59,7 +73,7 @@ describe("$has_combat_advantage", () => {
             creature: defender,
             status: {
                 durations: [],
-                rule: {type: "grant_combat_advantage", against_creatures: null},
+                rule: {type: "grant_combat_advantage", conditions: [], variables: {}},
             },
         })
 
@@ -75,7 +89,11 @@ describe("$has_combat_advantage", () => {
             creature: defender,
             status: {
                 durations: [],
-                rule: {type: "grant_combat_advantage", against_creatures: [other_attacker]},
+                rule: {
+                    type: "grant_combat_advantage",
+                    conditions: [INCLUDES_AFFLICTED_CREATURE_ATTACKER],
+                    variables: {"#afflicted_creature": {type: "creatures", value: [other_attacker]}},
+                },
             },
         })
 

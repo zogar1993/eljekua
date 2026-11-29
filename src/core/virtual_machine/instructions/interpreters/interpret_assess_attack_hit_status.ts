@@ -47,7 +47,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
             until_creature: defender
         })
 
-        if (has_combat_advantage({attacker, defender, battle_grid}))
+        if (has_combat_advantage({attacker, defender, battle_grid, game_queries, vm_state}))
             attack_parts.push(COMBAT_ADVANTAGE)
 
         attack_parts.push(...get_attack_roll_modifier_parts({creature: attacker, game_queries}))

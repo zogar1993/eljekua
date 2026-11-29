@@ -15,7 +15,7 @@ export const evaluate_function_has_combat_advantage = ({node, game_state, game_q
 
     return {
         type: "boolean",
-        value: has_combat_advantage({attacker, defender, battle_grid: game_state.battle_grid}),
+        value: has_combat_advantage({attacker, defender, game_queries, ...game_state}),
         description: "has combat advantage",
         params: parameters,
     }

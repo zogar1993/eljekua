@@ -418,11 +418,15 @@ const transform_apply_status_ir = (ir: IRInstructionApplyStatus): InstructionApp
     const status = ir.status
 
     switch (status.type) {
-        case "grant_combat_advantage":
+        case "grant_combat_advantage": {
+            const conditions = status.conditions?.map(condition => to_ast(condition)) ?? []
             return {
                 type: "grant_combat_advantage",
-                against_creatures: status.against_creatures ? to_ast(status.against_creatures) : null,
+                conditions: conditions.map(condition => rename_ast_keywords(condition,
+                    (key) => SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`,
+                )),
             }
+        }
         case "gain_resistance":
             return {
                 type: "gain_resistance",

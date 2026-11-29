@@ -126,7 +126,7 @@ export type IRInstructionApplyStatus = {
     variables?: Record<string, string>,
     status: {
         type: "grant_combat_advantage",
-        against_creatures?: string,
+        conditions?: Array<string>,
     } | {
         type: "gain_resistance"
         value: number | string

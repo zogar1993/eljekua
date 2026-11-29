@@ -18,7 +18,8 @@ export type CreatureRuleSlowed = {
 
 export type CreatureRuleGrantCombatAdvantage = {
     type: "grant_combat_advantage"
-    against_creatures: Array<Creature> | null
+    conditions: Array<AstNode>
+    variables: Record<string, Expr>
 }
 
 export type CreatureRuleGainResistance = {
@@ -80,7 +81,7 @@ export const creature_rule_applies_to_damage_type = (
 }
 
 export const creature_rule_applies_to_attacker = ({rule, attacker}: {
-    rule: CreatureRuleGrantCombatAdvantage | CreatureRuleGainResistance | CreatureRuleGainVulnerability | CreatureRuleGainDefenseBonus
+    rule: CreatureRuleGainResistance | CreatureRuleGainVulnerability | CreatureRuleGainDefenseBonus
     attacker: Creature
 }): boolean =>
     rule.against_creatures === null || rule.against_creatures.includes(attacker)

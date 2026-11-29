@@ -1,17 +1,35 @@
+import {cast_boolean} from "core/game_state/GameQueries";
+import type {GameQueries} from "core/game_state/GameQueries";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import {are_creatures_allied} from "core/battlegrid/creatures/are_creatures_allied";
-import {creature_rule_applies_to_attacker} from "core/battlegrid/creatures/creature_rule";
 import type {BattleGrid} from "core/battlegrid/BattleGrid";
 import {get_flanker_positions} from "core/battlegrid/position/get_flanker_positions";
+import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
+import type {VMState} from "core/virtual_machine/VMState";
 
-export const has_combat_advantage = ({attacker, defender, battle_grid}: {
+export const has_combat_advantage = ({attacker, defender, battle_grid, game_queries, vm_state}: {
     attacker: Creature,
     defender: Creature,
     battle_grid: BattleGrid,
-}) =>
-    is_flanking({attacker, defender, battle_grid}) ||
-    defender.statuses.some(({rule}) =>
-        rule.type === "grant_combat_advantage" && creature_rule_applies_to_attacker({rule, attacker}))
+    game_queries: GameQueries,
+    vm_state: VMState,
+}) => {
+    if (is_flanking({attacker, defender, battle_grid})) return true
+
+    //TODO we can probably move this upwards so that it is not set every time
+    vm_state.set_variable(SYSTEM_KEYWORD.ATTACKER, {type: "creatures", value: [attacker]})
+
+    for (const {rule} of defender.statuses) {
+        //TODO we can convert this into a map of statuses
+        if (rule.type !== "grant_combat_advantage") continue
+
+        vm_state.set_variables(rule.variables)
+
+        if (rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))) return true
+    }
+
+    return false
+}
 
 const is_flanking = ({attacker, defender, battle_grid}: {
     attacker: Creature,

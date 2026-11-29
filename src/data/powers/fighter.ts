@@ -266,9 +266,10 @@ const brash_strike: IRPower = {
             type: INSTRUCTION_TYPE.APPLY_STATUS,
             target_label: "owner",
             duration: "until_start_of_your_next_turn",
+            variables: {afflicted_creature: "primary_target"},
             status: {
                 type: "grant_combat_advantage",
-                against_creatures: "primary_target",
+                conditions: ["$includes(afflicted_creature, attacker)"],
             }
         }
     ]
