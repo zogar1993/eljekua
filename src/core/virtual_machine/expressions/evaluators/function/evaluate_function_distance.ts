@@ -4,7 +4,7 @@ import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evalu
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import {distance_between_positions} from "core/battlegrid/Position";
 
-export const evaluate_function_distance = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
+export const evaluate_function_distance = ({node, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
     assert_parameters_amount_equals(node, 2)
 
     const parameters = node.parameters.map(parameter => game_queries.evaluate(parameter))

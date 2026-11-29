@@ -6,7 +6,7 @@ import {get_creature_skill} from "core/character_sheet/get_creature_skill";
 import {SKILL_CODES, type SkillCode} from "core/character_sheet/skills";
 import {assert_is_included} from "stdlib/assert";
 
-export const evaluate_function_skill = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
+export const evaluate_function_skill = ({node, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
     assert_parameters_amount_equals(node, 2)
 
     const creature = cast_creature(game_queries.evaluate(node.parameters[0]))

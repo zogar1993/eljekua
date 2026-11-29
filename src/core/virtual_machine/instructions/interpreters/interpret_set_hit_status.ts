@@ -8,7 +8,6 @@ import type {InstructionSetHitStatus} from "core/virtual_machine/instructions/in
 export const interpret_set_hit_status = ({
                                              instruction,
                                              game_state,
-                                             game_queries,
                                          }: InterpretInstructionProps<InstructionSetHitStatus>) => {
     const {vm_state} = game_state
     const target = cast_creature(vm_state.get_variable(instruction.target_label))

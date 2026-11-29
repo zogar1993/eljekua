@@ -14,7 +14,6 @@ export const interpret_attack_roll_consequence = ({
                                                       game_state,
                                                       instruction,
                                                       game_events,
-                                                      game_queries,
                                                   }: InterpretInstructionProps<InstructionAttackRollConsequence>) => {
     const {vm_state} = game_state
     const attack_rolls = cast_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))

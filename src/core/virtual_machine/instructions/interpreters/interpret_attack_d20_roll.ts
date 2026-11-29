@@ -8,7 +8,6 @@ import {roll_d} from "core/randomness/dice";
 export const interpret_attack_d20_roll = ({
                                               game_state,
                                               instruction,
-                                              game_queries,
                                           }: InterpretInstructionProps<InstructionAttackD20Roll>) => {
     const {vm_state} = game_state
     const defenders = cast_creatures(vm_state.get_variable(instruction.defender_label))

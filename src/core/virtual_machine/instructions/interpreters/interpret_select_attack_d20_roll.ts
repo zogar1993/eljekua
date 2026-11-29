@@ -6,7 +6,6 @@ import type {InstructionSelectAttackD20Roll} from "core/virtual_machine/instruct
 export const interpret_select_attack_d20_roll = ({
                                                      game_state,
                                                      instruction,
-                                                     game_queries,
                                                  }: InterpretInstructionProps<InstructionSelectAttackD20Roll>) => {
     const {vm_state, available_interaction} = game_state
     const defenders = cast_creatures(vm_state.get_variable(instruction.defender_label))

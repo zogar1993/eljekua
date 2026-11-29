@@ -5,7 +5,7 @@ import type {ExprBoolean} from "core/virtual_machine/expressions/types";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import {AST_NODE} from "core/virtual_machine/expressions/AST_NODE";
 
-export const evaluate_function_equipped = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprBoolean => {
+export const evaluate_function_equipped = ({node, game_queries}: EvaluateFunctionProps): ExprBoolean => {
     assert_parameters_amount_equals(node, 2)
     const creature_expr = game_queries.evaluate(AST_NODE.as_keyword(node.parameters[0]))
     const creature = cast_creature(creature_expr)
@@ -14,7 +14,7 @@ export const evaluate_function_equipped = ({node, game_state, game_queries}: Eva
 
     return {
         type: "boolean",
-        value: has_creature_equipped({creature, weapon_type: text}),
+        value: has_creature_equipped(),
         description: "equipped",
         params: [creature_expr, text_expr]
     }

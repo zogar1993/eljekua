@@ -3,7 +3,7 @@ import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evalu
 import {assert_parameters_amount_is_at_least} from "core/virtual_machine/expressions/asserts";
 import {assert} from "stdlib/assert";
 
-export const evaluate_function_and = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprBoolean => {
+export const evaluate_function_and = ({node, game_queries}: EvaluateFunctionProps): ExprBoolean => {
     assert_parameters_amount_is_at_least(node, 2)
 
     const parameters = node.parameters.map(parameter => game_queries.evaluate(parameter))

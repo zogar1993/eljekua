@@ -4,7 +4,7 @@ import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evalu
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import {get_creature_speed} from "core/battlegrid/creatures/get_creature_speed";
 
-export const evaluate_function_speed = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
+export const evaluate_function_speed = ({node, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
     assert_parameters_amount_equals(node, 1)
 
     const creature = cast_creature(game_queries.evaluate(node.parameters[0]))

@@ -10,7 +10,7 @@ const get_array_length = (expr: Expr): number => {
     return assert_unreachable(`count expects an array expression but got '${expr.type}'`)
 }
 
-export const evaluate_function_count = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
+export const evaluate_function_count = ({node, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
     assert_parameters_amount_equals(node, 1)
 
     const value = get_array_length(game_queries.evaluate(node.parameters[0]))

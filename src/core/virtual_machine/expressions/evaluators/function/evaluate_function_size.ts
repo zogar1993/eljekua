@@ -4,7 +4,7 @@ import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evalu
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import {SIZE} from "core/battlegrid/creatures/SIZES";
 
-export const evaluate_function_size = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
+export const evaluate_function_size = ({node, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
     assert_parameters_amount_equals(node, 1)
 
     const creature = cast_creature(game_queries.evaluate(node.parameters[0]))

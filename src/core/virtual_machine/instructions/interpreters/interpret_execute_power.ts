@@ -7,7 +7,6 @@ import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 export const interpret_execute_power = ({
                                             instruction,
                                             game_state,
-                                            game_queries,
                                         }: InterpretInstructionProps<InstructionExecutePower>) => {
     const {vm_state} = game_state
     const power = cast_power(vm_state.get_variable(instruction.power_label))

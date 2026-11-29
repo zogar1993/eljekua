@@ -6,7 +6,6 @@ export const interpret_shift = ({
                                     instruction,
                                     game_state,
                                     game_events,
-                                    game_queries,
                                 }: InterpretInstructionProps<InstructionMovement>) => {
     const {vm_state} = game_state
     const creature = cast_creature(vm_state.get_variable(instruction.target_label))

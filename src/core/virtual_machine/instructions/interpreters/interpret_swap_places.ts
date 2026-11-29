@@ -6,7 +6,6 @@ export const interpret_swap_places = ({
                                            instruction,
                                            game_state,
                                            game_events,
-                                           game_queries,
                                        }: InterpretInstructionProps<InstructionSwapPlaces>) => {
     const {vm_state} = game_state
     const creature_a = cast_creature(vm_state.get_variable(instruction.creature_a_label))

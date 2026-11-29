@@ -4,7 +4,7 @@ import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/
 import {positions_equal} from "core/battlegrid/Position";
 import {assert_unreachable} from "stdlib/assert";
 
-export const evaluate_function_not_equals = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprBoolean => {
+export const evaluate_function_not_equals = ({node, game_queries}: EvaluateFunctionProps): ExprBoolean => {
     assert_parameters_amount_equals(node, 2)
 
     const parameter1 = game_queries.evaluate(node.parameters[0])

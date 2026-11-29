@@ -8,7 +8,7 @@ import {
 } from "core/virtual_machine/expressions/number_utils";
 import {assert_unreachable} from "stdlib/assert";
 
-export const evaluate_function_add = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprNumber => {
+export const evaluate_function_add = ({node, game_queries}: EvaluateFunctionProps): ExprNumber => {
     const params = node.parameters.map(parameter => game_queries.evaluate(parameter))
 
     if (params.every(is_number_resolved))

@@ -5,7 +5,7 @@ import type {ExprBoolean} from "core/virtual_machine/expressions/types";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import {assert_is_action_type} from "core/battlegrid/creatures/ActionType";
 
-export const evaluate_function_can_expend_action_type = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprBoolean => {
+export const evaluate_function_can_expend_action_type = ({node, game_queries}: EvaluateFunctionProps): ExprBoolean => {
     assert_parameters_amount_equals(node, 2)
 
     const creature = cast_creature(game_queries.evaluate(node.parameters[0]))

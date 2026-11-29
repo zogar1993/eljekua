@@ -6,7 +6,6 @@ import type {InstructionSelectAttackHitStatus} from "core/virtual_machine/instru
 export const interpret_select_attack_hit_status = ({
                                                        game_state,
                                                        instruction,
-                                                       game_queries,
                                                    }: InterpretInstructionProps<InstructionSelectAttackHitStatus>) => {
     const {vm_state, available_interaction} = game_state
     const defenders = cast_creatures(vm_state.get_variable(instruction.defender_label))

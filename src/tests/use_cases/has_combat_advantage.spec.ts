@@ -12,7 +12,6 @@ const FLANKING_PARTNER_POSITION = {x: 2, y: 1, footprint: 1} as const
 
 const evaluate_has_combat_advantage = (
     evaluate_expression: ReturnType<typeof create_expression_test_context>["evaluate_expression"],
-    game_queries: ReturnType<typeof create_expression_test_context>["game_queries"],
     attacker_id: number,
     defender_id: number,
 ) => cast_boolean(evaluate_expression(
@@ -25,7 +24,7 @@ describe("$has_combat_advantage", () => {
         const attacker = create_test_creature({name: "attacker", position: IRRELEVANT_POSITIONS[0], team: 1})
         const defender = create_test_creature({name: "defender", position: IRRELEVANT_POSITIONS[1], team: 2})
 
-        expect(evaluate_has_combat_advantage(evaluate_expression, game_queries, attacker.id, defender.id)).toBe(false)
+        expect(evaluate_has_combat_advantage(evaluate_expression, attacker.id, defender.id)).toBe(false)
     })
 
     test("is true when the attacker is flanking the defender", () => {
@@ -34,7 +33,7 @@ describe("$has_combat_advantage", () => {
         create_test_creature({name: "flank_partner", position: FLANKING_PARTNER_POSITION, team: 1})
         const defender = create_test_creature({name: "defender", position: FLANKING_TARGET_POSITION, team: 2})
 
-        expect(evaluate_has_combat_advantage(evaluate_expression, game_queries, attacker.id, defender.id)).toBe(true)
+        expect(evaluate_has_combat_advantage(evaluate_expression, attacker.id, defender.id)).toBe(true)
     })
 
     test("is true when the defender grants combat advantage against the attacker", () => {
@@ -49,7 +48,7 @@ describe("$has_combat_advantage", () => {
             },
         })
 
-        expect(evaluate_has_combat_advantage(evaluate_expression, game_queries, attacker.id, defender.id)).toBe(true)
+        expect(evaluate_has_combat_advantage(evaluate_expression, attacker.id, defender.id)).toBe(true)
     })
 
     test("is true when the defender grants combat advantage against all attackers", () => {
@@ -64,7 +63,7 @@ describe("$has_combat_advantage", () => {
             },
         })
 
-        expect(evaluate_has_combat_advantage(evaluate_expression, game_queries, attacker.id, defender.id)).toBe(true)
+        expect(evaluate_has_combat_advantage(evaluate_expression, attacker.id, defender.id)).toBe(true)
     })
 
     test("is false when the defender grants combat advantage against a different attacker", () => {
@@ -80,7 +79,7 @@ describe("$has_combat_advantage", () => {
             },
         })
 
-        expect(evaluate_has_combat_advantage(evaluate_expression, game_queries, attacker.id, defender.id)).toBe(false)
+        expect(evaluate_has_combat_advantage(evaluate_expression, attacker.id, defender.id)).toBe(false)
     })
 
     test("throws with the wrong parameter count", () => {
