@@ -102,10 +102,10 @@ const lance_of_faith: IRPower = {
                 target_label: "buffed_ally",
                 duration: "until_your_next_attack_roll_against_target",
                 variables: {afflicted_creature: "primary_target"},
+                conditions: ["$includes(afflicted_creature, defender)"],
                 status: {
                     type: "gain_attack_bonus",
                     value: 2,
-                    conditions: ["$includes(afflicted_creature, defender)"],
                 },
             },
         ],
@@ -154,13 +154,13 @@ const righteous_brand: IRPower = {
                 target_label: "branded_ally",
                 duration: "until_end_of_your_next_turn",
                 variables: {afflicted_creature: "primary_target"},
+                conditions: [
+                    "$includes(afflicted_creature, defender)",
+                    '$equals($targeting_type(current_power), "melee")',
+                ],
                 status: {
                     type: "gain_attack_bonus",
                     value: 3,
-                    conditions: [
-                        "$includes(afflicted_creature, defender)",
-                        '$equals($targeting_type(current_power), "melee")',
-                    ],
                 },
             },
         ],

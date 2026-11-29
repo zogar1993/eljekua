@@ -36,10 +36,10 @@ export const power_shield_faint: IRPower = {
                 target_label: "owner",
                 duration: ["until_end_of_your_next_turn", "until_your_next_attack_roll_against_target"],
                 variables: {afflicted_creature: "primary_target"},
+                conditions: ["$includes(afflicted_creature, defender)"],
                 status: {
                     type: "gain_attack_bonus",
                     value: 3,
-                    conditions: ["$includes(afflicted_creature, defender)"],
                 }
             }
         ],

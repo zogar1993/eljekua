@@ -4,6 +4,7 @@ import {
     add_creature_status,
     type Creature,
     type CreatureRule,
+    type CreatureRuleScope,
     type StatusDuration,
 } from "core/battlegrid/creatures/Creature";
 import type {InstructionApplyStatus} from "core/virtual_machine/instructions/instructions";
@@ -72,51 +73,59 @@ const interpret_duration = ({duration, power_owner}: {
     })
 }
 
-const interpret_creature_rule = ({instruction: {status, variables}, game_queries, vm_state}: {
+const interpret_creature_rule = ({instruction, game_queries, vm_state}: {
     instruction: InstructionApplyStatus,
     game_queries: GameQueries,
     vm_state: VMState,
 }): CreatureRule => {
+    const conditions = instruction.conditions
+    const variables = transform_record_values(instruction.variables, (key) => vm_state.get_variable(key))
+    const {status} = instruction
+
     switch (status.type) {
         case "grant_combat_advantage":
             return {
                 type: "grant_combat_advantage",
-                conditions: status.conditions,
-                variables: transform_record_values(variables, (key) => vm_state.get_variable(key)),
+                conditions,
+                variables
             }
         case "gain_attack_bonus":
             return {
                 type: "gain_attack_bonus",
                 value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
-                conditions: status.conditions,
-                variables: transform_record_values(variables, (key) => vm_state.get_variable(key)),
+                conditions,
+                variables,
             }
         case "gain_defense_bonus":
             return {
                 type: "gain_defense_bonus",
-                conditions: status.conditions,
-                variables: transform_record_values(variables, (key) => vm_state.get_variable(key)),
                 defense: status.defense,
                 value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
+                conditions,
+                variables,
             }
         case "gain_resistance":
             return {
                 type: "gain_resistance",
-                conditions: status.conditions,
-                variables: transform_record_values(variables, (key) => vm_state.get_variable(key)),
                 against_damage_types: status.against_damage_types,
                 value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
+                conditions,
+                variables,
             }
         case "gain_vulnerability":
             return {
                 type: "gain_vulnerability",
-                conditions: status.conditions,
-                variables: transform_record_values(variables, (key) => vm_state.get_variable(key)),
                 against_damage_types: status.against_damage_types,
                 value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
+                conditions,
+                variables,
             }
         case "slowed":
-            return {type: "slowed"}
+            return {
+                type: "slowed",
+                conditions,
+                variables
+            }
         default:
             assert_unreachable(`could not interpret status '${JSON.stringify(status)}'`)
     }

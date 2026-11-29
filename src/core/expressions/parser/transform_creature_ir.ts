@@ -8,6 +8,8 @@ export const transform_creature_rule = (rule: IRCreatureRule): CreatureRule => {
         return {
             type: "restrict_targeting",
             targetable_when: to_ast(rule.targetable_when),
+            conditions: [],
+            variables: {},
         }
     }
     return rule

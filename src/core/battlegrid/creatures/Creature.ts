@@ -9,6 +9,7 @@ import {BASIC_ATTACK_ACTIONS, BASIC_MOVEMENT_ACTIONS} from "data/powers/basic";
 //TODO wft this exports
 export type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
 export type {
+    CreatureRuleScope,
     CreatureRuleGrantCombatAdvantage,
     CreatureRuleGainResistance,
     CreatureRuleGainVulnerability,

@@ -37,10 +37,10 @@ export const power_resolute_shield: IRPower = {
                 target_label: "owner",
                 duration: "until_end_of_your_next_turn",
                 variables: {afflicted_creature: "primary_target"},
+                conditions: ["$includes(afflicted_creature, attacker)"],
                 status: {
                     type: "gain_resistance",
                     value: '$attr_mod(owner, "con")',
-                    conditions: ["$includes(afflicted_creature, attacker)"],
                 }
             }
         ],

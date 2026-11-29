@@ -177,36 +177,34 @@ export type InstructionForceMovement = {
     destination: AstNode
 }
 
+export type InstructionApplyStatusEffect = {
+    type: "grant_combat_advantage",
+} | {
+    type: "gain_resistance"
+    value: AstNode
+    against_damage_types: Array<string> | null
+} | {
+    type: "gain_vulnerability"
+    value: AstNode
+    against_damage_types: Array<string> | null
+} | {
+    type: "gain_attack_bonus"
+    value: AstNode
+} | {
+    type: "gain_defense_bonus"
+    value: AstNode
+    defense: DefenseCode
+} | {
+    type: "slowed"
+}
+
 export type InstructionApplyStatus = {
     type: typeof INSTRUCTION_TYPE.APPLY_STATUS,
     target: AstNode,
     duration: Array<StatusDurationValue>
     variables: Record<string, string>,
-    status: {
-        type: "grant_combat_advantage",
-        conditions: Array<AstNode>,
-    } | {
-        type: "gain_resistance"
-        value: AstNode
-        conditions: Array<AstNode>
-        against_damage_types: Array<string> | null
-    } | {
-        type: "gain_vulnerability"
-        value: AstNode
-        conditions: Array<AstNode>
-        against_damage_types: Array<string> | null
-    } | {
-        type: "gain_attack_bonus"
-        value: AstNode
-        conditions: Array<AstNode>
-    } | {
-        type: "gain_defense_bonus"
-        value: AstNode
-        defense: DefenseCode
-        conditions: Array<AstNode>
-    } | {
-        type: "slowed"
-    }
+    conditions: Array<AstNode>,
+    status: InstructionApplyStatusEffect
 }
 
 export type Instruction =

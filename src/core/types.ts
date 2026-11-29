@@ -119,36 +119,34 @@ export type IRInstruction =
     filter: "turn" | "melee_basic_attack"
  }
 
+export type IRApplyStatusEffect = {
+    type: "grant_combat_advantage",
+} | {
+    type: "gain_resistance"
+    value: number | string
+    against_damage_types?: Array<string>,
+} | {
+    type: "gain_vulnerability"
+    value: number | string
+    against_damage_types?: Array<string>,
+} | {
+    type: "gain_attack_bonus"
+    value: number | string
+} | {
+    type: "gain_defense_bonus"
+    value: number | string
+    defense: DefenseCode
+} | {
+    type: "slowed"
+}
+
 export type IRInstructionApplyStatus = {
     type: typeof INSTRUCTION_TYPE.APPLY_STATUS,
     target_label: string,
     duration: IRStatusDuration
     variables?: Record<string, string>,
-    status: {
-        type: "grant_combat_advantage",
-        conditions?: Array<string>,
-    } | {
-        type: "gain_resistance"
-        value: number | string
-        conditions?: Array<string>
-        against_damage_types?: Array<string>,
-    } | {
-        type: "gain_vulnerability"
-        value: number | string
-        conditions?: Array<string>
-        against_damage_types?: Array<string>,
-    } | {
-        type: "gain_attack_bonus"
-        value: number | string
-        conditions?: Array<string>
-    } | {
-        type: "gain_defense_bonus"
-        value: number | string
-        defense: DefenseCode
-        conditions?: Array<string>
-    } | {
-        type: "slowed"
-    }
+    conditions?: Array<string>,
+    status: IRApplyStatusEffect
 }
 
 enum StatusDurationEnum {

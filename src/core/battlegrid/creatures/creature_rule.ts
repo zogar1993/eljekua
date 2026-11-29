@@ -1,7 +1,11 @@
 import type {DefenseCode} from "core/character_sheet/get_creature_defense";
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
-import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {Expr, ExprNumberResolved} from "core/virtual_machine/expressions/types";
+
+export type CreatureRuleScope = {
+    conditions: Array<AstNode>
+    variables: Record<string, Expr>
+}
 
 export type CreatureRule =
     CreatureRuleGrantCombatAdvantage |
@@ -12,48 +16,38 @@ export type CreatureRule =
     CreatureRuleSlowed |
     CreatureRuleRestrictTargeting
 
-export type CreatureRuleSlowed = {
+export type CreatureRuleSlowed = CreatureRuleScope & {
     type: "slowed"
 }
 
-export type CreatureRuleGrantCombatAdvantage = {
+export type CreatureRuleGrantCombatAdvantage = CreatureRuleScope & {
     type: "grant_combat_advantage"
-    conditions: Array<AstNode>
-    variables: Record<string, Expr>
 }
 
-export type CreatureRuleGainResistance = {
+export type CreatureRuleGainResistance = CreatureRuleScope & {
     type: "gain_resistance"
     value: ExprNumberResolved
-    conditions: Array<AstNode>
-    variables: Record<string, Expr>
     against_damage_types: Array<string> | null
 }
 
-export type CreatureRuleGainVulnerability = {
+export type CreatureRuleGainVulnerability = CreatureRuleScope & {
     type: "gain_vulnerability"
     value: ExprNumberResolved
-    conditions: Array<AstNode>
-    variables: Record<string, Expr>
     against_damage_types: Array<string> | null
 }
 
-export type CreatureRuleGainAttackBonus = {
+export type CreatureRuleGainAttackBonus = CreatureRuleScope & {
     type: "gain_attack_bonus"
     value: ExprNumberResolved
-    conditions: Array<AstNode>
-    variables: Record<string, Expr>
 }
 
-export type CreatureRuleGainDefenseBonus = {
+export type CreatureRuleGainDefenseBonus = CreatureRuleScope & {
     type: "gain_defense_bonus"
     value: ExprNumberResolved
     defense: DefenseCode
-    conditions: Array<AstNode>
-    variables: Record<string, Expr>
 }
 
-export type CreatureRuleRestrictTargeting = {
+export type CreatureRuleRestrictTargeting = CreatureRuleScope & {
     type: "restrict_targeting"
     targetable_when: AstNode
 }
@@ -85,4 +79,3 @@ export const creature_rule_applies_to_damage_type = (
         return rule.against_damage_types === null
     return rule.against_damage_types === null || rule.against_damage_types.includes(damage_type)
 }
-

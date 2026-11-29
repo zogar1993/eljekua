@@ -283,7 +283,8 @@ const transform_generic_instruction = (instruction: IRInstruction): Array<Instru
                 target: to_ast(instruction.target_label),
                 duration: typeof instruction.duration === "string" ? [instruction.duration] : instruction.duration,
                 variables: transform_record_keys(instruction.variables ?? {}, (key) => `${STATUS_RULE_VARIABLE_PREFIX}${key}`),
-                status: transform_apply_status_ir(instruction),
+                conditions: transform_apply_status_conditions(instruction),
+                status: transform_apply_status_ir(instruction.status),
             }]
         }
         case INSTRUCTION_TYPE.ADD_POWERS_AS_OPTIONS:
@@ -414,66 +415,45 @@ const transform_select_target_ir = (
     assert_unreachable(`"${ir.targeting_type}" is not a valid "select_target" targeting_type`)
 }
 
-const transform_apply_status_ir = (ir: IRInstructionApplyStatus): InstructionApplyStatus["status"] => {
-    const status = ir.status
+const transform_apply_status_conditions = (ir: IRInstructionApplyStatus): InstructionApplyStatus["conditions"] => {
+    const conditions = ir.conditions?.map(condition => to_ast(condition)) ?? []
+    return conditions.map(condition => rename_ast_keywords(condition,
+        (key) => SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`,
+    ))
+}
 
+const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): InstructionApplyStatus["status"] => {
     switch (status.type) {
-        case "grant_combat_advantage": {
-            const conditions = status.conditions?.map(condition => to_ast(condition)) ?? []
-            return {
-                type: "grant_combat_advantage",
-                conditions: conditions.map(condition => rename_ast_keywords(condition,
-                    (key) => SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`,
-                )),
-            }
-        }
-        case "gain_resistance": {
-            const conditions = status.conditions?.map(condition => to_ast(condition)) ?? []
+        case "grant_combat_advantage":
+            return {type: "grant_combat_advantage"}
+        case "gain_resistance":
             return {
                 type: "gain_resistance",
-                conditions: conditions.map(condition => rename_ast_keywords(condition,
-                    (key) => SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`,
-                )),
                 against_damage_types: status.against_damage_types ? status.against_damage_types : null,
                 value: to_ast(status.value),
             }
-        }
-        case "gain_vulnerability": {
+        case "gain_vulnerability":
             if (status.against_damage_types) assert_is_not_empty(status.against_damage_types)
-            const vulnerability_conditions = status.conditions?.map(condition => to_ast(condition)) ?? []
             return {
                 type: "gain_vulnerability",
-                conditions: vulnerability_conditions.map(condition => rename_ast_keywords(condition,
-                    (key) => SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`,
-                )),
                 against_damage_types: status.against_damage_types ? status.against_damage_types : null,
                 value: to_ast(status.value),
             }
-        }
         case "gain_attack_bonus":
-            const conditions = status.conditions?.map(condition => to_ast(condition)) ?? []
             return {
                 type: "gain_attack_bonus",
                 value: to_ast(status.value),
-                conditions: conditions.map(condition => rename_ast_keywords(condition,
-                    (key) => SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`)
-                )
             }
-        case "gain_defense_bonus": {
-            const defense_bonus_conditions = status.conditions?.map(condition => to_ast(condition)) ?? []
+        case "gain_defense_bonus":
             return {
                 type: "gain_defense_bonus",
-                conditions: defense_bonus_conditions.map(condition => rename_ast_keywords(condition,
-                    (key) => SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`,
-                )),
                 defense: status.defense,
                 value: to_ast(status.value),
             }
-        }
         case "slowed":
             return {type: "slowed"}
         default:
-            assert_unreachable(`"${ir.status.type}" is not a valid "apply_status" type`)
+            assert_unreachable(`${status.type}" is not a valid "apply_status" type`)
     }
 }
 

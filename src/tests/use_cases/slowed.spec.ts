@@ -96,6 +96,6 @@ const APPLY_SLOWED: Power = transform_power_ir_into_vm_representation({
 })
 
 const SLOWED_UNTIL_ENCOUNTER_END: Status = {
-    rule: {type: "slowed"},
+    rule: {type: "slowed", conditions: [], variables: {}},
     durations: [{until: "encounter_end"}],
 }
