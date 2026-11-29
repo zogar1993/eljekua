@@ -1,3 +1,4 @@
+import {cast_numbers_resolved} from "core/game_state/GameQueries";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import {assert_parameters_amount_is_at_least} from "core/virtual_machine/expressions/asserts";
@@ -10,7 +11,7 @@ export const evaluate_function_max = ({node, game_state, game_queries}: Evaluate
 
     const results: Array<ExprNumberResolved> = []
     for (const value of values)
-        results.push(...game_queries.evaluate_numbers_resolved(value))
+        results.push(...cast_numbers_resolved(value))
 
     assert_is_not_empty(results)
 

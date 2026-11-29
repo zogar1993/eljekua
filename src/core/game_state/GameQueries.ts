@@ -24,18 +24,10 @@ export const create_game_queries = ({game_state}: {
 
         evaluate_collection: (input: AstNode | Expr): Array<Expr> =>
             cast_collection(resolve_expr(input)),
-        evaluate_numbers_resolved: (input: AstNode | Expr): Array<ExprNumberResolved> =>
-            cast_numbers_resolved(resolve_expr(input)),
-        evaluate_number: (input: AstNode | Expr): number =>
-            cast_number(resolve_expr(input)),
         evaluate_string: (input: AstNode | Expr): string =>
             cast_string(resolve_expr(input)),
         evaluate_power: (input: AstNode | Expr): Power =>
             cast_power(resolve_expr(input)),
-        evaluate_number_expr: (input: AstNode | Expr): ExprNumber =>
-            cast_number_expr(resolve_expr(input)),
-        evaluate_number_resolved_expr: (input: AstNode | Expr): ExprNumberResolved =>
-            cast_number_resolved_expr(resolve_expr(input)),
         evaluate_attack_rolls: (input: AstNode | Expr): Map<Creature, HitStatus> =>
             cast_attack_rolls(resolve_expr(input)),
         evaluate_attack_d20_rolls: (input: AstNode | Expr): Map<Creature, number> =>
@@ -96,13 +88,7 @@ const cast_collection = (expr: Expr): Array<Expr> => {
     return throw_could_not_cast({expr, to: "collection"})
 }
 
-const cast_numbers_resolved = (expr: Expr): Array<ExprNumberResolved> => {
-    if (expr.type === "numbers") return expr.value
-    if (expr.type === "number_resolved") return [expr]
-    return throw_could_not_cast({expr, to: "numbers"})
-}
-
-const cast_number = (expr: Expr): number => {
+export const cast_number = (expr: Expr): number => {
     if (expr.type === "number_resolved") return expr.value
     return throw_could_not_cast({expr, to: "number_resolved"})
 }
@@ -122,13 +108,7 @@ const cast_power = (expr: Expr): Power => {
     return throw_could_not_cast({expr, to: "power"})
 }
 
-const cast_number_expr = (expr: Expr): ExprNumber => {
-    if (expr.type === "number_resolved") return expr
-    if (expr.type === "number_unresolved") return expr
-    return throw_could_not_cast({expr, to: "number"})
-}
-
-const cast_number_resolved_expr = (expr: Expr): ExprNumberResolved => {
+export const cast_number_resolved_expr = (expr: Expr): ExprNumberResolved => {
     if (expr.type === "number_resolved") return expr
     return throw_could_not_cast({expr, to: "number"})
 }

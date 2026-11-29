@@ -1,3 +1,4 @@
+import {cast_number} from "core/game_state/GameQueries";
 import {create_expression_test_context, ISOLATED_POSITION} from "tests/utils/create_expression_test_context";
 
 describe("$count", () => {
@@ -5,14 +6,14 @@ describe("$count", () => {
         const {evaluate_expression, create_test_creature, bind_owner, game_queries} = create_expression_test_context()
         bind_owner(create_test_creature({name: "lonely", position: ISOLATED_POSITION}))
 
-        expect(game_queries.evaluate_number(evaluate_expression("$count($adjacent_creatures(owner))"))).toBe(0)
+        expect(cast_number(evaluate_expression("$count($adjacent_creatures(owner))"))).toBe(0)
     })
 
     test("returns the number of creatures in the list", () => {
         const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
         const creature = create_test_creature({name: "creature"})
 
-        expect(game_queries.evaluate_number(evaluate_expression(`$count($creature_by_id(${creature.id}))`))).toBe(1)
+        expect(cast_number(evaluate_expression(`$count($creature_by_id(${creature.id}))`))).toBe(1)
     })
 
     test("throws when the parameter is not a creature list", () => {

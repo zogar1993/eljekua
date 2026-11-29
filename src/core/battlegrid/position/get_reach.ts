@@ -1,4 +1,4 @@
-import {cast_creature, cast_position, type GameQueries} from "core/game_state/GameQueries";
+import {cast_creature, cast_position, cast_number, type GameQueries} from "core/game_state/GameQueries";
 import {assert_is_footprint_one} from "core/battlegrid/Position";
 import {get_reach_movement} from "core/battlegrid/position/get_reach_movement";
 import {get_reach_melee} from "core/battlegrid/position/get_reach_melee";
@@ -20,7 +20,7 @@ export const get_reach = ({instruction, battle_grid, game_queries}: {
     switch (instruction.targeting_type) {
         case "movement": {
             const creature = cast_creature(game_queries.evaluate(AST.OWNER))
-            const distance = game_queries.evaluate_number(instruction.distance)
+            const distance = cast_number(game_queries.evaluate(instruction.distance))
             return get_reach_movement({creature, distance, battle_grid})
         }
         case "melee_weapon": {
@@ -33,7 +33,7 @@ export const get_reach = ({instruction, battle_grid, game_queries}: {
         }
         case "ranged": {
             const origin = cast_creature(game_queries.evaluate(AST.OWNER)).data.position
-            const distance = game_queries.evaluate_number(instruction.distance)
+            const distance = cast_number(game_queries.evaluate(instruction.distance))
             return get_reach_ranged({origin, distance, battle_grid})
         }
         case "line_of_sight": {
@@ -43,13 +43,13 @@ export const get_reach = ({instruction, battle_grid, game_queries}: {
         case "area_burst": {
             const origin = cast_creature(game_queries.evaluate(AST.OWNER)).data.position
             assert_is_footprint_one(origin)
-            const distance = game_queries.evaluate_number(instruction.distance)
+            const distance = cast_number(game_queries.evaluate(instruction.distance))
             return get_reach_area_burst({origin, distance, battle_grid})
         }
         case "push": {
             const anchor = cast_position(game_queries.evaluate(instruction.anchor))
             const defender = cast_creature(game_queries.evaluate(instruction.defender))
-            const distance = game_queries.evaluate_number(instruction.distance)
+            const distance = cast_number(game_queries.evaluate(instruction.distance))
             return get_reach_push({anchor, defender, distance, battle_grid})
         }
         default: {

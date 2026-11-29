@@ -1,4 +1,4 @@
-import {cast_boolean, cast_creature, cast_creatures} from "core/game_state/GameQueries";
+import {cast_boolean, cast_creature, cast_creatures, cast_number_resolved_expr} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionAssessAttackHitStatus} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
@@ -25,7 +25,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
         vm_state.set_variable(SYSTEM_KEYWORD.DEFENDER, {type: "creatures", value: [defender]})
 
         const attack_parts: Array<ExprNumberResolved> = []
-        attack_parts.push(game_queries.evaluate_number_resolved_expr(instruction.attack))
+        attack_parts.push(cast_number_resolved_expr(game_queries.evaluate(instruction.attack)))
 
         const d20_value = d20_rolls.get(defender)
         assert_is_not_undefined(d20_value)

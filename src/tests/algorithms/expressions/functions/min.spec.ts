@@ -1,3 +1,4 @@
+import {cast_number} from "core/game_state/GameQueries";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import type {Position} from "core/battlegrid/Position";
 import type {ExprNumbers} from "core/virtual_machine/expressions/types";
@@ -22,7 +23,7 @@ describe("$min", () => {
             {type: "number_resolved", value: 8, description: "eight"},
         ])
 
-        expect(game_queries.evaluate_number(evaluate_expression("$min(numbers)"))).toBe(2)
+        expect(cast_number(evaluate_expression("$min(numbers)"))).toBe(2)
     })
 
     test("returns the only number when the list has one element", () => {
@@ -31,7 +32,7 @@ describe("$min", () => {
             {type: "number_resolved", value: 4, description: "four"},
         ])
 
-        expect(game_queries.evaluate_number(evaluate_expression("$min(numbers)"))).toBe(4)
+        expect(cast_number(evaluate_expression("$min(numbers)"))).toBe(4)
     })
 
     test("returns the minimum distance produced by map", () => {
@@ -43,7 +44,7 @@ describe("$min", () => {
         bind_creature(SYSTEM_KEYWORD.TRIGGER_ACTIVATOR, attacker)
         game_state.vm_state.set_variable(SYSTEM_KEYWORD.TARGETS, {type: "creatures", value: [near, far, attacker]})
 
-        expect(game_queries.evaluate_number(evaluate_expression(
+        expect(cast_number(evaluate_expression(
             "$min($map(targets, x, $distance(x, trigger_activator)))",
         ))).toBe(0)
     })
@@ -51,7 +52,7 @@ describe("$min", () => {
     test("returns a single resolved number parameter", () => {
         const {evaluate_expression, game_queries} = create_expression_test_context()
 
-        expect(game_queries.evaluate_number(evaluate_expression("$min(5)"))).toBe(5)
+        expect(cast_number(evaluate_expression("$min(5)"))).toBe(5)
     })
 
     test("returns the minimum across multiple parameters", () => {
@@ -61,7 +62,7 @@ describe("$min", () => {
             {type: "number_resolved", value: 2, description: "two"},
         ])
 
-        expect(game_queries.evaluate_number(evaluate_expression("$min(numbers, 8)"))).toBe(2)
+        expect(cast_number(evaluate_expression("$min(numbers, 8)"))).toBe(2)
     })
 
     test("throws when the number list is empty", () => {

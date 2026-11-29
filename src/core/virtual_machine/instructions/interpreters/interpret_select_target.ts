@@ -1,4 +1,4 @@
-import {cast_creature} from "core/game_state/GameQueries";
+import {cast_creature, cast_number} from "core/game_state/GameQueries";
 import type {Position} from "core/battlegrid/Position";
 import {assert_is_footprint_one, positions_share_surface} from "core/battlegrid/Position";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
@@ -65,7 +65,7 @@ export const interpret_select_target = ({
     const get_attack_hit_chance_against = (defender: Creature) => {
         if (!("attack_roll" in instruction) || instruction.attack_roll === null) return null
 
-        const attack = game_queries.evaluate_number(instruction.attack_roll.attack)
+        const attack = cast_number(game_queries.evaluate(instruction.attack_roll.attack))
 
         const defense_code = instruction.attack_roll.defense
         const defense = get_creature_defense_for_attack({defender, defense_code, attacker: owner}).value

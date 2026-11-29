@@ -1,4 +1,4 @@
-import {cast_creature} from "core/game_state/GameQueries";
+import {cast_creature, cast_number_expr} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {
@@ -35,7 +35,7 @@ export const interpret_apply_damage = ({
     //TODO reevaluate hit status. If an attack misses and does damage to adjacent units on miss, it shouldnt hit.
     if (hit_status_value === HIT_STATUS.MISS && target.data.archetypes.includes("minion")) return
 
-    let damage = resolve_number(game_queries.evaluate_number_expr(instruction.value))
+    let damage = resolve_number(cast_number_expr(game_queries.evaluate(instruction.value)))
 
     const modifier = get_damage_modifier({creature: target, damage_types: instruction.damage_types, attacker})
 

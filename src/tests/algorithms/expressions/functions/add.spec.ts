@@ -1,10 +1,11 @@
+import {cast_number} from "core/game_state/GameQueries";
 import {create_expression_test_context} from "tests/utils/create_expression_test_context";
 
 describe("$add", () => {
     test("sums resolved number parameters", () => {
         const {evaluate_expression, game_queries} = create_expression_test_context()
 
-        expect(game_queries.evaluate_number(evaluate_expression("$add(2, 3, 4)"))).toBe(9)
+        expect(cast_number(evaluate_expression("$add(2, 3, 4)"))).toBe(9)
     })
 
     test("throws when a parameter is not a number", () => {

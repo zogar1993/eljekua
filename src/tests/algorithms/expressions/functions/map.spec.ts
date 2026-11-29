@@ -1,3 +1,4 @@
+import {cast_numbers_resolved} from "core/game_state/GameQueries";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import type {Position} from "core/battlegrid/Position";
 import {
@@ -12,7 +13,7 @@ const get_number_values = (
     expression: string,
     evaluate_expression: ReturnType<typeof create_expression_test_context>["evaluate_expression"],
     game_queries: ReturnType<typeof create_expression_test_context>["game_queries"],
-) => game_queries.evaluate_numbers_resolved(evaluate_expression(expression)).map(number => number.value)
+) => cast_numbers_resolved(evaluate_expression(expression)).map(number => number.value)
 
 describe("$map", () => {
     test("evaluates the expression for each creature in the list", () => {

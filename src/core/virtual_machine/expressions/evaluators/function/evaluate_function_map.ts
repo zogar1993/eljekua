@@ -1,3 +1,4 @@
+import {cast_number_resolved_expr} from "core/game_state/GameQueries";
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import type {ExprNumbers} from "core/virtual_machine/expressions/types";
@@ -14,7 +15,7 @@ export const evaluate_function_map = ({node, game_state, game_queries}: Evaluate
 
     for (const collection of game_queries.evaluate_collection(game_queries.evaluate(node.parameters[0]))) {
         vm_state.set_variable(variable_name, collection)
-        results.push(game_queries.evaluate_number_resolved_expr(game_queries.evaluate(expression)))
+        results.push(cast_number_resolved_expr(game_queries.evaluate(expression)))
     }
 
     return {
