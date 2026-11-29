@@ -32,9 +32,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
 
         attack_parts.push({type: "number_resolved", value: d20_value, description: "d20"})
 
-        for (const {rule} of attacker.statuses) {
-            if (rule.type !== "gain_attack_bonus") continue
-
+        for (const {rule} of attacker.statuses.get("gain_attack_bonus")) {
             game_state.vm_state.set_variables(rule.variables)
 
             if (rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition))))

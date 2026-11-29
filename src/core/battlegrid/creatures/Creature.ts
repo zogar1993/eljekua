@@ -2,6 +2,7 @@ import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import {ACTION_TYPE_EXPENDITURE_ORDER} from "core/battlegrid/creatures/ActionType";
+import {StatusCollection} from "core/battlegrid/creatures/StatusCollection";
 import {remove_from_array_by_index} from "stdlib/array";
 import {assert_unreachable} from "stdlib/assert";
 import {BASIC_ATTACK_ACTIONS, BASIC_MOVEMENT_ACTIONS} from "data/powers/basic";
@@ -27,7 +28,7 @@ export const create_creature = ({id, data}: { id: number, data: CreatureData }) 
         data: d,
         constant_rules: [...constant_rules],
         modifiers: [...modifiers],
-        statuses: [] as Array<Status>,
+        statuses: new StatusCollection(),
         available_actions: [] as Array<ActionType>,
         temporary_hit_points: 0,
     }
@@ -48,7 +49,7 @@ export const get_creature_attribute_mod = ({creature, attribute_code}: {
     Math.floor((creature.data.attributes[attribute_code] - 10) / 2)
 
 export const add_creature_status = ({creature, status}: { creature: Creature, status: Status }) => {
-    creature.statuses.push(status)
+    creature.statuses.add(status)
 }
 
 export const remove_creature_statuses = ({creature, type, until_creature}: {
@@ -56,12 +57,9 @@ export const remove_creature_statuses = ({creature, type, until_creature}: {
     type: StatusDuration["until"],
     until_creature: Creature | undefined
 }) => {
-    const new_statuses: Array<Status> = []
-    for (const status of creature.statuses)
-        if (!status.durations.some((d) => d.until == type && d.creature === undefined || d.creature === until_creature))
-            new_statuses.push(status)
-
-    creature.statuses = new_statuses
+    const matches_creature_condition = (c: Creature | undefined) => c === undefined || c === until_creature
+    const duration_expired = (d: StatusDuration) => d.until === type && matches_creature_condition(d.creature)
+    creature.statuses.remove(status => status.durations.some(duration_expired))
 }
 
 export const has_creature_action_available = ({creature, action}: { creature: Creature, action: ActionType }) => {

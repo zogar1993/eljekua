@@ -35,7 +35,7 @@ describe("apply status slowed", () => {
         test_game.instruction_loop.select({type: INTERACTION_TYPE.SELECT_CREATURE, creature_id: test_game.creatures.get_all().find(c => c.data.name === "ragoz")!.id})
 
         const ragoz = test_game.creatures.get_all().find(creature => creature.data.name === "ragoz")!
-        expect(ragoz.statuses.some(({rule}) => rule.type === "slowed")).toBe(true)
+        expect(ragoz.statuses.has("slowed")).toBe(true)
     })
 })
 

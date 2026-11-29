@@ -19,10 +19,7 @@ export const has_combat_advantage = ({attacker, defender, battle_grid, game_quer
     //TODO we can probably move this upwards so that it is not set every time
     vm_state.set_variable(SYSTEM_KEYWORD.ATTACKER, {type: "creatures", value: [attacker]})
 
-    for (const {rule} of defender.statuses) {
-        //TODO we can convert this into a map of statuses
-        if (rule.type !== "grant_combat_advantage") continue
-
+    for (const {rule} of defender.statuses.get("grant_combat_advantage")) {
         vm_state.set_variables(rule.variables)
 
         if (rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))) return true

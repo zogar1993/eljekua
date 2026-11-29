@@ -151,13 +151,10 @@ const get_creature_resistances = ({
             type_resistances.push(rule.value)
     }
 
-    for (const {rule} of defender.statuses) {
-        if (rule.type === "gain_resistance") {
-            if (evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})
-                && effect_applies_to_damage_type(rule, damage_type))
-                type_resistances.push(rule.value)
-        }
-    }
+    for (const {rule} of defender.statuses.get("gain_resistance"))
+        if (evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})
+            && effect_applies_to_damage_type(rule, damage_type))
+            type_resistances.push(rule.value)
 
     return type_resistances
 }
@@ -182,13 +179,10 @@ const get_creature_vulnerabilities = ({
             type_vulnerabilities.push(rule.value)
     }
 
-    for (const {rule} of defender.statuses) {
-        if (rule.type === "gain_vulnerability") {
-            if (evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})
-                && effect_applies_to_damage_type(rule, damage_type))
-                type_vulnerabilities.push(rule.value)
-        }
-    }
+    for (const {rule} of defender.statuses.get("gain_vulnerability"))
+        if (evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})
+            && effect_applies_to_damage_type(rule, damage_type))
+            type_vulnerabilities.push(rule.value)
 
     return type_vulnerabilities
 }
