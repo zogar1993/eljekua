@@ -52,7 +52,6 @@ const ray_of_frost: IRPower = {
         distance: "10",
     },
     damage: {
-        //TODO check if handling damage this way is ok
         lvl_1: '$add({1d6},$attr_mod(owner, "int"))',
         lvl_21: '$add({2d6},$attr_mod(owner, "int"))',
     },
