@@ -25,7 +25,7 @@ import {
     assert_is_included,
     assert_is_not_empty,
     assert_is_true, assert_is_type,
-    assert_unreachable
+    assert_unreachable, to_json
 } from "stdlib/assert";
 import {FUNCTION_NAME} from "core/expressions/function_names";
 import {ATTACK_ROLL_RESOLUTION_MODE, type AttackRollResolutionMode} from "core/settings/AttackRollResolutionMode"
@@ -453,7 +453,7 @@ const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): 
         case "slowed":
             return {type: "slowed"}
         default:
-            assert_unreachable(`${status.type}" is not a valid "apply_status" type`)
+            assert_unreachable(`${to_json(status)}" has not a valid "apply_status" type`)
     }
 }
 

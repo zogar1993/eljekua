@@ -63,4 +63,4 @@ export function assert_unreachable(message: string): never {
     throw new AssertionError(message)
 }
 
-const to_json = (value: unknown) => JSON.stringify(value, null, 2)
+export const to_json = (value: unknown) => JSON.stringify(value, null, 2)
