@@ -1,3 +1,4 @@
+import {cast_creatures} from "core/game_state/GameQueries";
 import {
     ADJACENT_TO_ISOLATED_POSITION,
     create_expression_test_context,
@@ -11,14 +12,14 @@ describe("$adjacent_creatures", () => {
         const neighbor = create_test_creature({name: "neighbor", position: ADJACENT_TO_ISOLATED_POSITION})
         bind_owner(owner)
 
-        expect(game_queries.evaluate_creatures(evaluate_expression("$adjacent_creatures(owner)"))).toEqual([neighbor])
+        expect(cast_creatures(evaluate_expression("$adjacent_creatures(owner)"))).toEqual([neighbor])
     })
 
     test("returns an empty list when there are no adjacent creatures", () => {
         const {evaluate_expression, create_test_creature, bind_owner, game_queries} = create_expression_test_context()
         bind_owner(create_test_creature({name: "owner", position: ISOLATED_POSITION}))
 
-        expect(game_queries.evaluate_creatures(evaluate_expression("$adjacent_creatures(owner)"))).toEqual([])
+        expect(cast_creatures(evaluate_expression("$adjacent_creatures(owner)"))).toEqual([])
     })
 
     test("throws when the parameter is not a creature", () => {

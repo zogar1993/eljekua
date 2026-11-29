@@ -1,3 +1,4 @@
+import {cast_creature, cast_creatures} from "core/game_state/GameQueries";
 import type {ExprBoolean} from "core/virtual_machine/expressions/types";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
@@ -5,8 +6,8 @@ import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/
 export const evaluate_function_includes = ({node, game_queries}: EvaluateFunctionProps): ExprBoolean => {
     assert_parameters_amount_equals(node, 2)
 
-    const creatures = game_queries.evaluate_creatures(game_queries.evaluate(node.parameters[0]))
-    const creature = game_queries.evaluate_creature(game_queries.evaluate(node.parameters[1]))
+    const creatures = cast_creatures(game_queries.evaluate(node.parameters[0]))
+    const creature = cast_creature(game_queries.evaluate(node.parameters[1]))
 
     return {
         type: "boolean",

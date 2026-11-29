@@ -1,4 +1,4 @@
-import type {GameQueries} from "core/game_state/GameQueries";
+import {cast_creatures, type GameQueries} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import {
     add_creature_status,
@@ -17,7 +17,7 @@ export const interpret_apply_status = ({
                                            game_queries,
                                        }: InterpretInstructionProps<InstructionApplyStatus>) => {
     const {vm_state} = game_state
-    const targets = game_queries.evaluate_creatures(instruction.target)
+    const targets = cast_creatures(game_queries.evaluate(instruction.target))
     const power_owner = vm_state.get_acting_creature()
 
     for (const target of targets)
@@ -81,7 +81,7 @@ const interpret_creature_rule = ({instruction: {status, variables}, game_queries
         case "grant_combat_advantage":
             return {
                 type: "grant_combat_advantage",
-                against_creatures: status.against_creatures ? game_queries.evaluate_creatures(status.against_creatures) : null,
+                against_creatures: status.against_creatures ? cast_creatures(game_queries.evaluate(status.against_creatures)) : null,
             }
         case "gain_attack_bonus":
             return {
@@ -93,21 +93,21 @@ const interpret_creature_rule = ({instruction: {status, variables}, game_queries
         case "gain_defense_bonus":
             return {
                 type: "gain_defense_bonus",
-                against_creatures: status.against_creatures ? game_queries.evaluate_creatures(status.against_creatures) : null,
+                against_creatures: status.against_creatures ? cast_creatures(game_queries.evaluate(status.against_creatures)) : null,
                 defense: status.defense,
                 value: game_queries.evaluate_number_resolved_expr(status.value)
             }
         case "gain_resistance":
             return {
                 type: "gain_resistance",
-                against_creatures: status.against_creatures ? game_queries.evaluate_creatures(status.against_creatures) : null,
+                against_creatures: status.against_creatures ? cast_creatures(game_queries.evaluate(status.against_creatures)) : null,
                 against_damage_types: status.against_damage_types,
                 value: game_queries.evaluate_number_resolved_expr(status.value)
             }
         case "gain_vulnerability":
             return {
                 type: "gain_vulnerability",
-                against_creatures: status.against_creatures ? game_queries.evaluate_creatures(status.against_creatures) : null,
+                against_creatures: status.against_creatures ? cast_creatures(game_queries.evaluate(status.against_creatures)) : null,
                 against_damage_types: status.against_damage_types,
                 value: game_queries.evaluate_number_resolved_expr(status.value)
             }

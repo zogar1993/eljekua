@@ -19,13 +19,9 @@ export const create_game_queries = ({game_state}: {
         // This is called "evaluate" instead of "interpret"
         // to distinguish the expressions that evaluate to a value
         // from the interpreting of instructions that affect the game context.
+        //TODO fix evaluates, as they are not really evaluating, but just parsing
         evaluate: (node: AstNode) => evaluate_ast({node, game_state}),
 
-        //TODO fix evaluates, as they are not really evaluating, but just parsing
-        evaluate_creature: (input: AstNode | Expr): Creature =>
-            cast_creature(resolve_expr(input)),
-        evaluate_creatures: (input: AstNode | Expr): Array<Creature> =>
-            cast_creatures(resolve_expr(input)),
         evaluate_position: (input: AstNode | Expr): Position =>
             cast_position(resolve_expr(input)),
         evaluate_positions: (input: AstNode | Expr): Array<Position> =>
@@ -65,7 +61,7 @@ const is_ast_node = (input: AstNode | Expr): input is AstNode =>
 const throw_could_not_cast = ({expr, to}: { expr: Expr, to: string }): never =>
     assert_unreachable(`Could not cast expression '${expr.type}' to '${to}'`)
 
-const cast_creature = (expr: Expr): Creature => {
+export const cast_creature = (expr: Expr): Creature => {
     if (expr.type === "creatures") {
         assert_has_length_one(expr.value)
         return expr.value[0]
@@ -73,7 +69,7 @@ const cast_creature = (expr: Expr): Creature => {
     return throw_could_not_cast({expr, to: "creatures"})
 }
 
-const cast_creatures = (expr: Expr): Array<Creature> => {
+export const cast_creatures = (expr: Expr): Array<Creature> => {
     if (expr.type === "creatures") return expr.value
     return throw_could_not_cast({expr, to: "creatures"})
 }

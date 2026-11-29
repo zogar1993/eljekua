@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import {resolve_number} from "core/virtual_machine/expressions/number_utils";
 import type {InstructionAddTemporaryHitPoints} from "core/virtual_machine/instructions/instructions";
@@ -10,7 +11,7 @@ export const interpret_add_temporary_hit_points = ({
                                                        game_events,
                                                    }: InterpretInstructionProps<InstructionAddTemporaryHitPoints>) => {
     const {vm_state} = game_state
-    const target = game_queries.evaluate_creature(vm_state.get_variable(instruction.target_label))
+    const target = cast_creature(vm_state.get_variable(instruction.target_label))
     const amount = resolve_number(game_queries.evaluate_number_expr(instruction.value))
 
     grant_creature_temporary_hit_points({creature: target, amount: amount.value})

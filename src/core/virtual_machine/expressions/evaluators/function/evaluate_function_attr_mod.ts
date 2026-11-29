@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
@@ -8,7 +9,7 @@ import {assert_is_included} from "stdlib/assert";
 export const evaluate_function_attr_mod = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprNumberResolved => {
     assert_parameters_amount_equals(node, 2)
 
-    const creature = game_queries.evaluate_creature(game_queries.evaluate(node.parameters[0]))
+    const creature = cast_creature(game_queries.evaluate(node.parameters[0]))
     const attribute = game_queries.evaluate_string(game_queries.evaluate(node.parameters[1]))
 
     assert_is_included(attribute, ATTRIBUTE_CODES)

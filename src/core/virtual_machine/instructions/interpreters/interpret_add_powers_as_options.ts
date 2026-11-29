@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {
     Instruction,
@@ -19,7 +20,7 @@ export const interpret_add_powers_as_options = ({
                                                     game_queries
                                                 }: InterpretInstructionProps<InstructionAddPowers>) => {
     const {vm_state} = game_state
-    const creature = game_queries.evaluate_creature(instruction.creature)
+    const creature = cast_creature(game_queries.evaluate(instruction.creature))
     const filtered_powers = filter_powers({powers: creature.data.powers, filter: instruction.filter})
 
     const options: Array<InstructionOptionsItem> = []

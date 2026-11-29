@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import {has_creature_action_available} from "core/battlegrid/creatures/Creature";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import type {ExprBoolean} from "core/virtual_machine/expressions/types";
@@ -9,7 +10,7 @@ export const evaluate_function_has_action_type_available = ({node, game_state, g
 
     const parameters = node.parameters.map(parameter => game_queries.evaluate(parameter))
 
-    const creature = game_queries.evaluate_creature(parameters[0])
+    const creature = cast_creature(parameters[0])
     const action_type = game_queries.evaluate_string(parameters[1])
     assert_is_action_type(action_type)
 

@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {
@@ -26,7 +27,7 @@ export const interpret_apply_damage = ({
     const {vm_state} = game_state
     const attacker = vm_state.get_acting_creature()
 
-    const target = game_queries.evaluate_creature(vm_state.get_variable(instruction.target_label))
+    const target = cast_creature(vm_state.get_variable(instruction.target_label))
 
     const hit_status = game_queries.evaluate_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
     const hit_status_value = hit_status.get(target)

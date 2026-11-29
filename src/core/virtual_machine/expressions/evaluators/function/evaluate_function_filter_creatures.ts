@@ -1,3 +1,4 @@
+import {cast_creatures} from "core/game_state/GameQueries";
 import type {ExprCreatures} from "core/virtual_machine/expressions/types";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
@@ -7,7 +8,7 @@ import type {Creature} from "core/battlegrid/creatures/Creature";
 export const evaluate_function_filter_creatures = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprCreatures => {
     assert_parameters_amount_equals(node, 2)
 
-    const creatures = game_queries.evaluate_creatures(game_queries.evaluate(node.parameters[0]))
+    const creatures = cast_creatures(game_queries.evaluate(node.parameters[0]))
     const condition = node.parameters[1]
     const {vm_state} = game_state
     const filtered: Array<Creature> = []

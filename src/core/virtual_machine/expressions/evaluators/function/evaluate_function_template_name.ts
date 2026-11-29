@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {ExprString} from "core/virtual_machine/expressions/types";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
@@ -5,7 +6,7 @@ import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/
 export const evaluate_function_template_name = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprString => {
     assert_parameters_amount_equals(node, 1)
 
-    const creature = game_queries.evaluate_creature(game_queries.evaluate(node.parameters[0]))
+    const creature = cast_creature(game_queries.evaluate(node.parameters[0]))
 
     return {
         type: "string",

@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import {create_expression_test_context} from "tests/utils/create_expression_test_context";
 
 describe("$creature_by_id", () => {
@@ -5,7 +6,7 @@ describe("$creature_by_id", () => {
         const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
         const creature = create_test_creature({name: "creature"})
 
-        expect(game_queries.evaluate_creature(evaluate_expression(`$creature_by_id(${creature.id})`))).toBe(creature)
+        expect(cast_creature(evaluate_expression(`$creature_by_id(${creature.id})`))).toBe(creature)
     })
 
     test("throws for an invalid creature id", () => {

@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionWalkStep} from "core/virtual_machine/instructions/instructions";
 
@@ -8,7 +9,7 @@ export const interpret_walk_step = ({
                                         game_queries,
                                     }: InterpretInstructionProps<InstructionWalkStep>) => {
     const {vm_state} = game_state
-    const creature = game_queries.evaluate_creature(vm_state.get_variable(instruction.target_label))
+    const creature = cast_creature(vm_state.get_variable(instruction.target_label))
     const path = game_queries.evaluate_positions(vm_state.get_variable(instruction.destination_label))
     const index = game_queries.evaluate_number(vm_state.get_variable(instruction.index_label))
 

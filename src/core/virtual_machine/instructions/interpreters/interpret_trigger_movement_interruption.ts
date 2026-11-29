@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionTriggerMovementInterruption} from "core/virtual_machine/instructions/instructions";
 import {
@@ -12,7 +13,7 @@ export const interpret_trigger_movement_interruption = ({
                                                             game_state,
                                                             game_queries,
                                                         }: InterpretInstructionProps<InstructionTriggerMovementInterruption>) => {
-    const moving_creature = game_queries.evaluate_creature(game_state.vm_state.get_variable(instruction.target_label))
+    const moving_creature = cast_creature(game_state.vm_state.get_variable(instruction.target_label))
     game_state.vm_state.set_variable(SYSTEM_KEYWORD.TRIGGER_ACTIVATOR, {type: "creatures", value: [moving_creature]})
 
     offer_trigger_reactions({

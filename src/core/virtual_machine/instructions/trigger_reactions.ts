@@ -1,4 +1,4 @@
-import type {GameQueries} from "core/game_state/GameQueries";
+import {cast_creatures, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import {type Creature, has_creature_action_available} from "core/battlegrid/creatures/Creature";
 import type {Power, TriggerInterception, TriggerTiming} from "core/expressions/parser/transform_power_ir_into_vm_representation";
@@ -27,7 +27,7 @@ export const get_potential_triggers = ({
     // disregard those who ignored the chance to use the trigger.
     const already_triggered_key = `already_triggered_${intercept}`
     const already_triggered = vm_state.has_variable(already_triggered_key) ?
-        game_queries.evaluate_creatures(vm_state.get_variable(already_triggered_key)) : []
+        cast_creatures(vm_state.get_variable(already_triggered_key)) : []
 
     vm_state.set_variable(SYSTEM_KEYWORD.TRIGGER_ACTIVATOR, {type: "creatures", value: [activator]})
 

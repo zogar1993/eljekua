@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import {create_expression_test_context} from "tests/utils/create_expression_test_context";
 
 describe("owner keyword", () => {
@@ -6,7 +7,7 @@ describe("owner keyword", () => {
         const owner = create_test_creature({name: "owner"})
         bind_owner(owner)
 
-        expect(game_queries.evaluate_creature(evaluate_expression("owner"))).toBe(owner)
+        expect(cast_creature(evaluate_expression("owner"))).toBe(owner)
     })
 
     test("throws when owner is not bound", () => {

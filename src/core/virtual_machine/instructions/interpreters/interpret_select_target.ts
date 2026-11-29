@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {Position} from "core/battlegrid/Position";
 import {assert_is_footprint_one, positions_share_surface} from "core/battlegrid/Position";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
@@ -27,7 +28,7 @@ export const interpret_select_target = ({
 
     assert_is_not_empty(clickable)
 
-    const owner = game_queries.evaluate_creature(vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
+    const owner = cast_creature(vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
     const target_label = instruction.target_label
 
     if (clickable.length === 1 && instruction.target_label !== SYSTEM_KEYWORD.PRIMARY_TARGET) {
@@ -77,7 +78,7 @@ export const interpret_select_target = ({
 
     if (is_path_selection_targeting_type(instruction)) {
         const moving_creature = instruction.targeting_type === "push"
-            ? game_queries.evaluate_creature(instruction.defender)
+            ? cast_creature(game_queries.evaluate(instruction.defender))
             : owner
 
         const get_path_to_destination = (destination: Position) => {

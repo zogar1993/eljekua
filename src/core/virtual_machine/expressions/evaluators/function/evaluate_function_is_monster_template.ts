@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {ExprBoolean} from "core/virtual_machine/expressions/types";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
@@ -7,7 +8,7 @@ export const evaluate_function_is_monster_template = ({node, game_state, game_qu
 
     const parameters = node.parameters.map(parameter => game_queries.evaluate(parameter))
 
-    const creature = game_queries.evaluate_creature(parameters[0])
+    const creature = cast_creature(parameters[0])
     const template = game_queries.evaluate_string(parameters[1])
 
     return {

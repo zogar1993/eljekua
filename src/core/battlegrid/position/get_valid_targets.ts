@@ -1,4 +1,4 @@
-import type {GameQueries} from "core/game_state/GameQueries";
+import {cast_creature, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import type {BattleGrid} from "core/battlegrid/BattleGrid";
 import {are_creatures_allied} from "core/battlegrid/creatures/are_creatures_allied";
@@ -24,7 +24,7 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
         return in_range
 
     if (instruction.targeting_type === "movement") {
-        const owner = game_queries.evaluate_creature(AST.OWNER)
+        const owner = cast_creature(game_queries.evaluate(AST.OWNER))
         const valid_targets = in_range
             .filter(position => !positions_equal(position, owner.data.position))
             .filter(position => !battle_grid.blocks_movement(position, {exclude: [owner]}))
@@ -49,7 +49,7 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
         valid_targets = in_range.filter(position => !battle_grid.is_terrain_occupied(position))
     } else if (instruction.target_type === "enemy" || instruction.target_type === "creature" || instruction.target_type === "ally") {
         assert_are_footprint_one(in_range)
-        const owner = game_queries.evaluate_creature(AST.OWNER)
+        const owner = cast_creature(game_queries.evaluate(AST.OWNER))
         const creatures_in_range = battle_grid.get_creatures_in_positions(in_range)
         const creatures = instruction.target_type === "ally"
             ? creatures_in_range.filter(creature => creature !== owner && are_creatures_allied(owner, creature))

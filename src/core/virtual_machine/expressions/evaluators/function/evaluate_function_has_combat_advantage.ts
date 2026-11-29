@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {ExprBoolean} from "core/virtual_machine/expressions/types";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
@@ -8,8 +9,8 @@ export const evaluate_function_has_combat_advantage = ({node, game_state, game_q
 
     const parameters = node.parameters.map(parameter => game_queries.evaluate(parameter))
 
-    const attacker = game_queries.evaluate_creature(parameters[0])
-    const defender = game_queries.evaluate_creature(parameters[1])
+    const attacker = cast_creature(parameters[0])
+    const defender = cast_creature(parameters[1])
 
     return {
         type: "boolean",

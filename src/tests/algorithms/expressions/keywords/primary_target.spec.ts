@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import {create_expression_test_context} from "tests/utils/create_expression_test_context";
 
 describe("primary_target keyword", () => {
@@ -6,7 +7,7 @@ describe("primary_target keyword", () => {
         const target = create_test_creature({name: "target"})
         bind_primary_target(target)
 
-        expect(game_queries.evaluate_creature(evaluate_expression("primary_target"))).toBe(target)
+        expect(cast_creature(evaluate_expression("primary_target"))).toBe(target)
     })
 
     test("throws when primary_target is not bound", () => {

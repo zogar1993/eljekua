@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionTriggerCriticalRollReaction} from "core/virtual_machine/instructions/instructions";
 import {
@@ -17,7 +18,7 @@ export const interpret_trigger_critical_roll_reaction = ({
 
     if (!has_critical_hit) return
 
-    const activator = game_queries.evaluate_creature(game_state.vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
+    const activator = cast_creature(game_state.vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
 
     offer_trigger_reactions({
         game_state,

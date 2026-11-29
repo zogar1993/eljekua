@@ -1,3 +1,4 @@
+import {cast_creature} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionForceMovement} from "core/virtual_machine/instructions/instructions";
 import {assert_unreachable} from "stdlib/assert";
@@ -7,7 +8,7 @@ export const interpret_force_movement = ({
                                              game_queries,
                                              game_events,
                                          }: InterpretInstructionProps<InstructionForceMovement>) => {
-    const creature = game_queries.evaluate_creature(instruction.target)
+    const creature = cast_creature(game_queries.evaluate(instruction.target))
     switch (instruction.movement_type) {
         case "push": {
             const destination = game_queries.evaluate_positions(instruction.destination)
