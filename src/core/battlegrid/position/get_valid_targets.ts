@@ -64,7 +64,8 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
     }
 
     const results: Array<Position> = []
-    const excluded_positions = instruction.exclude.flatMap(node => game_queries.evaluate_positions(node))
+    const excluded_positions = ('exclude' in instruction ? instruction.exclude : [])
+        .flatMap(node => game_queries.evaluate_positions(node))
     for (const position of valid_targets) {
         if (excluded_positions.some(excluded => positions_share_surface(excluded, position))) continue
         results.push(position)
