@@ -94,9 +94,10 @@ const interpret_creature_rule = ({instruction: {status, variables}, game_queries
         case "gain_defense_bonus":
             return {
                 type: "gain_defense_bonus",
-                against_creatures: status.against_creatures ? cast_creatures(game_queries.evaluate(status.against_creatures)) : null,
+                conditions: status.conditions,
+                variables: transform_record_values(variables, (key) => vm_state.get_variable(key)),
                 defense: status.defense,
-                value: cast_number_resolved_expr(game_queries.evaluate(status.value))
+                value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
             }
         case "gain_resistance":
             return {

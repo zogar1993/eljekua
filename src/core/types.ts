@@ -145,7 +145,7 @@ export type IRInstructionApplyStatus = {
         type: "gain_defense_bonus"
         value: number | string
         defense: DefenseCode
-        against_creatures?: string,
+        conditions?: Array<string>
     } | {
         type: "slowed"
     }

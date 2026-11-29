@@ -203,7 +203,7 @@ export type InstructionApplyStatus = {
         type: "gain_defense_bonus"
         value: AstNode
         defense: DefenseCode
-        against_creatures: AstNode | null,
+        conditions: Array<AstNode>
     } | {
         type: "slowed"
     }

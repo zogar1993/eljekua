@@ -1,4 +1,4 @@
-import {cast_boolean, cast_creature, cast_number_expr, cast_attack_rolls} from "core/game_state/GameQueries";
+import {cast_creature, cast_number_expr, cast_attack_rolls} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {
@@ -10,12 +10,11 @@ import {
 } from "core/virtual_machine/expressions/number_utils";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import {creature_rule_applies_to_damage_type} from "core/battlegrid/creatures/Creature";
+import {evaluate_creature_rule_conditions} from "core/battlegrid/creatures/evaluate_creature_rule_conditions";
 import type {InstructionApplyDamage} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import type {GameQueries} from "core/game_state/GameQueries";
 import type {VMState} from "core/virtual_machine/VMState";
-import type {AstNode} from "core/expressions/parser/nodes/AstNode";
-import type {Expr} from "core/virtual_machine/expressions/types";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {subtract_damage_from_creature} from "core/battlegrid/creatures/temporary_hit_points";
 
@@ -132,17 +131,6 @@ const get_damage_modifier = ({
 
 export const BASE_RESISTANCE: ExprNumberResolved = {type: "number_resolved", description: "base resistance", value: 0}
 
-const creature_rule_applies_to_attacker_conditions = (
-    rule: {conditions: Array<AstNode>, variables: Record<string, Expr>},
-    attacker: Creature,
-    game_queries: GameQueries,
-    vm_state: VMState,
-): boolean => {
-    vm_state.set_variables(rule.variables)
-    vm_state.set_variable(SYSTEM_KEYWORD.ATTACKER, {type: "creatures", value: [attacker]})
-    return rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))
-}
-
 const get_creature_resistances = ({
     defender,
     attacker,
@@ -165,7 +153,7 @@ const get_creature_resistances = ({
 
     for (const {rule} of defender.statuses) {
         if (rule.type === "gain_resistance") {
-            if (creature_rule_applies_to_attacker_conditions(rule, attacker, game_queries, vm_state)
+            if (evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})
                 && effect_applies_to_damage_type(rule, damage_type))
                 type_resistances.push(rule.value)
         }
@@ -196,7 +184,7 @@ const get_creature_vulnerabilities = ({
 
     for (const {rule} of defender.statuses) {
         if (rule.type === "gain_vulnerability") {
-            if (creature_rule_applies_to_attacker_conditions(rule, attacker, game_queries, vm_state)
+            if (evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})
                 && effect_applies_to_damage_type(rule, damage_type))
                 type_vulnerabilities.push(rule.value)
         }

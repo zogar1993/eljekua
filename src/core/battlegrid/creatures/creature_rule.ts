@@ -49,7 +49,8 @@ export type CreatureRuleGainDefenseBonus = {
     type: "gain_defense_bonus"
     value: ExprNumberResolved
     defense: DefenseCode
-    against_creatures: Array<Creature> | null
+    conditions: Array<AstNode>
+    variables: Record<string, Expr>
 }
 
 export type CreatureRuleRestrictTargeting = {
@@ -85,8 +86,3 @@ export const creature_rule_applies_to_damage_type = (
     return rule.against_damage_types === null || rule.against_damage_types.includes(damage_type)
 }
 
-export const creature_rule_applies_to_attacker = ({rule, attacker}: {
-    rule: CreatureRuleGainDefenseBonus
-    attacker: Creature
-}): boolean =>
-    rule.against_creatures === null || rule.against_creatures.includes(attacker)

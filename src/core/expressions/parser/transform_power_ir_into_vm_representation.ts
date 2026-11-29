@@ -459,13 +459,17 @@ const transform_apply_status_ir = (ir: IRInstructionApplyStatus): InstructionApp
                     (key) => SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`)
                 )
             }
-        case "gain_defense_bonus":
+        case "gain_defense_bonus": {
+            const defense_bonus_conditions = status.conditions?.map(condition => to_ast(condition)) ?? []
             return {
                 type: "gain_defense_bonus",
-                against_creatures: status.against_creatures ? to_ast(status.against_creatures) : null,
+                conditions: defense_bonus_conditions.map(condition => rename_ast_keywords(condition,
+                    (key) => SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`,
+                )),
                 defense: status.defense,
-                value: to_ast(status.value)
+                value: to_ast(status.value),
             }
+        }
         case "slowed":
             return {type: "slowed"}
         default:

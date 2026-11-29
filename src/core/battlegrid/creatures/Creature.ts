@@ -21,7 +21,6 @@ export type {
 export {
     create_gain_resistance_rule,
     create_gain_vulnerability_rule,
-    creature_rule_applies_to_attacker,
     creature_rule_applies_to_damage_type,
 } from "core/battlegrid/creatures/creature_rule";
 

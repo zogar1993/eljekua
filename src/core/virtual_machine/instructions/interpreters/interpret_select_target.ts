@@ -68,7 +68,13 @@ export const interpret_select_target = ({
         const attack = cast_number(game_queries.evaluate(instruction.attack_roll.attack))
 
         const defense_code = instruction.attack_roll.defense
-        const defense = get_creature_defense_for_attack({defender, defense_code, attacker: owner}).value
+        const defense = get_creature_defense_for_attack({
+            defender,
+            defense_code,
+            attacker: owner,
+            game_queries,
+            vm_state,
+        }).value
 
         const chance = bound_minmax(0, (attack + 20 - defense + 1) * 5, 100)
 

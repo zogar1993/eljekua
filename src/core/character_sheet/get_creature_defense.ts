@@ -1,5 +1,7 @@
 import type {Creature} from "core/battlegrid/creatures/Creature";
-import {creature_rule_applies_to_attacker} from "core/battlegrid/creatures/creature_rule";
+import {evaluate_creature_rule_conditions} from "core/battlegrid/creatures/evaluate_creature_rule_conditions";
+import type {GameQueries} from "core/game_state/GameQueries";
+import type {VMState} from "core/virtual_machine/VMState";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {add_numbers_resolved} from "core/virtual_machine/expressions/number_utils";
 import {get_creature_half_level} from "core/character_sheet/get_creature_half_level";
@@ -24,10 +26,18 @@ export const get_creature_defense = ({creature, defense_code}: {
     }
 }
 
-export const get_creature_defense_for_attack = ({defender, defense_code, attacker}: {
+export const get_creature_defense_for_attack = ({
+    defender,
+    defense_code,
+    attacker,
+    game_queries,
+    vm_state,
+}: {
     defender: Creature,
     defense_code: DefenseCode,
     attacker: Creature,
+    game_queries: GameQueries,
+    vm_state: VMState,
 }): ExprNumberResolved => {
     const parts: Array<ExprNumberResolved> = [get_creature_defense({creature: defender, defense_code})]
 
@@ -35,7 +45,7 @@ export const get_creature_defense_for_attack = ({defender, defense_code, attacke
     for (const {rule} of defender.statuses)
         if (rule.type === "gain_defense_bonus"
             && rule.defense === defense_code
-            && creature_rule_applies_to_attacker({rule, attacker}))
+            && evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state}))
             parts.push(rule.value)
 
     return add_numbers_resolved(parts)
