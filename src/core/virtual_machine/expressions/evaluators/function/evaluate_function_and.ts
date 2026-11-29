@@ -1,9 +1,10 @@
 import type {ExprBoolean} from "core/virtual_machine/expressions/types";
-import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {EvaluateAstProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunction";
 import {assert_parameters_amount_is_at_least} from "core/virtual_machine/expressions/asserts";
 import {assert} from "stdlib/assert";
 
-export const evaluate_function_and = ({node, game_queries}: EvaluateFunctionProps): ExprBoolean => {
+export const evaluate_function_and = ({node, game_queries}: EvaluateAstProps<AstNodeFunction>): ExprBoolean => {
     assert_parameters_amount_is_at_least(node, 2)
 
     const parameters = node.parameters.map(parameter => game_queries.evaluate(parameter))

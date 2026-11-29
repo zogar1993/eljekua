@@ -1,5 +1,6 @@
 import type {ExprNumber} from "core/virtual_machine/expressions/types";
-import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {EvaluateAstProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunction";
 import {
     add_numbers,
     add_numbers_resolved,
@@ -8,7 +9,7 @@ import {
 } from "core/virtual_machine/expressions/number_utils";
 import {assert_unreachable} from "stdlib/assert";
 
-export const evaluate_function_add = ({node, game_queries}: EvaluateFunctionProps): ExprNumber => {
+export const evaluate_function_add = ({node, game_queries}: EvaluateAstProps<AstNodeFunction>): ExprNumber => {
     const params = node.parameters.map(parameter => game_queries.evaluate(parameter))
 
     if (params.every(is_number_resolved))

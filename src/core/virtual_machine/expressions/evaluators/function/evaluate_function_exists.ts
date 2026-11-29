@@ -1,9 +1,10 @@
 import type {ExprBoolean} from "core/virtual_machine/expressions/types";
-import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {EvaluateAstProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunction";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import {AST_NODE} from "core/virtual_machine/expressions/AST_NODE";
 
-export const evaluate_function_exists = ({node, game_state}: EvaluateFunctionProps): ExprBoolean => {
+export const evaluate_function_exists = ({node, game_state}: EvaluateAstProps<AstNodeFunction>): ExprBoolean => {
     assert_parameters_amount_equals(node, 1)
     const parameter = AST_NODE.as_keyword(node.parameters[0])
     const {vm_state} = game_state

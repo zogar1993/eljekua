@@ -1,12 +1,13 @@
 import {cast_creature} from "core/game_state/GameQueries";
 import type {ExprCreatures} from "core/virtual_machine/expressions/types";
-import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {EvaluateAstProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunction";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import type {BattleGrid} from "core/battlegrid/BattleGrid";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import {get_f1_positions_within_distance} from "core/battlegrid/position/get_f1_positions_within_distance";
 
-export const evaluate_function_adjacent_creatures = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprCreatures => {
+export const evaluate_function_adjacent_creatures = ({node, game_state, game_queries}: EvaluateAstProps<AstNodeFunction>): ExprCreatures => {
     assert_parameters_amount_equals(node, 1)
 
     const creature = cast_creature(game_queries.evaluate(node.parameters[0]))

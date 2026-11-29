@@ -1,11 +1,12 @@
 import {cast_boolean, cast_positions} from "core/game_state/GameQueries";
 import type {ExprPositions} from "core/virtual_machine/expressions/types";
-import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {EvaluateAstProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunction";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import type {Position} from "core/battlegrid/Position";
 import {AST_NODE} from "core/virtual_machine/expressions/AST_NODE";
 
-export const evaluate_function_filter = ({node, game_state, game_queries}: EvaluateFunctionProps): ExprPositions => {
+export const evaluate_function_filter = ({node, game_state, game_queries}: EvaluateAstProps<AstNodeFunction>): ExprPositions => {
     assert_parameters_amount_equals(node, 3)
 
     const positions = cast_positions(game_queries.evaluate(node.parameters[0]))

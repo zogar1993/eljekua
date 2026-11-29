@@ -1,5 +1,6 @@
 import type {Expr} from "core/virtual_machine/expressions/types";
-import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {EvaluateAstProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
+import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunction";
 import {FUNCTION_NAME} from "core/expressions/function_names";
 import {assert_unreachable} from "stdlib/assert";
 import {evaluate_function_add} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_add";
@@ -117,7 +118,7 @@ import {
     evaluate_function_includes
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_includes";
 
-export const evaluate_function = ({node, game_state, game_queries}: EvaluateFunctionProps): Expr => {
+export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstProps<AstNodeFunction>): Expr => {
     switch (node.name) {
         case FUNCTION_NAME.ADD:
             return evaluate_function_add({node, game_state, game_queries})
