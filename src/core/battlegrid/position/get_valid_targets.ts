@@ -1,4 +1,4 @@
-import {cast_creature, type GameQueries} from "core/game_state/GameQueries";
+import {cast_creature, cast_positions, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import type {BattleGrid} from "core/battlegrid/BattleGrid";
 import {are_creatures_allied} from "core/battlegrid/creatures/are_creatures_allied";
@@ -32,7 +32,7 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
         if (instruction.destination_requirement) {
         //TODO this is a bit fishy, check later
             game_state.vm_state.set_variable(SYSTEM_KEYWORD.TARGETS, {type: "positions", value: valid_targets})
-            const possibilities = game_queries.evaluate_positions(instruction.destination_requirement)
+            const possibilities = cast_positions(game_queries.evaluate(instruction.destination_requirement))
 
             const restricted: Array<Position> = []
             for (const position of valid_targets)
@@ -65,7 +65,7 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
 
     const results: Array<Position> = []
     const excluded_positions = ('exclude' in instruction ? instruction.exclude : [])
-        .flatMap(node => game_queries.evaluate_positions(node))
+        .flatMap(node => cast_positions(game_queries.evaluate(node)))
     for (const position of valid_targets) {
         if (excluded_positions.some(excluded => positions_share_surface(excluded, position))) continue
         results.push(position)

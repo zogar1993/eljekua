@@ -1,4 +1,4 @@
-import {cast_creature, type GameQueries} from "core/game_state/GameQueries";
+import {cast_creature, cast_position, type GameQueries} from "core/game_state/GameQueries";
 import {assert_is_footprint_one} from "core/battlegrid/Position";
 import {get_reach_movement} from "core/battlegrid/position/get_reach_movement";
 import {get_reach_melee} from "core/battlegrid/position/get_reach_melee";
@@ -47,7 +47,7 @@ export const get_reach = ({instruction, battle_grid, game_queries}: {
             return get_reach_area_burst({origin, distance, battle_grid})
         }
         case "push": {
-            const anchor = game_queries.evaluate_position(instruction.anchor)
+            const anchor = cast_position(game_queries.evaluate(instruction.anchor))
             const defender = cast_creature(game_queries.evaluate(instruction.defender))
             const distance = game_queries.evaluate_number(instruction.distance)
             return get_reach_push({anchor, defender, distance, battle_grid})

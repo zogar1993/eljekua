@@ -22,10 +22,6 @@ export const create_game_queries = ({game_state}: {
         //TODO fix evaluates, as they are not really evaluating, but just parsing
         evaluate: (node: AstNode) => evaluate_ast({node, game_state}),
 
-        evaluate_position: (input: AstNode | Expr): Position =>
-            cast_position(resolve_expr(input)),
-        evaluate_positions: (input: AstNode | Expr): Array<Position> =>
-            cast_positions(resolve_expr(input)),
         evaluate_collection: (input: AstNode | Expr): Array<Expr> =>
             cast_collection(resolve_expr(input)),
         evaluate_numbers_resolved: (input: AstNode | Expr): Array<ExprNumberResolved> =>
@@ -72,7 +68,7 @@ export const cast_creatures = (expr: Expr): Array<Creature> => {
     return throw_could_not_cast({expr, to: "creatures"})
 }
 
-const cast_position = (expr: Expr): Position => {
+export const cast_position = (expr: Expr): Position => {
     if (expr.type === "positions") {
         assert_has_length_one(expr.value)
         return expr.value[0]
@@ -84,7 +80,7 @@ const cast_position = (expr: Expr): Position => {
     return throw_could_not_cast({expr, to: "position"})
 }
 
-const cast_positions = (expr: Expr): Array<Position> => {
+export const cast_positions = (expr: Expr): Array<Position> => {
     if (expr.type === "positions") return expr.value
     if (expr.type === "creatures") return expr.value.map(creature => creature.data.position)
     return throw_could_not_cast({expr, to: "positions"})

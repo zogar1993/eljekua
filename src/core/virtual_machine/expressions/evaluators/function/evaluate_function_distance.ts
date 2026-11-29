@@ -1,3 +1,4 @@
+import {cast_position} from "core/game_state/GameQueries";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import type {EvaluateFunctionProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
@@ -8,8 +9,8 @@ export const evaluate_function_distance = ({node, game_state, game_queries}: Eva
 
     const parameters = node.parameters.map(parameter => game_queries.evaluate(parameter))
 
-    const a = game_queries.evaluate_position(parameters[0])
-    const b = game_queries.evaluate_position(parameters[1])
+    const a = cast_position(parameters[0])
+    const b = cast_position(parameters[1])
 
     return {
         type: "number_resolved",
