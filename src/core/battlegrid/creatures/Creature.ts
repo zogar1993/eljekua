@@ -3,7 +3,7 @@ import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import {ACTION_TYPE_EXPENDITURE_ORDER} from "core/battlegrid/creatures/ActionType";
 import {StatusCollection} from "core/battlegrid/creatures/StatusCollection";
-import {remove_from_array_by_index} from "stdlib/array";
+import {remove_from_array_at_index} from "stdlib/array";
 import {assert_unreachable} from "stdlib/assert";
 import {BASIC_ATTACK_ACTIONS, BASIC_MOVEMENT_ACTIONS} from "data/powers/basic";
 
@@ -74,7 +74,7 @@ export const expend_creature_action = ({creature, action}: { creature: Creature,
         const index = creature.available_actions.indexOf(expenditure)
 
         if (index >= 0) {
-            creature.available_actions = remove_from_array_by_index(creature.available_actions, index)
+            remove_from_array_at_index(creature.available_actions, index)
             return
         }
     }

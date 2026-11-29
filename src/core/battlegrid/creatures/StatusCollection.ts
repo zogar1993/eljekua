@@ -9,6 +9,7 @@ import type {
     CreatureRuleSlowed,
 } from "core/battlegrid/creatures/creature_rule";
 import type {Status} from "core/battlegrid/creatures/Creature";
+import {remove_from_array_at_index} from "stdlib/array";
 
 export type StatusRuleType = CreatureRule["type"];
 
@@ -52,7 +53,7 @@ export class StatusCollection {
         for (const [key, statuses] of this.map) {
             for (let i = statuses.length - 1; i >= 0; i--)
                 if (should_remove(statuses[i]))
-                    statuses.splice(i, 1)
+                    remove_from_array_at_index(statuses, i)
 
             if (statuses.length === 0)
                 this.map.delete(key);

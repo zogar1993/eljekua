@@ -9,7 +9,7 @@ import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import {TURN_ACTION_TYPES} from "core/battlegrid/creatures/ActionType";
 import type {Power} from "core/expressions/parser/transform_power_ir_into_vm_representation";
-import {remove_from_array_by_index} from "stdlib/array";
+import {new_array_removing_index} from "stdlib/array";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {FUNCTION_NAME} from "core/expressions/function_names";
 import {assert_unreachable} from "stdlib/assert";
@@ -99,5 +99,5 @@ const remove_default_targeting_instruction = (instructions: Array<Instruction>) 
         instruction.target_label === SYSTEM_KEYWORD.PRIMARY_TARGET
     )
     if (index === -1) return instructions
-    return remove_from_array_by_index(instructions, index)
+    return new_array_removing_index(instructions, index)
 }
