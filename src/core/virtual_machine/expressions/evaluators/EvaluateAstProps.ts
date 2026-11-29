@@ -5,7 +5,8 @@ import type {GameState} from "core/game_state/GameState";
 
 export type EvaluateAstProps<N extends AstNode = AstNode> = {
     node: N
-    game_state: GameState
+    game_state: GameState,
+    game_queries: GameQueries
 }
 
 export type EvaluateFunctionProps = EvaluateAstProps<AstNodeFunction> & {

@@ -9,21 +9,20 @@ import {evaluate_function} from "core/virtual_machine/expressions/evaluators/fun
 import {create_game_queries} from "core/game_state/GameQueries";
 import {assert_unreachable} from "stdlib/assert";
 
-export const evaluate_ast = ({node, game_state}: EvaluateAstProps): Expr => {
+export const evaluate_ast = ({node, ...props}: EvaluateAstProps): Expr => {
     switch (node.type) {
         case "number":
-            return evaluate_number({node, game_state})
+            return evaluate_number({node, ...props})
         case "string":
-            return evaluate_string({node, game_state})
+            return evaluate_string({node, ...props})
         case "weapon":
-            return evaluate_weapon({node, game_state})
+            return evaluate_weapon({node, ...props})
         case "dice":
-            return evaluate_dice({node, game_state})
+            return evaluate_dice({node, ...props})
         case "keyword":
-            return evaluate_keyword({node, game_state})
+            return evaluate_keyword({node, ...props})
         case "function":
-            //TODO NEXT create_game_queries here is not good
-            return evaluate_function({node, game_state, game_queries: create_game_queries({game_state})})
+            return evaluate_function({node, ...props})
         default:
             assert_unreachable(`evaluator for type '${(node as { type: string }).type}' does not exist`)
     }

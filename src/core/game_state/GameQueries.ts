@@ -11,12 +11,13 @@ import {assert_has_length_one, assert_unreachable} from "stdlib/assert";
 export const create_game_queries = ({game_state}: {
     game_state: GameState
 }) => {
-    return {
+    const game_queries = {
         // This is called "evaluate" instead of "interpret"
         // to distinguish the expressions that evaluate to a value
         // from the interpreting of instructions that affect the game context.
-        evaluate: (node: AstNode) => evaluate_ast({node, game_state}),
+        evaluate: (node: AstNode) => evaluate_ast({node, game_state, game_queries}),
     }
+    return game_queries;
 }
 
 export type GameQueries = ReturnType<typeof create_game_queries>
