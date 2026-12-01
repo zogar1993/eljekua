@@ -1,7 +1,7 @@
 import type {IRPower} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 
-export const power_resolute_shield: IRPower = {
+export const power: IRPower = {
     name: "Resolute Shield",
     description: "As you slash into your foe, you pull your shield into a defensive position between the two of you, guaranteeing that it absorbs at least some of your enemy's attack.",
     keywords: ["Martial", "Weapon"],

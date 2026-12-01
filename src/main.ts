@@ -1,9 +1,6 @@
 import {create_action_log} from "web/core/action_log/ActionLog";
 import type {Creature} from "core/battlegrid/creatures/Creature";
-import {ROGUE_POWERS} from "data/powers/rogue";
-import {FIGHTER_POWERS} from "data/powers/fighter";
-import {WIZARD_POWERS} from "data/powers/wizard";
-import {CLERIC_POWERS} from "data/powers/cleric";
+import {transform_ir_powers} from "core/expressions/parser/transform_ir_powers";
 import type {Monster} from "data/monsters/Monster";
 import {evil_ritualist} from "data/monsters/EvilRitualist";
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
@@ -31,6 +28,18 @@ import {OPAQUE_SOLID_WALL, OPAQUE_TRANSVERSABLE_WALL} from "core/battlegrid/Stru
 import type {Structure} from "core/battlegrid/Structure";
 import {initialize_battle_grid_ui} from "web/core/battle_grid/BattleGridUI";
 import {create_option_buttons_ui} from "web/core/creature_option_buttons/CreatureOptionButtons";
+import {power as sure_strike} from "data/powers/fighter/sure_strike";
+import {power as cleave} from "data/powers/fighter/cleave";
+import {power as reaping_strike} from "data/powers/fighter/reaping_strike";
+import {power as tide_of_iron} from "data/powers/fighter/tide_of_iron";
+import {power as brash_strike} from "data/powers/fighter/brash_strike";
+import {power as crushing_surge} from "data/powers/fighter/crushing_surge";
+import {power as resolute_shield} from "data/powers/fighter/resolute_shield";
+import {power as shield_faint} from "data/powers/fighter/shield_faint";
+import {power as cause_fear} from "data/powers/cleric/cause_fear";
+import {power as lance_of_faith} from "data/powers/cleric/lance_of_faith";
+import {power as priests_shield} from "data/powers/cleric/priests_shield";
+import {power as righteous_brand} from "data/powers/cleric/righteous_brand";
 
 const game_events = create_game_events()
 const game_state = create_game_state({game_events, battle_grid_size: {x: 10, y: 10}})
@@ -62,7 +71,16 @@ const start_battle = create_start_battle({game_state, instruction_loop, game_eve
         hp_max: 10,
         level: 20,
         attributes: Object.fromEntries(Object.values(ATTRIBUTES).map(attr => [attr, 14])) as Creature["data"]["attributes"],
-        powers: FIGHTER_POWERS,
+        powers: transform_ir_powers([
+            sure_strike,
+            cleave,
+            reaping_strike,
+            tide_of_iron,
+            brash_strike,
+            crushing_surge,
+            resolute_shield,
+            shield_faint,
+        ]),
         team: 1
     })
     const maik = build_character({
@@ -74,7 +92,7 @@ const start_battle = create_start_battle({game_state, instruction_loop, game_eve
         hp_max: 10,
         level: 1,
         attributes: Object.fromEntries(Object.values(ATTRIBUTES).map(attr => [attr, 14])) as Creature["data"]["attributes"],
-        powers: CLERIC_POWERS,
+        powers: transform_ir_powers([cause_fear, lance_of_faith, priests_shield, righteous_brand]),
         team: 1
     })
 

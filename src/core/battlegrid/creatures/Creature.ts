@@ -5,7 +5,14 @@ import {ACTION_TYPE_EXPENDITURE_ORDER} from "core/battlegrid/creatures/ActionTyp
 import {StatusCollection} from "core/battlegrid/creatures/StatusCollection";
 import {remove_from_array_at_index} from "stdlib/array";
 import {assert_unreachable} from "stdlib/assert";
-import {BASIC_ATTACK_ACTIONS, BASIC_MOVEMENT_ACTIONS} from "data/powers/basic";
+import {transform_ir_powers} from "core/expressions/parser/transform_ir_powers";
+import {power as walk} from "data/powers/basic/walk";
+import {power as shift} from "data/powers/basic/shift";
+import {power as melee_basic_attack} from "data/powers/basic/melee_basic_attack";
+import {power as opportunity_attack} from "data/powers/basic/opportunity_attack";
+
+const BASIC_MOVEMENT_ACTIONS = transform_ir_powers([walk, shift])
+const BASIC_ATTACK_ACTIONS = transform_ir_powers([melee_basic_attack, opportunity_attack])
 
 export type Status = {
     durations: Array<StatusDuration>
