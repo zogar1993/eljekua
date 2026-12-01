@@ -22,7 +22,7 @@
       "DOM"
     ],
     "sourceMap": true,
-    "types": ["jest", "jest-extended"]
+    "types": ["jest", "jest-extended", "node"]
   },
   "include": [
     "./src/**/*.ts"

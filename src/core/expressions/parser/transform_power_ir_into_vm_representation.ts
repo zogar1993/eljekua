@@ -69,9 +69,12 @@ export const transform_power_ir_into_vm_representation = (power: IRPower): Power
         instructions: instructions
     }
 
-    // Lazy import avoids circular dependency: Creature -> basic powers -> this module.
-    const {run_power_tests} = require("core/expressions/parser/run_power_tests") as typeof import("core/expressions/parser/run_power_tests")
-    run_power_tests({power_ir: power, power: result})
+    //TODO we can remove this eventually
+    if (process.env.SKIP_BUNDLED_POWER_TESTS_ON_TRANSFORM !== "1") {
+        // Lazy import avoids circular dependency: Creature -> basic powers -> this module.
+        const {run_power_tests} = require("core/expressions/parser/run_power_tests") as typeof import("core/expressions/parser/run_power_tests")
+        run_power_tests({power_ir: power, power: result})
+    }
 
     return result
 }

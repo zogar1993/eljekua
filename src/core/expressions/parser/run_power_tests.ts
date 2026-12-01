@@ -11,15 +11,12 @@ import {create_add_creature_to_game} from "core/use_cases/add_creature_to_game";
 import {create_start_battle} from "core/use_cases/start_battle";
 import {create_set_current_turn_to_creature} from "core/use_cases/gameplay/set_current_turn_to_creature";
 import type {
-    IRInstruction,
     IRPower,
     IRPowerTest,
     IRPowerTestAssertion,
     IRPowerTestCreature,
     IRPowerTestStep,
 } from "core/types";
-import {IR_INSTRUCTION_TYPE} from "core/types";
-import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {INTERACTION_NONE, INTERACTION_TYPE} from "core/interactions/Interactions";
 import {ATTRIBUTES} from "core/character_sheet/attributes";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -38,7 +35,7 @@ export const run_power_tests = ({power_ir, power}: { power_ir: IRPower, power: P
         run_power_test({power_name: power_ir.name, power, test})
 }
 
-const run_power_test = ({power_name, power, test}: {
+export const run_power_test = ({power_name, power, test}: {
     power_name: string,
     power: Power,
     test: IRPowerTest,
@@ -285,40 +282,3 @@ const assert_position_equal = (actual: Position, expected: Position) => {
 }
 
 const position_label = (position: Position) => `(${position.x}, ${position.y})`
-
-export const collect_nested_ir_powers = (power: IRPower): Array<IRPower> =>
-    collect_ir_powers_from_instructions([
-        ...collect_instruction_lists(power.roll?.hit),
-        ...collect_instruction_lists(power.roll?.miss),
-        ...collect_instruction_lists(power.roll?.before_consequences),
-        ...collect_instruction_lists(power.effect),
-    ])
-
-const collect_instruction_lists = (instructions: Array<IRInstruction> | undefined): Array<Array<IRInstruction>> =>
-    instructions === undefined ? [] : [instructions]
-
-const collect_ir_powers_from_instructions = (instruction_lists: Array<Array<IRInstruction>>): Array<IRPower> => {
-    const nested: Array<IRPower> = []
-
-    const visit = (instructions: Array<IRInstruction>) => {
-        for (const instruction of instructions) {
-            if (instruction.type === INSTRUCTION_TYPE.SAVE_VARIABLE && "power" in instruction)
-                nested.push(instruction.power)
-
-            if (instruction.type === INSTRUCTION_TYPE.OPTIONS)
-                for (const option of instruction.options)
-                    visit(option.instructions)
-
-            if (instruction.type === IR_INSTRUCTION_TYPE.CONDITION) {
-                visit(instruction.instructions_true)
-                if (instruction.instructions_false !== undefined)
-                    visit(instruction.instructions_false)
-            }
-        }
-    }
-
-    for (const instructions of instruction_lists)
-        visit(instructions)
-
-    return nested
-}
