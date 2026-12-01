@@ -3,6 +3,8 @@ import {
     transform_power_ir_into_vm_representation
 } from "core/expressions/parser/transform_power_ir_into_vm_representation";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
+import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
+import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {power_resolute_shield} from "data/powers/fighter/resolute_shield";
 import {power_shield_faint} from "data/powers/fighter/shield_faint";
 
@@ -127,6 +129,18 @@ const reaping_strike: IRPower = {
     },
 }
 
+const TIDE_OF_IRON_FIGHTER_POSITION = {x: 2, y: 2, footprint: 1} as const
+const TIDE_OF_IRON_TARGET_POSITION = {x: 3, y: 2, footprint: 1} as const
+const TIDE_OF_IRON_PUSHED_POSITION = {x: 4, y: 2, footprint: 1} as const
+
+const tide_of_iron_hit_setup = [
+    {step: "start_battle" as const},
+    {step: "turn" as const, creature: "fighter"},
+    {step: "select_option" as const, creature: "fighter", option: "Tide of Iron"},
+    {step: "select_target" as const, creature: "fighter", target: "target"},
+    {step: "select_hit" as const, creature: "fighter", target: "target", hit_status: HIT_STATUS.HIT},
+]
+
 const tide_of_iron: IRPower = {
     name: "Tide of Iron",
     class: "Fighter",
@@ -223,6 +237,68 @@ const tide_of_iron: IRPower = {
             }
         ]
     },
+    tests: [
+        {
+            name: "cannot push a creature two sizes larger",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [
+                {name: "fighter", role: "owner", position: TIDE_OF_IRON_FIGHTER_POSITION, team: 1},
+                {name: "target", position: TIDE_OF_IRON_TARGET_POSITION, team: 2, size: "huge"},
+            ],
+            steps: tide_of_iron_hit_setup,
+            assertions: [{assert: "options_exclude", options: ["Push"]}],
+        },
+        {
+            name: "can choose not to push",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [
+                {name: "fighter", role: "owner", position: TIDE_OF_IRON_FIGHTER_POSITION, team: 1},
+                {name: "target", position: TIDE_OF_IRON_TARGET_POSITION, team: 2},
+            ],
+            steps: [
+                ...tide_of_iron_hit_setup,
+                {step: "select_option", creature: "fighter", option: "Don't Push"},
+            ],
+            assertions: [
+                {assert: "position", creature: "fighter", at: TIDE_OF_IRON_FIGHTER_POSITION},
+                {assert: "position", creature: "target", at: TIDE_OF_IRON_TARGET_POSITION},
+            ],
+        },
+        {
+            name: "can push without following",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [
+                {name: "fighter", role: "owner", position: TIDE_OF_IRON_FIGHTER_POSITION, team: 1},
+                {name: "target", position: TIDE_OF_IRON_TARGET_POSITION, team: 2},
+            ],
+            steps: [
+                ...tide_of_iron_hit_setup,
+                {step: "select_option", creature: "fighter", option: "Push"},
+                {step: "select_option", creature: "fighter", option: "Don't Follow"},
+            ],
+            assertions: [
+                {assert: "position", creature: "fighter", at: TIDE_OF_IRON_FIGHTER_POSITION},
+                {assert: "position", creature: "target", at: TIDE_OF_IRON_PUSHED_POSITION},
+            ],
+        },
+        {
+            name: "can push and follow",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [
+                {name: "fighter", role: "owner", position: TIDE_OF_IRON_FIGHTER_POSITION, team: 1},
+                {name: "target", position: TIDE_OF_IRON_TARGET_POSITION, team: 2},
+            ],
+            steps: [
+                ...tide_of_iron_hit_setup,
+                {step: "select_option", creature: "fighter", option: "Push"},
+                {step: "select_option", creature: "fighter", option: "Follow"},
+            ],
+            assertions: [
+                {assert: "position", creature: "fighter", at: TIDE_OF_IRON_TARGET_POSITION},
+                {assert: "position", creature: "target", at: TIDE_OF_IRON_PUSHED_POSITION},
+            ],
+        },
+    ],
 }
 
 const brash_strike: IRPower = {

@@ -8,7 +8,11 @@ import type {
     CreatureRuleGrantCombatAdvantage,
 } from "core/battlegrid/creatures/creature_rule";
 import {MODIFIER_TYPE} from "core/battlegrid/creatures/Modifier";
+import type {Position} from "core/battlegrid/Position";
+import type {Size} from "core/battlegrid/creatures/SIZES";
 import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
+import type {InteractionType} from "core/interactions/Interactions";
+import type {AttackRollResolutionMode} from "core/settings/AttackRollResolutionMode";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {
     TriggerInterception,
@@ -51,6 +55,44 @@ export type IRPower = {
         miss?: Array<IRInstruction>
     }
     effect?: Array<IRInstruction>
+    tests?: Array<IRPowerTest>
+}
+
+export type IRPowerTestCreature = {
+    name: string
+    role?: "owner"
+    position: Position
+    team?: number | null
+    size?: Size
+    level?: number
+    speed?: number
+    hp_current?: number
+    hp_max?: number
+}
+
+export type IRPowerTestStep =
+    | { step: "start_battle" }
+    | { step: "turn", creature: string }
+    | { step: "select_option", creature: string, option: string }
+    | { step: "select_target", creature: string, target: string }
+    | { step: "select_hit", creature: string, target: string, hit_status: HitStatus }
+    | { step: "select_path", creature: string, path: Array<Position> }
+
+export type IRPowerTestAssertion =
+    | { assert: "position", creature: string, at: Position }
+    | { assert: "hp", creature: string, hp_current: number }
+    | { assert: "options_include", options: Array<string> }
+    | { assert: "options_exclude", options: Array<string> }
+    | { assert: "interaction", type: InteractionType }
+    | { assert: "can_select_option", option: string }
+
+export type IRPowerTest = {
+    name: string
+    battle_grid_size?: { x: number, y: number }
+    attack_roll_resolution?: AttackRollResolutionMode
+    creatures: Array<IRPowerTestCreature>
+    steps: Array<IRPowerTestStep>
+    assertions: Array<IRPowerTestAssertion>
 }
 
 type Targeting =
