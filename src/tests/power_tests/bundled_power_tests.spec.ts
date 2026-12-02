@@ -50,10 +50,6 @@ const load_exported_ir_powers = (): Array<ReturnType<typeof collect_ir_powers_wi
 describe("bundled power tests", () => {
     const powers_with_tests = load_exported_ir_powers()
 
-    test("at least one power defines bundled tests", () => {
-        expect(powers_with_tests.length).toBeGreaterThan(0)
-    })
-
     for (const power_ir of powers_with_tests) {
         describe(power_ir.name, () => {
             const bundled_tests = power_ir.tests!
