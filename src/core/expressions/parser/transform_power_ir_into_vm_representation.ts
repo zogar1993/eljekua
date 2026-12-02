@@ -539,7 +539,7 @@ const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): 
         case "apply_defense_modifier":
             return {
                 type: "apply_defense_modifier",
-                defense: status.defense,
+                defenses: status.defenses,
                 value: to_ast(status.value),
             }
         case "on_hit":

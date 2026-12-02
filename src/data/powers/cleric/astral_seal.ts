@@ -9,21 +9,8 @@ const ALLY_POSITION = {x: 2, y: 1, footprint: 1} as const
 const ENEMY_POSITION = {x: 3, y: 1, footprint: 1} as const
 const MELEE_CLERIC_POSITION = {x: 2, y: 1, footprint: 1} as const
 
-const DEFENSES: Array<DefenseCode> = ["ac", "fortitude", "reflex", "will"]
 const SEALED_DEFENSE_TOTAL = 10
 const UNSSEALED_DEFENSE_TOTAL = 12
-
-//TODO instead of having all of these conditions, make it so that you can affect several defenses at once
-const astral_seal_defense_penalties: Array<IRInstruction> = DEFENSES.map(defense => ({
-    type: INSTRUCTION_TYPE.APPLY_STATUS,
-    target_label: "primary_target",
-    duration: "until_end_of_your_next_turn",
-    status: {
-        type: "apply_defense_modifier",
-        value: -2,
-        defense,
-    },
-}))
 
 const seal_hit_setup = [
     {step: "start_battle" as const},
@@ -74,7 +61,16 @@ export const power: IRPower = {
         attack: "wis",
         defense: "reflex",
         hit: [
-            ...astral_seal_defense_penalties,
+            {
+                type: INSTRUCTION_TYPE.APPLY_STATUS,
+                target_label: "primary_target",
+                duration: "until_end_of_your_next_turn",
+                status: {
+                    type: "apply_defense_modifier",
+                    value: -2,
+                    defenses: ["ac", "fortitude", "reflex", "will"],
+                },
+            },
             {
                 type: INSTRUCTION_TYPE.APPLY_STATUS,
                 target_label: "primary_target",

@@ -46,7 +46,7 @@ export type CreatureRuleGainAttackBonus = CreatureRuleScope & {
 export type CreatureRuleApplyDefenseModifier = CreatureRuleScope & {
     type: "apply_defense_modifier"
     value: ExprNumberResolved
-    defense: DefenseCode
+    defenses: Array<DefenseCode>
 }
 
 export type CreatureRuleOnHit = CreatureRuleScope & {

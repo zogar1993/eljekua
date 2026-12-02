@@ -48,7 +48,7 @@ export const power: IRPower = {
                         status: {
                             type: "apply_defense_modifier",
                             value: 1,
-                            defense: "ac",
+                            defenses: ["ac"],
                         },
                     },
                 ]
@@ -60,7 +60,7 @@ export const power: IRPower = {
                 status: {
                     type: "apply_defense_modifier",
                     value: 1,
-                    defense: "ac",
+                    defenses: ["ac"],
                 },
             },
         ],

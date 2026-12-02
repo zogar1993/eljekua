@@ -200,7 +200,7 @@ export type InstructionApplyStatusEffect = {
 } | {
     type: "apply_defense_modifier"
     value: AstNode
-    defense: DefenseCode
+    defenses: Array<DefenseCode>
 } | {
     type: "on_hit"
     consume_on_trigger: boolean

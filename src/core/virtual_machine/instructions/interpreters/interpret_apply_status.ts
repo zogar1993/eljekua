@@ -94,7 +94,7 @@ const interpret_creature_rule = ({instruction, game_queries, vm_state}: {
         case "apply_defense_modifier":
             return {
                 type: "apply_defense_modifier",
-                defense: status.defense,
+                defenses: status.defenses,
                 value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
                 conditions,
                 variables,

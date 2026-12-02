@@ -43,7 +43,7 @@ export const get_creature_defense_for_attack = ({
 
     // TODO see if we can make this "creature_rule_applies_to_attacker" simpler
     for (const {rule} of defender.statuses.get("apply_defense_modifier"))
-        if (rule.defense === defense_code
+        if (rule.defenses.includes(defense_code)
             && evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state}))
             parts.push(rule.value)
 
