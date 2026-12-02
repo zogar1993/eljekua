@@ -23,7 +23,7 @@ export const run_start_of_turn_hooks = ({game_state, game_events}: {
 
         for (const status of creature.statuses)
             for (const duration of status.durations)
-                if (duration.until === "next_turn_end" && creature === duration.creature)
+                if (duration.until === "next_turn_end" && current_turn_creature === duration.creature)
                     duration.until = "turn_end"
     }
 }
