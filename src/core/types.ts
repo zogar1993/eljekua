@@ -3,7 +3,7 @@ import type {StatusRuleType} from "core/battlegrid/creatures/StatusCollection";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import type {
     CreatureRuleGainAttackBonus,
-    CreatureRuleGainDefenseBonus,
+    CreatureRuleApplyDefenseModifier,
     CreatureRuleGainResistance,
     CreatureRuleGainVulnerability,
     CreatureRuleGrantCombatAdvantage,
@@ -183,7 +183,7 @@ export type IRApplyStatusEffect = {
     type: "gain_attack_bonus"
     value: number | string
 } | {
-    type: "gain_defense_bonus"
+    type: "apply_defense_modifier"
     value: number | string
     defense: DefenseCode
 } | {
@@ -275,7 +275,7 @@ export type IRCreatureRule =
     CreatureRuleGainResistance |
     CreatureRuleGainVulnerability |
     CreatureRuleGainAttackBonus |
-    CreatureRuleGainDefenseBonus |
+    CreatureRuleApplyDefenseModifier |
     IRCreatureRuleRestrictTargeting
 
 export type IRModifierAttackRoll = {

@@ -502,7 +502,7 @@ const rename_apply_status_effect_ast_keywords = (
         case "gain_resistance":
         case "gain_vulnerability":
         case "gain_attack_bonus":
-        case "gain_defense_bonus":
+        case "apply_defense_modifier":
             return {...status, value: rename_ast_keywords(status.value, rename)}
         case "on_hit":
             return {
@@ -536,9 +536,9 @@ const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): 
                 type: "gain_attack_bonus",
                 value: to_ast(status.value),
             }
-        case "gain_defense_bonus":
+        case "apply_defense_modifier":
             return {
-                type: "gain_defense_bonus",
+                type: "apply_defense_modifier",
                 defense: status.defense,
                 value: to_ast(status.value),
             }

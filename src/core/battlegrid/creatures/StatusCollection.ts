@@ -1,7 +1,7 @@
 import type {
     CreatureRule,
     CreatureRuleGainAttackBonus,
-    CreatureRuleGainDefenseBonus,
+    CreatureRuleApplyDefenseModifier,
     CreatureRuleGainResistance,
     CreatureRuleGainVulnerability,
     CreatureRuleGrantCombatAdvantage,
@@ -19,7 +19,7 @@ type StatusByRuleType = {
     gain_resistance: CreatureRuleGainResistance
     gain_vulnerability: CreatureRuleGainVulnerability
     gain_attack_bonus: CreatureRuleGainAttackBonus
-    gain_defense_bonus: CreatureRuleGainDefenseBonus
+    apply_defense_modifier: CreatureRuleApplyDefenseModifier
     on_hit: CreatureRuleOnHit
     slowed: CreatureRuleSlowed
     restrict_targeting: CreatureRuleRestrictTargeting

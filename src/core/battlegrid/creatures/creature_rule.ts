@@ -13,7 +13,7 @@ export type CreatureRule =
     CreatureRuleGainResistance |
     CreatureRuleGainVulnerability |
     CreatureRuleGainAttackBonus |
-    CreatureRuleGainDefenseBonus |
+    CreatureRuleApplyDefenseModifier |
     CreatureRuleOnHit |
     CreatureRuleSlowed |
     CreatureRuleRestrictTargeting
@@ -43,8 +43,8 @@ export type CreatureRuleGainAttackBonus = CreatureRuleScope & {
     value: ExprNumberResolved
 }
 
-export type CreatureRuleGainDefenseBonus = CreatureRuleScope & {
-    type: "gain_defense_bonus"
+export type CreatureRuleApplyDefenseModifier = CreatureRuleScope & {
+    type: "apply_defense_modifier"
     value: ExprNumberResolved
     defense: DefenseCode
 }

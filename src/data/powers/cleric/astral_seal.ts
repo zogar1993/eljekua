@@ -14,13 +14,12 @@ const SEALED_DEFENSE_TOTAL = 10
 const UNSSEALED_DEFENSE_TOTAL = 12
 
 //TODO instead of having all of these conditions, make it so that you can affect several defenses at once
-//TODO change gain_defense_bonus to apply_defense_modifier
 const astral_seal_defense_penalties: Array<IRInstruction> = DEFENSES.map(defense => ({
     type: INSTRUCTION_TYPE.APPLY_STATUS,
     target_label: "primary_target",
     duration: "until_end_of_your_next_turn",
     status: {
-        type: "gain_defense_bonus",
+        type: "apply_defense_modifier",
         value: -2,
         defense,
     },

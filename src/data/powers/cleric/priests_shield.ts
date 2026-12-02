@@ -46,7 +46,7 @@ export const power: IRPower = {
                         target_label: "shielded_ally",
                         duration: "until_end_of_your_next_turn",
                         status: {
-                            type: "gain_defense_bonus",
+                            type: "apply_defense_modifier",
                             value: 1,
                             defense: "ac",
                         },
@@ -58,7 +58,7 @@ export const power: IRPower = {
                 target_label: "owner",
                 duration: "until_end_of_your_next_turn",
                 status: {
-                    type: "gain_defense_bonus",
+                    type: "apply_defense_modifier",
                     value: 1,
                     defense: "ac",
                 },

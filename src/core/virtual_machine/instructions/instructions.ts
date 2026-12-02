@@ -198,7 +198,7 @@ export type InstructionApplyStatusEffect = {
     type: "gain_attack_bonus"
     value: AstNode
 } | {
-    type: "gain_defense_bonus"
+    type: "apply_defense_modifier"
     value: AstNode
     defense: DefenseCode
 } | {
