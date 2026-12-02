@@ -13,7 +13,8 @@ import type {
     InstructionApplyStatus,
     InstructionAttackRollParams,
     InstructionJumpIf,
-    InstructionSelectTarget
+    InstructionSelectTarget,
+    InstructionSelectTargetCreature,
 } from "core/virtual_machine/instructions/instructions";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
@@ -360,6 +361,22 @@ const transform_trigger = (trigger: NonNullable<IRPower["trigger"]>): Trigger =>
     }
 }
 
+type IRCreatureTargetType = "enemy" | "creature" | "ally"
+
+const parse_creature_target = (target_type: IRCreatureTargetType): InstructionSelectTargetCreature => ({
+    target_type: "creature",
+    target_conditions: target_type === "enemy"
+        ? [to_ast("$are_enemies(owner, filter_creature)")]
+        : target_type === "ally"
+            ? [to_ast("$is_ally(owner, filter_creature)")]
+            : [],
+})
+
+const parse_target = (target_type: IRCreatureTargetType | "terrain") =>
+    target_type === "terrain"
+        ? {target_type: "terrain" as const}
+        : parse_creature_target(target_type)
+
 const transform_select_target_ir = (
     props: Omit<IRInstructionSelectTarget, "type" | "target_label">,
     attack_roll: InstructionAttackRollParams | null = null,
@@ -374,7 +391,7 @@ const transform_select_target_ir = (
         return {
             type: INSTRUCTION_TYPE.SELECT_TARGET,
             targeting_type: ir.targeting_type,
-            target_type: ir.target_type,
+            ...parse_creature_target(ir.target_type),
             amount: ir.amount,
             target_label: ir.target_label,
             distance: to_ast(ir.distance),
@@ -393,7 +410,7 @@ const transform_select_target_ir = (
         return {
             type: INSTRUCTION_TYPE.SELECT_TARGET,
             targeting_type: ir.targeting_type,
-            target_type: ir.target_type,
+            ...parse_target(ir.target_type),
             amount: ir.amount,
             target_label: ir.target_label,
             distance: to_ast(ir.distance),
@@ -405,7 +422,7 @@ const transform_select_target_ir = (
         return {
             type: INSTRUCTION_TYPE.SELECT_TARGET,
             targeting_type: ir.targeting_type,
-            target_type: ir.target_type,
+            ...parse_target(ir.target_type),
             amount: ir.amount,
             target_label: ir.target_label,
             attack_roll,
@@ -414,7 +431,7 @@ const transform_select_target_ir = (
         return {
             type: INSTRUCTION_TYPE.SELECT_TARGET,
             targeting_type: ir.targeting_type,
-            target_type: ir.target_type,
+            ...parse_creature_target(ir.target_type),
             amount: ir.amount,
             target_label: ir.target_label,
             exclude: ir.exclude ? ir.exclude.map(x => to_ast(x)) : [],

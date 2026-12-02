@@ -1,13 +1,13 @@
-import {cast_creature, cast_positions, type GameQueries} from "core/game_state/GameQueries";
+import {cast_boolean, cast_creature, cast_positions, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import type {BattleGrid} from "core/battlegrid/BattleGrid";
-import {are_creatures_allied} from "core/battlegrid/creatures/are_creatures_allied";
 import {is_creature_targetable} from "core/battlegrid/creatures/is_creature_targetable";
 import {get_reach} from "core/battlegrid/position/get_reach";
 import type {Position} from "core/battlegrid/Position";
 import {assert_are_footprint_one, positions_equal, positions_share_surface} from "core/battlegrid/Position";
 import {AST, SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import type {InstructionSelectTarget} from "core/virtual_machine/instructions/instructions";
+import {assert_unreachable, to_json} from "stdlib/assert";
 
 export const get_valid_targets = ({instruction, battle_grid, game_queries, game_state}: {
     instruction: InstructionSelectTarget,
@@ -47,20 +47,22 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
     let valid_targets: Array<Position>
     if (instruction.target_type === "terrain") {
         valid_targets = in_range.filter(position => !battle_grid.is_terrain_occupied(position))
-    } else if (instruction.target_type === "enemy" || instruction.target_type === "creature" || instruction.target_type === "ally") {
+    } else if (instruction.target_type === "creature") {
         assert_are_footprint_one(in_range)
         const owner = cast_creature(game_queries.evaluate(AST.OWNER))
         const creatures_in_range = battle_grid.get_creatures_in_positions(in_range)
-        const creatures = instruction.target_type === "ally"
-            ? creatures_in_range.filter(creature => creature !== owner && are_creatures_allied(owner, creature))
-            : instruction.target_type === "enemy"
-                ? creatures_in_range.filter(creature => !are_creatures_allied(owner, creature))
-                : creatures_in_range
-        const targetable_creatures = creatures.filter(creature =>
-            is_creature_targetable({creature, attacker: owner, game_queries, game_state}))
-        valid_targets = targetable_creatures.map(creature => creature.data.position)
+        const {vm_state} = game_state
+        const creatures = creatures_in_range.filter(creature => {
+            vm_state.set_variable(SYSTEM_KEYWORD.FILTER_CREATURE, {type: "creatures", value: [creature]})
+            for (const condition of instruction.target_conditions) {
+                if (!cast_boolean(game_queries.evaluate(condition)))
+                    return false
+            }
+            return is_creature_targetable({creature, attacker: owner, game_queries, game_state})
+        })
+        valid_targets = creatures.map(creature => creature.data.position)
     } else {
-        throw `Target "${instruction.target_type}" not supported`
+        assert_unreachable(`"${to_json(instruction)}" does not have an instruction targeting_type`)
     }
 
     const results: Array<Position> = []

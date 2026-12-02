@@ -13,7 +13,7 @@ import type {
 import {INTERACTION_TYPE} from "core/interactions/Interactions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {get_shortest_path} from "core/battlegrid/queries/get_shortest_path";
-import {assert_is_not_empty, assert_is_true, assert_unreachable} from "stdlib/assert";
+import {assert_is_not_empty, assert_is_true, assert_unreachable, to_json} from "stdlib/assert";
 import {bound_minmax} from "stdlib/bound_minmax";
 import {get_creature_defense_for_attack} from "core/character_sheet/get_creature_defense";
 
@@ -51,11 +51,11 @@ export const interpret_select_target = ({
         } else {
             if (instruction.target_type === "terrain") {
                 vm_state.set_variable(target_label, {type: "positions", value: [position]})
-            } else if ((["creature", "enemy", "ally"].includes(instruction.target_type))) {
+            } else if (instruction.target_type === "creature") {
                 const creature = battle_grid.get_creature_by_position(position)
                 vm_state.set_variable(target_label, {type: "creatures", value: [creature]})
             } else {
-                assert_unreachable(`instruction not valid: targeting_type '${instruction.targeting_type}' target_type '${instruction.target_type}'`)
+                assert_unreachable(`'${to_json(instruction)}' does not have a valid target_type`)
             }
         }
 
@@ -129,7 +129,7 @@ export const interpret_select_target = ({
             target_label,
             clickable,
         })
-    } else if (instruction.target_type === "creature" || instruction.target_type === "enemy" || instruction.target_type === "ally") {
+    } else if (instruction.target_type === "creature") {
         const get_target_for_position = (position: Position): Creature => {
             assert_position_is_clickable({position, clickable})
 
@@ -144,7 +144,7 @@ export const interpret_select_target = ({
             get_attack_hit_chance_against,
         })
     } else {
-        assert_unreachable(`instruction not valid: targeting_type '${instruction.targeting_type}' target_type '${instruction.target_type}'`)
+        assert_unreachable(`'${to_json(instruction)}' does not have a valid target_type`)
     }
 }
 
