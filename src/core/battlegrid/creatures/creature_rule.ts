@@ -1,6 +1,7 @@
 import type {DefenseCode} from "core/character_sheet/get_creature_defense";
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {Expr, ExprNumberResolved} from "core/virtual_machine/expressions/types";
+import type {Instruction} from "core/virtual_machine/instructions/instructions";
 
 export type CreatureRuleScope = {
     conditions: Array<AstNode>
@@ -13,6 +14,7 @@ export type CreatureRule =
     CreatureRuleGainVulnerability |
     CreatureRuleGainAttackBonus |
     CreatureRuleGainDefenseBonus |
+    CreatureRuleOnHit |
     CreatureRuleSlowed |
     CreatureRuleRestrictTargeting
 
@@ -45,6 +47,12 @@ export type CreatureRuleGainDefenseBonus = CreatureRuleScope & {
     type: "gain_defense_bonus"
     value: ExprNumberResolved
     defense: DefenseCode
+}
+
+export type CreatureRuleOnHit = CreatureRuleScope & {
+    type: "on_hit"
+    consume_on_trigger: boolean
+    instructions: Array<Instruction>
 }
 
 export type CreatureRuleRestrictTargeting = CreatureRuleScope & {

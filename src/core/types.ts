@@ -1,4 +1,5 @@
 import type {DefenseCode} from "core/character_sheet/get_creature_defense";
+import type {StatusRuleType} from "core/battlegrid/creatures/StatusCollection";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import type {
     CreatureRuleGainAttackBonus,
@@ -36,7 +37,7 @@ export type IRPower = {
     class?: string
     level?: number
     description?: string
-    keywords?: Array<"Arcane" | "Cold" | "Divine" | "Evocation" | "Fear" | "Implement" | "Invigorating" | "Martial" | "Radiant" | "Weapon">
+    keywords?: Array<"Arcane" | "Cold" | "Divine" | "Evocation" | "Fear" | "Healing" | "Implement" | "Invigorating" | "Martial" | "Radiant" | "Weapon">
     type: {
         action: ActionType
         cooldown?: "at-will" | "encounter" | "daily"
@@ -81,6 +82,9 @@ export type IRPowerTestStep =
 export type IRPowerTestAssertion =
     | { assert: "position", creature: string, at: Position }
     | { assert: "hp", creature: string, hp_current: number }
+    | { assert: "hp_at_least", creature: string, hp_current: number }
+    | { assert: "defense_against", defender: string, attacker: string, defense: DefenseCode, value: number }
+    | { assert: "status_count", creature: string, rule_type: StatusRuleType, count: number }
     | { assert: "options_include", options: Array<string> }
     | { assert: "options_exclude", options: Array<string> }
     | { assert: "interaction", type: InteractionType }
@@ -112,6 +116,10 @@ export type IRInstruction =
     } |
     {
         type: typeof INSTRUCTION_TYPE.ADD_TEMPORARY_HIT_POINTS
+        value: string
+        target_label: string
+    } | {
+        type: typeof INSTRUCTION_TYPE.RESTORE_HIT_POINTS
         value: string
         target_label: string
     } |
@@ -178,6 +186,10 @@ export type IRApplyStatusEffect = {
     type: "gain_defense_bonus"
     value: number | string
     defense: DefenseCode
+} | {
+    type: "on_hit"
+    consume_on_trigger?: boolean
+    instructions: Array<IRInstruction>
 } | {
     type: "slowed"
 }
