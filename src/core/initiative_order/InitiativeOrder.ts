@@ -6,7 +6,6 @@ import {assert_is_not_empty, assert_is_valid_index} from "stdlib/assert";
 import {get_creature_initiative_modifier} from "core/character_sheet/get_creature_initiative_modifier";
 import {
     add_numbers_resolved,
-    multiply_numbers_resolved,
     number_resolved
 } from "core/virtual_machine/expressions/number_utils";
 

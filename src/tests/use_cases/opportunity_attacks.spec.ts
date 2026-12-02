@@ -6,7 +6,7 @@ import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMod
 import {create_test_game} from "tests/utils/create_test_game";
 
 const test_game = create_test_game({attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS})
-const {vm_state, game_events, game_queries} = test_game
+const {vm_state, game_events} = test_game
 
 const attack_log: Array<AttackLogEntry> = []
 

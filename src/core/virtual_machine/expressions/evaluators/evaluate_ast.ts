@@ -6,7 +6,6 @@ import {evaluate_weapon} from "core/virtual_machine/expressions/evaluators/evalu
 import {evaluate_dice} from "core/virtual_machine/expressions/evaluators/evaluate_dice";
 import {evaluate_keyword} from "core/virtual_machine/expressions/evaluators/evaluate_keyword";
 import {evaluate_function} from "core/virtual_machine/expressions/evaluators/function/evaluate_function";
-import {create_game_queries} from "core/game_state/GameQueries";
 import {assert_unreachable} from "stdlib/assert";
 
 export const evaluate_ast = ({node, ...props}: EvaluateAstProps): Expr => {

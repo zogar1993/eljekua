@@ -16,7 +16,7 @@ const bind_numbers = (game_state: ReturnType<typeof create_expression_test_conte
 
 describe("$min", () => {
     test("returns the smallest number in the list", () => {
-        const {evaluate_expression, game_state, game_queries} = create_expression_test_context()
+        const {evaluate_expression, game_state} = create_expression_test_context()
         bind_numbers(game_state, [
             {type: "number_resolved", value: 5, description: "five"},
             {type: "number_resolved", value: 2, description: "two"},
@@ -27,7 +27,7 @@ describe("$min", () => {
     })
 
     test("returns the only number when the list has one element", () => {
-        const {evaluate_expression, game_state, game_queries} = create_expression_test_context()
+        const {evaluate_expression, game_state} = create_expression_test_context()
         bind_numbers(game_state, [
             {type: "number_resolved", value: 4, description: "four"},
         ])
@@ -36,7 +36,7 @@ describe("$min", () => {
     })
 
     test("returns the minimum distance produced by map", () => {
-        const {evaluate_expression, create_test_creature, bind_creature, game_state, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature, bind_creature, game_state} = create_expression_test_context()
         const attacker = create_test_creature({name: "attacker", position: ISOLATED_POSITION})
         const near = create_test_creature({name: "near", position: ADJACENT_TO_ISOLATED_POSITION})
         const far = create_test_creature({name: "far", position: DISTANT_POSITION})
@@ -50,13 +50,13 @@ describe("$min", () => {
     })
 
     test("returns a single resolved number parameter", () => {
-        const {evaluate_expression, game_queries} = create_expression_test_context()
+        const {evaluate_expression} = create_expression_test_context()
 
         expect(cast_number(evaluate_expression("$min(5)"))).toBe(5)
     })
 
     test("returns the minimum across multiple parameters", () => {
-        const {evaluate_expression, game_state, game_queries} = create_expression_test_context()
+        const {evaluate_expression, game_state} = create_expression_test_context()
         bind_numbers(game_state, [
             {type: "number_resolved", value: 5, description: "five"},
             {type: "number_resolved", value: 2, description: "two"},
@@ -66,14 +66,14 @@ describe("$min", () => {
     })
 
     test("throws when the number list is empty", () => {
-        const {evaluate_expression, game_state, game_queries} = create_expression_test_context()
+        const {evaluate_expression, game_state} = create_expression_test_context()
         bind_numbers(game_state, [])
 
         expect(() => evaluate_expression("$min(numbers)")).toThrow(/Expected array to not be empty/)
     })
 
     test("throws when a parameter is not a number", () => {
-        const {evaluate_expression, create_test_creature, bind_owner, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature, bind_owner} = create_expression_test_context()
         bind_owner(create_test_creature({name: "owner"}))
 
         expect(() => evaluate_expression("$min(owner)")).toThrow(/Could not cast expression/)

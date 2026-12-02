@@ -1,5 +1,4 @@
 import {cast_number_resolved_expr, cast_collection} from "core/game_state/GameQueries";
-import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {EvaluateAstProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunction";
 import type {ExprNumbers} from "core/virtual_machine/expressions/types";

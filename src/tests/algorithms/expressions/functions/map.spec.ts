@@ -42,13 +42,13 @@ describe("$map", () => {
     })
 
     test("throws when the creature list parameter is not a creature list", () => {
-        const {evaluate_expression, game_queries} = create_expression_test_context()
+        const {evaluate_expression} = create_expression_test_context()
 
         expect(() => evaluate_expression("$map(5, x, $add(1, 1))")).toThrow()
     })
 
     test("throws when the variable name is not a keyword or string", () => {
-        const {evaluate_expression, create_test_creature, bind_creature, game_state, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature, bind_creature, game_state} = create_expression_test_context()
         bind_creature(SYSTEM_KEYWORD.TRIGGER_ACTIVATOR, create_test_creature({name: "attacker"}))
         game_state.vm_state.set_variable(SYSTEM_KEYWORD.TARGETS, {type: "creatures", value: []})
 
@@ -56,7 +56,7 @@ describe("$map", () => {
     })
 
     test("throws when the mapped expression does not evaluate to a number", () => {
-        const {evaluate_expression, create_test_creature, bind_creature, game_state, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature, bind_creature, game_state} = create_expression_test_context()
         const attacker = create_test_creature({name: "attacker", team: 1})
         const enemy = create_test_creature({name: "enemy", team: 2})
 
@@ -67,7 +67,7 @@ describe("$map", () => {
     })
 
     test("throws with the wrong parameter count", () => {
-        const {evaluate_expression, create_test_creature, bind_creature, game_state, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature, bind_creature, game_state} = create_expression_test_context()
         bind_creature(SYSTEM_KEYWORD.TRIGGER_ACTIVATOR, create_test_creature({name: "attacker"}))
         game_state.vm_state.set_variable(SYSTEM_KEYWORD.TARGETS, {type: "creatures", value: []})
 

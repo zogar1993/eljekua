@@ -30,7 +30,7 @@ const evaluate_has_combat_advantage = (
 
 describe("$has_combat_advantage", () => {
     test("is false when neither flanking nor a granted status applies", () => {
-        const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature} = create_expression_test_context()
         const attacker = create_test_creature({name: "attacker", position: IRRELEVANT_POSITIONS[0], team: 1})
         const defender = create_test_creature({name: "defender", position: IRRELEVANT_POSITIONS[1], team: 2})
 
@@ -38,7 +38,7 @@ describe("$has_combat_advantage", () => {
     })
 
     test("is true when the attacker is flanking the defender", () => {
-        const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature} = create_expression_test_context()
         const attacker = create_test_creature({name: "attacker", position: FLANKING_ATTACKER_POSITION, team: 1})
         create_test_creature({name: "flank_partner", position: FLANKING_PARTNER_POSITION, team: 1})
         const defender = create_test_creature({name: "defender", position: FLANKING_TARGET_POSITION, team: 2})
@@ -47,7 +47,7 @@ describe("$has_combat_advantage", () => {
     })
 
     test("is true when the defender grants combat advantage against the attacker", () => {
-        const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature} = create_expression_test_context()
         const attacker = create_test_creature({name: "attacker", position: IRRELEVANT_POSITIONS[0], team: 1})
         const defender = create_test_creature({name: "defender", position: IRRELEVANT_POSITIONS[1], team: 2})
         add_creature_status({
@@ -66,7 +66,7 @@ describe("$has_combat_advantage", () => {
     })
 
     test("is true when the defender grants combat advantage against all attackers", () => {
-        const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature} = create_expression_test_context()
         const attacker = create_test_creature({name: "attacker", position: IRRELEVANT_POSITIONS[0], team: 1})
         const defender = create_test_creature({name: "defender", position: IRRELEVANT_POSITIONS[1], team: 2})
         add_creature_status({
@@ -81,7 +81,7 @@ describe("$has_combat_advantage", () => {
     })
 
     test("is false when the defender grants combat advantage against a different attacker", () => {
-        const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature} = create_expression_test_context()
         const attacker = create_test_creature({name: "attacker", position: ISOLATED_POSITION, team: 1})
         const other_attacker = create_test_creature({name: "other_attacker", position: IRRELEVANT_POSITIONS[0], team: 1})
         const defender = create_test_creature({name: "defender", position: IRRELEVANT_POSITIONS[1], team: 2})
@@ -101,13 +101,13 @@ describe("$has_combat_advantage", () => {
     })
 
     test("throws with the wrong parameter count", () => {
-        const {evaluate_expression, game_queries} = create_expression_test_context()
+        const {evaluate_expression} = create_expression_test_context()
 
         expect(() => evaluate_expression("$has_combat_advantage(owner)")).toThrow(/expected '2' parameters/)
     })
 
     test("throws when a parameter is not a creature", () => {
-        const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature} = create_expression_test_context()
         const defender = create_test_creature({name: "defender"})
 
         expect(() => evaluate_expression(

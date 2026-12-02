@@ -3,7 +3,7 @@ import {create_expression_test_context, IRRELEVANT_POSITIONS} from "tests/utils/
 
 describe("$are_enemies", () => {
     test("is false for allies", () => {
-        const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature} = create_expression_test_context()
         const a = create_test_creature({name: "a", position: IRRELEVANT_POSITIONS[0], team: 1})
         const b = create_test_creature({name: "b", position: IRRELEVANT_POSITIONS[1], team: 1})
 
@@ -13,7 +13,7 @@ describe("$are_enemies", () => {
     })
 
     test("is true for enemies", () => {
-        const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
+        const {evaluate_expression, create_test_creature} = create_expression_test_context()
         const a = create_test_creature({name: "a", position: IRRELEVANT_POSITIONS[0], team: 1})
         const b = create_test_creature({name: "b", position: IRRELEVANT_POSITIONS[1], team: 2})
 
@@ -23,7 +23,7 @@ describe("$are_enemies", () => {
     })
 
     test("throws with the wrong parameter count", () => {
-        const {evaluate_expression, game_queries} = create_expression_test_context()
+        const {evaluate_expression} = create_expression_test_context()
 
         expect(() => evaluate_expression("$are_enemies(owner)")).toThrow(/expected '2' parameters/)
     })
