@@ -15,7 +15,7 @@ import {parse_string} from "core/expressions/parser/nodes/AstNodeString";
 export const parse_any = (scanner: Scanner): AstNode => {
     const char = scanner.peek()
 
-    if (is_numeric_character(char))
+    if (is_numeric_character(char) || char === "-")
         return parse_number(scanner)
     else if (char === "{")
         return parse_roll(scanner)
