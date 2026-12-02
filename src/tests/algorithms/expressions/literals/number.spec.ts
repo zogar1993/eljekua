@@ -13,4 +13,10 @@ describe("number literal", () => {
 
         expect(cast_number(evaluate_expression("5"))).toBe(5)
     })
+
+    test("evaluates a negative number", () => {
+        const {evaluate_expression, game_queries} = create_expression_test_context()
+
+        expect(cast_number(evaluate_expression("-2"))).toBe(-2)
+    })
 })
