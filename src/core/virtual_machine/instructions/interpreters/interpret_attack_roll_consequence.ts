@@ -9,6 +9,8 @@ import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {evaluate_creature_rule_conditions} from "core/battlegrid/creatures/evaluate_creature_rule_conditions";
+import type {CreatureRuleOnHit} from "core/battlegrid/creatures/creature_rule";
+import type {Expr} from "core/virtual_machine/expressions/types";
 
 //TODO this should change to not ad more frames and instead work as a plain bytecode
 export const interpret_attack_roll_consequence = ({
@@ -23,6 +25,7 @@ export const interpret_attack_roll_consequence = ({
     const entries = [...attack_rolls.entries()]
 
     const new_instructions: Array<Instruction> = []
+    const on_hit_triggers: Array<OnHitTrigger> = []
 
     entries.forEach(([defender, hit_status]) => {
         new_instructions.push(save_variable_instruction(defender.id, instruction.defender_label))
@@ -36,8 +39,9 @@ export const interpret_attack_roll_consequence = ({
                 const variables = {...rule.variables}
                 variables[SYSTEM_KEYWORD.ATTACKER] = {type: "creatures", value: [attacker]}
                 variables[SYSTEM_KEYWORD.DEFENDER] = {type: "creatures", value: [defender]}
-                vm_state.add_scoped_instruction_frame({variables, instructions: rule.instructions})
+                on_hit_triggers.push({variables, instructions: rule.instructions})
 
+                //TODO should have a cleaner removal
                 if (rule.consume_on_trigger)
                     defender.statuses.remove(s => s === status)
             }
@@ -50,6 +54,14 @@ export const interpret_attack_roll_consequence = ({
     })
 
     vm_state.add_child_instruction_frame({instructions: new_instructions})
+
+    for (const trigger of on_hit_triggers)
+        vm_state.add_scoped_instruction_frame(trigger)
+}
+
+type OnHitTrigger = {
+    variables: Record<string, Expr>
+    instructions: CreatureRuleOnHit["instructions"]
 }
 
 const save_variable_instruction = (origin: number, destination: string): InstructionSaveVariable => ({
