@@ -23,6 +23,11 @@ export type CreatureTemporaryHitPointsChangedEvent = {
     temporary_hit_points: number
 }
 
+export type CreatureHealedEvent = {
+    creature: Creature
+    amount: number
+}
+
 export type CreatureAttackedEvent = {
     creature: Creature
     attack: ExprNumberResolved
@@ -55,6 +60,7 @@ export const create_game_events = () => ({
     on_creature_moved: create_event_manager<CreatureMovedEvent>(),
     on_creature_received_damage: create_event_manager<CreatureReceivedDamageEvent>(),
     on_creature_temporary_hit_points_changed: create_event_manager<CreatureTemporaryHitPointsChangedEvent>(),
+    on_creature_regained_hitpoints: create_event_manager<CreatureHealedEvent>(),
     on_creature_missed: create_event_manager<Creature>(),
     on_creature_attacked: create_event_manager<CreatureAttackedEvent>(),
     on_creature_available_actions_changed: create_event_manager<Creature>(),

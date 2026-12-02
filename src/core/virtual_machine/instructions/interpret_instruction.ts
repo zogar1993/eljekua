@@ -13,6 +13,9 @@ import {interpret_apply_damage} from "core/virtual_machine/instructions/interpre
 import {
     interpret_add_temporary_hit_points
 } from "core/virtual_machine/instructions/interpreters/interpret_add_temporary_hit_points";
+import {
+    interpret_restore_hit_points
+} from "core/virtual_machine/instructions/interpreters/interpret_restore_hit_points";
 import {interpret_walk_step} from "core/virtual_machine/instructions/interpreters/interpret_walk_step";
 import {interpret_shift} from "core/virtual_machine/instructions/interpreters/interpret_shift";
 import {interpret_swap_places} from "core/virtual_machine/instructions/interpreters/interpret_swap_places";
@@ -73,6 +76,8 @@ export const interpret_instruction = (props: InterpretInstructionProps<Instructi
             return interpret_apply_damage({...props, instruction})
         case INSTRUCTION_TYPE.ADD_TEMPORARY_HIT_POINTS:
             return interpret_add_temporary_hit_points({...props, instruction})
+        case INSTRUCTION_TYPE.RESTORE_HIT_POINTS:
+            return interpret_restore_hit_points({...props, instruction})
         case INSTRUCTION_TYPE.WALK_STEP:
             return interpret_walk_step({...props, instruction})
         case INSTRUCTION_TYPE.SHIFT:

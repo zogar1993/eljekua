@@ -15,6 +15,7 @@ export const INSTRUCTION_TYPE = {
     WALK_STEP: "walk_step",
     APPLY_DAMAGE: "apply_damage",
     ADD_TEMPORARY_HIT_POINTS: "add_temporary_hit_points",
+    RESTORE_HIT_POINTS: "restore_hit_points",
     WALK: "walk",
     SHIFT: "shift",
     SWAP_PLACES: "swap_places",
@@ -118,6 +119,12 @@ export type InstructionAddTemporaryHitPoints = {
     value: AstNode
 }
 
+export type InstructionRestoreHitPoints = {
+    type: typeof INSTRUCTION_TYPE.RESTORE_HIT_POINTS
+    target_label: string
+    value: AstNode
+}
+
 export type InstructionMovement = {
     type: typeof INSTRUCTION_TYPE.WALK | typeof INSTRUCTION_TYPE.SHIFT
     target_label: string
@@ -195,6 +202,10 @@ export type InstructionApplyStatusEffect = {
     value: AstNode
     defense: DefenseCode
 } | {
+    type: "on_hit"
+    consume_on_trigger: boolean
+    instructions: Array<Instruction>
+} | {
     type: "slowed"
 }
 
@@ -213,6 +224,7 @@ export type Instruction =
     // Character
     InstructionApplyDamage |
     InstructionAddTemporaryHitPoints |
+    InstructionRestoreHitPoints |
     InstructionMovement |
     InstructionWalkStep |
     InstructionSwapPlaces |
