@@ -20,6 +20,8 @@ import type {
 import {INTERACTION_NONE, INTERACTION_TYPE} from "core/interactions/Interactions";
 import {ATTRIBUTES} from "core/character_sheet/attributes";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
+import {get_creature_defense_for_attack} from "core/character_sheet/get_creature_defense";
+import type {StatusRuleType} from "core/battlegrid/creatures/StatusCollection";
 import {
     assert,
     assert_are_equal,
@@ -239,6 +241,33 @@ const run_assertion = ({
         case "hp":
             assert_are_equal(get_creature(assertion.creature).data.hp_current, assertion.hp_current)
             break
+        case "hp_at_least": {
+            const hp_current = get_creature(assertion.creature).data.hp_current
+            assert(
+                hp_current >= assertion.hp_current,
+                () => `expected "${assertion.creature}" hp >= ${assertion.hp_current}, got ${hp_current}`,
+            )
+            break
+        }
+        case "defense_against": {
+            const defender = get_creature(assertion.defender)
+            const attacker = get_creature(assertion.attacker)
+            const game_queries = create_game_queries({game_state: context.game_state})
+            const defense = get_creature_defense_for_attack({
+                defender,
+                defense_code: assertion.defense,
+                attacker,
+                game_queries,
+                vm_state: context.game_state.vm_state,
+            })
+            assert_are_equal(defense.value, assertion.value)
+            break
+        }
+        case "status_count": {
+            const creature = get_creature(assertion.creature)
+            assert_are_equal(count_creature_statuses(creature, assertion.rule_type), assertion.count)
+            break
+        }
         case "options_include": {
             const options = get_current_option_texts(context)
             for (const option of assertion.options)
@@ -282,3 +311,11 @@ const assert_position_equal = (actual: Position, expected: Position) => {
 }
 
 const position_label = (position: Position) => `(${position.x}, ${position.y})`
+
+const count_creature_statuses = (creature: Creature, rule_type: StatusRuleType): number => {
+    let count = 0
+    for (const status of creature.statuses)
+        if (status.rule.type === rule_type)
+            count++
+    return count
+}

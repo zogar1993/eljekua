@@ -36,6 +36,7 @@ import {power as brash_strike} from "data/powers/fighter/brash_strike";
 import {power as crushing_surge} from "data/powers/fighter/crushing_surge";
 import {power as resolute_shield} from "data/powers/fighter/resolute_shield";
 import {power as shield_faint} from "data/powers/fighter/shield_faint";
+import {power as astral_seal} from "data/powers/cleric/astral_seal";
 import {power as cause_fear} from "data/powers/cleric/cause_fear";
 import {power as lance_of_faith} from "data/powers/cleric/lance_of_faith";
 import {power as priests_shield} from "data/powers/cleric/priests_shield";
@@ -92,7 +93,7 @@ const start_battle = create_start_battle({game_state, instruction_loop, game_eve
         hp_max: 10,
         level: 1,
         attributes: Object.fromEntries(Object.values(ATTRIBUTES).map(attr => [attr, 14])) as Creature["data"]["attributes"],
-        powers: transform_ir_powers([cause_fear, lance_of_faith, priests_shield, righteous_brand]),
+        powers: transform_ir_powers([astral_seal, cause_fear, lance_of_faith, priests_shield, righteous_brand]),
         team: 1
     })
 
