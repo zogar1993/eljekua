@@ -11,7 +11,6 @@ import {create_add_creature_to_game} from "core/use_cases/add_creature_to_game";
 import {create_start_battle} from "core/use_cases/start_battle";
 import {create_set_current_turn_to_creature} from "core/use_cases/gameplay/set_current_turn_to_creature";
 import type {
-    IRPower,
     IRPowerTest,
     IRPowerTestAssertion,
     IRPowerTestCreature,
@@ -29,13 +28,6 @@ import {
     assert_is_type,
 } from "stdlib/assert";
 import {AssertionError} from "stdlib/AssertionError";
-
-export const run_power_tests = ({power_ir, power}: { power_ir: IRPower, power: Power }) => {
-    if (power_ir.tests === undefined) return
-
-    for (const test of power_ir.tests)
-        run_power_test({power_name: power_ir.name, power, test})
-}
 
 export const run_power_test = ({power_name, power, test}: {
     power_name: string,
