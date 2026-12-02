@@ -82,9 +82,7 @@ export const power: IRPower = {
                 duration: "until_end_of_your_next_turn",
                 variables: {seal_owner: "owner"},
                 conditions: [
-                    //TODO is_ally should already exclude self
                     "$is_ally(attacker, seal_owner)",
-                    "$not($includes(seal_owner, attacker))",
                 ],
                 status: {
                     type: "on_hit",

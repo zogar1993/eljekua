@@ -15,7 +15,7 @@ export const evaluate_function_is_ally = ({node, game_queries}: EvaluateAstProps
 
     return {
         type: "boolean",
-        value: are_creatures_allied(a, b),
+        value: a.id !== b.id && are_creatures_allied(a, b),
         description: "is ally",
         params: parameters
     }

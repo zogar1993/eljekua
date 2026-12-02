@@ -22,6 +22,15 @@ describe("$is_ally", () => {
         ))).toBe(false)
     })
 
+    test("is false when both creatures are the same", () => {
+        const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
+        const a = create_test_creature({name: "a", position: IRRELEVANT_POSITIONS[0], team: 1})
+
+        expect(cast_boolean(evaluate_expression(
+            `$is_ally($creature_by_id(${a.id}), $creature_by_id(${a.id}))`,
+        ))).toBe(false)
+    })
+
     test("is false when either creature has no team", () => {
         const {evaluate_expression, create_test_creature, game_queries} = create_expression_test_context()
         const a = create_test_creature({name: "a", position: IRRELEVANT_POSITIONS[0], team: 1})

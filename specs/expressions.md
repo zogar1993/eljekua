@@ -37,7 +37,7 @@ These apply to every expression unless a section below states otherwise:
 ## `$is_ally`
 
 - Parameters: two creature expressions.
-- Result: `true` when both creatures have a non-null team and share that team; otherwise `false`.
+- Result: `true` when both creatures are different, have a non-null team, and share that team; otherwise `false`.
 
 ## `$are_enemies`
 
