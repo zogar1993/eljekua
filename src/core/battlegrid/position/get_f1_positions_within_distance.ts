@@ -1,5 +1,4 @@
 import type {Position, PositionFootprintOne} from "core/battlegrid/Position";
-import {positions_share_surface} from "core/battlegrid/Position";
 import type {BattleGrid} from "core/battlegrid/BattleGrid";
 
 export const get_f1_positions_within_distance = ({battle_grid, position, distance}: {
@@ -16,10 +15,8 @@ export const get_f1_positions_within_distance = ({battle_grid, position, distanc
     const result: Array<PositionFootprintOne> = [];
 
     for (let x = lower_x; x <= upper_x; x++)
-        for (let y = lower_y; y <= upper_y; y++) {
-            const p: PositionFootprintOne = {x, y, footprint: 1}
-            if (!positions_share_surface(position, p))
-                result.push(p);
-        }
+        for (let y = lower_y; y <= upper_y; y++)
+            result.push({x, y, footprint: 1});
+
     return result
 }

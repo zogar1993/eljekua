@@ -1,5 +1,25 @@
 import type {IRPower} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
+import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
+import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
+
+const CLERIC_POSITION = {x: 0, y: 1, footprint: 1} as const
+const ENEMY_POSITION = {x: 1, y: 1, footprint: 1} as const
+const ALLY_POSITION = {x: 2, y: 1, footprint: 1} as const
+
+const THREE_CREATURE_SETUP = [
+    {name: "cleric", role: "owner" as const, position: CLERIC_POSITION, team: 1},
+    {name: "ally", position: ALLY_POSITION, team: 1},
+    {name: "enemy", position: ENEMY_POSITION, team: 2},
+] as const
+
+const hit_enemy_setup = [
+    {step: "start_battle" as const},
+    {step: "turn" as const, creature: "cleric"},
+    {step: "select_option" as const, creature: "cleric", option: "Blessing of Battle"},
+    {step: "select_target" as const, creature: "cleric", target: "enemy"},
+    {step: "select_hit" as const, creature: "cleric", target: "enemy", hit_status: HIT_STATUS.HIT},
+]
 
 export const power: IRPower = {
     name: "Blessing of Battle",
@@ -49,4 +69,63 @@ export const power: IRPower = {
             },
         ],
     },
+    tests: [
+        {
+            name: "grants resistance to all damage",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [...THREE_CREATURE_SETUP],
+            steps: [
+                ...hit_enemy_setup,
+                {step: "select_target", creature: "cleric", target: "ally"},
+            ],
+            assertions: [
+                {assert: "status_count", creature: "ally", rule_type: "gain_resistance", count: 1},
+                {assert: "status_count", creature: "enemy", rule_type: "gain_resistance", count: 0},
+            ],
+        },
+        {
+            name: "expires resistance at the end of the power owner's next turn",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [...THREE_CREATURE_SETUP],
+            steps: [
+                ...hit_enemy_setup,
+                {step: "select_target", creature: "cleric", target: "ally"},
+                {step: "select_option", creature: "cleric", option: "End turn"},
+                {step: "turn", creature: "ally"},
+                {step: "select_option", creature: "ally", option: "End turn"},
+                {step: "turn", creature: "enemy"},
+                {step: "select_option", creature: "enemy", option: "End turn"},
+                {step: "turn", creature: "cleric"},
+                {step: "select_option", creature: "cleric", option: "End turn"},
+            ],
+            assertions: [
+                {assert: "status_count", creature: "ally", rule_type: "gain_resistance", count: 0},
+            ],
+        },
+        {
+            name: "can target ally",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [...THREE_CREATURE_SETUP],
+            steps: [
+                ...hit_enemy_setup,
+                {step: "select_target", creature: "cleric", target: "ally"},
+            ],
+            assertions: [
+                {assert: "status_count", creature: "ally", rule_type: "gain_resistance", count: 1},
+            ],
+        },
+        {
+            name: "can target self",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [...THREE_CREATURE_SETUP],
+            steps: [
+                ...hit_enemy_setup,
+                {step: "select_target", creature: "cleric", target: "cleric"},
+            ],
+            assertions: [
+                {assert: "status_count", creature: "cleric", rule_type: "gain_resistance", count: 1},
+                {assert: "status_count", creature: "ally", rule_type: "gain_resistance", count: 0},
+            ],
+        },
+    ],
 }
