@@ -27,12 +27,12 @@ export const get_creature_defense = ({creature, defense_code}: {
 }
 
 export const get_creature_defense_for_attack = ({
-    defender,
-    defense_code,
-    attacker,
-    game_queries,
-    vm_state,
-}: {
+                                                    defender,
+                                                    defense_code,
+                                                    attacker,
+                                                    game_queries,
+                                                    vm_state,
+                                                }: {
     defender: Creature,
     defense_code: DefenseCode,
     attacker: Creature,
@@ -41,11 +41,11 @@ export const get_creature_defense_for_attack = ({
 }): ExprNumberResolved => {
     const parts: Array<ExprNumberResolved> = [get_creature_defense({creature: defender, defense_code})]
 
-    // TODO see if we can make this "creature_rule_applies_to_attacker" simpler
-    for (const {rule} of defender.statuses.get("apply_defense_modifier"))
-        if (rule.defenses.includes(defense_code)
-            && evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state}))
-            parts.push(rule.value)
+    for (const {rule} of defender.statuses.get("apply_defense_modifier")) {
+        if (!rule.defenses.includes(defense_code)) continue
+        if (!evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})) continue
+        parts.push(rule.value)
+    }
 
     return add_numbers_resolved(parts)
 }
