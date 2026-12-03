@@ -20,6 +20,7 @@ import {INTERACTION_NONE, INTERACTION_TYPE} from "core/interactions/Interactions
 import {ATTRIBUTES} from "core/character_sheet/attributes";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {get_creature_defense_for_attack} from "core/character_sheet/get_creature_defense";
+import {has_combat_advantage} from "core/battlegrid/queries/has_combat_advantage";
 import type {StatusRuleType} from "core/battlegrid/creatures/StatusCollection";
 import {
     assert,
@@ -253,6 +254,20 @@ const run_assertion = ({
                 vm_state: context.game_state.vm_state,
             })
             assert_are_equal(defense.value, assertion.value)
+            break
+        }
+        case "has_combat_advantage": {
+            const attacker = get_creature(assertion.attacker)
+            const defender = get_creature(assertion.defender)
+            const game_queries = create_game_queries({game_state: context.game_state})
+            const result = has_combat_advantage({
+                attacker,
+                defender,
+                battle_grid: context.game_state.battle_grid,
+                game_queries,
+                vm_state: context.game_state.vm_state,
+            })
+            assert_are_equal(result, assertion.value)
             break
         }
         case "status_count": {

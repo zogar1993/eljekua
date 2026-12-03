@@ -84,6 +84,7 @@ export type IRPowerTestAssertion =
     | { assert: "hp", creature: string, hp_current: number }
     | { assert: "hp_at_least", creature: string, hp_current: number }
     | { assert: "defense_against", defender: string, attacker: string, defense: DefenseCode, value: number }
+    | { assert: "has_combat_advantage", attacker: string, defender: string, value: boolean }
     | { assert: "status_count", creature: string, rule_type: StatusRuleType, count: number }
     | { assert: "options_include", options: Array<string> }
     | { assert: "options_exclude", options: Array<string> }
