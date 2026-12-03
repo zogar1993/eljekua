@@ -215,6 +215,9 @@ export type StatusDurationValue = keyof typeof StatusDurationEnum
 
 type IRStatusDuration = StatusDurationValue | Array<StatusDurationValue>
 
+export type IRCreatureTargetFilter = "enemy" | "creature" | "ally" | "self"
+export type IRCreatureTargetType = IRCreatureTargetFilter | Array<"enemy" | "ally" | "self">
+
 export type IRInstructionSelectTarget =
     { type: typeof INSTRUCTION_TYPE.SELECT_TARGET, target_label: string } &
     (IRInstructionSelectTargetMelee |
@@ -225,7 +228,7 @@ export type IRInstructionSelectTarget =
 
 type IRInstructionSelectTargetMelee = {
     targeting_type: "adjacent" | "melee_weapon"
-    target_type: "enemy" | "creature" | "ally"
+    target_type: IRCreatureTargetType
     amount: 1,
     exclude?: ["primary_target"]
 }
@@ -238,7 +241,7 @@ type IRInstructionSelectTargetMovement = {
 
 type IRInstructionSelectTargetRanged = {
     targeting_type: "ranged"
-    target_type: "terrain" | "enemy" | "creature" | "ally"
+    target_type: "terrain" | IRCreatureTargetType
     terrain_prerequisite?: "unoccupied"
     amount: 1
     distance: string | number
@@ -247,7 +250,7 @@ type IRInstructionSelectTargetRanged = {
 
 type IRInstructionSelectTargetLineOfSight = {
     targeting_type: "line_of_sight"
-    target_type: "terrain" | "enemy" | "creature" | "ally"
+    target_type: "terrain" | IRCreatureTargetType
     amount: 1
 }
 

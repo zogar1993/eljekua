@@ -1,12 +1,6 @@
 import type {IRPower} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 
-const resistance_status = {
-    type: "gain_resistance" as const,
-    value: '$attr_mod(owner, "con")',
-}
-
-//TODO finish power so that instead of an option there is a selection that includes ally and self
 export const power: IRPower = {
     name: "Blessing of Battle",
     class: "Cleric",
@@ -37,39 +31,21 @@ export const power: IRPower = {
                 target_label: "primary_target",
             },
             {
-                type: INSTRUCTION_TYPE.OPTIONS,
-                options: [
-                    {
-                        text: "Yourself",
-                        instructions: [
-                            {
-                                type: INSTRUCTION_TYPE.APPLY_STATUS,
-                                target_label: "owner",
-                                duration: "until_end_of_your_next_turn",
-                                status: resistance_status,
-                            },
-                        ],
-                    },
-                    {
-                        text: "Ally",
-                        instructions: [
-                            {
-                                type: INSTRUCTION_TYPE.SELECT_TARGET,
-                                targeting_type: "ranged",
-                                target_type: "ally",
-                                amount: 1,
-                                distance: "5",
-                                target_label: "blessed_ally",
-                            },
-                            {
-                                type: INSTRUCTION_TYPE.APPLY_STATUS,
-                                target_label: "blessed_ally",
-                                duration: "until_end_of_your_next_turn",
-                                status: resistance_status,
-                            },
-                        ],
-                    },
-                ],
+                type: INSTRUCTION_TYPE.SELECT_TARGET,
+                targeting_type: "ranged",
+                target_type: ["ally", "self"],
+                amount: 1,
+                distance: 5,
+                target_label: "blessed_creature",
+            },
+            {
+                type: INSTRUCTION_TYPE.APPLY_STATUS,
+                target_label: "blessed_creature",
+                duration: "until_end_of_your_next_turn",
+                status: {
+                    type: "gain_resistance" as const,
+                    value: '$attr_mod(owner, "con")',
+                },
             },
         ],
     },

@@ -5,6 +5,7 @@ import {
     type IRInstruction,
     type IRInstructionApplyStatus,
     type IRInstructionSelectTarget,
+    type IRCreatureTargetType,
     type IRPower
 } from "core/types";
 import {ATTRIBUTE_CODES} from "core/character_sheet/attributes";
@@ -361,16 +362,33 @@ const transform_trigger = (trigger: NonNullable<IRPower["trigger"]>): Trigger =>
     }
 }
 
-type IRCreatureTargetType = "enemy" | "creature" | "ally"
+const CREATURE_TARGET_CONDITION = {
+    enemy: "$are_enemies(owner, filter_creature)",
+    ally: "$is_ally(owner, filter_creature)",
+    //TODO Expand equals so that we can simplify
+    self: "$and($not($is_ally(owner, filter_creature)), $not($are_enemies(owner, filter_creature)))",
+} as const
 
-const parse_creature_target = (target_type: IRCreatureTargetType): InstructionSelectTargetCreature => ({
-    target_type: "creature",
-    target_conditions: target_type === "enemy"
-        ? [to_ast("$are_enemies(owner, filter_creature)")]
-        : target_type === "ally"
-            ? [to_ast("$is_ally(owner, filter_creature)")]
-            : [],
-})
+const parse_creature_target = (target_type: IRCreatureTargetType): InstructionSelectTargetCreature => {
+    if (target_type === "creature")
+        return {target_type: "creature", target_conditions: []}
+
+    if (Array.isArray(target_type)) {
+        assert_is_not_empty(target_type)
+        if (target_type.length === 1)
+            return parse_creature_target(target_type[0])
+
+        return {
+            target_type: "creature",
+            target_conditions: [to_ast(`$or(${target_type.map(filter => CREATURE_TARGET_CONDITION[filter]).join(",")})`)],
+        }
+    }
+
+    return {
+        target_type: "creature",
+        target_conditions: [to_ast(CREATURE_TARGET_CONDITION[target_type])],
+    }
+}
 
 const parse_target = (target_type: IRCreatureTargetType | "terrain") =>
     target_type === "terrain"
