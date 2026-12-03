@@ -9,7 +9,7 @@ export const create_initiative_entry_visual = ({creature, initiative, index}: {
     index: number
 }) => {
     const html_initiative_order = document.getElementById("initiative_order")!
-    if (html_initiative_order.children.length > index)
+    if (index > html_initiative_order.children.length)
         throw new AssertionError("create_visual_initiative_order must never be called with an index higher than its length")
 
     const html_creature_initiative = create_html_element("div", "initiative")
@@ -26,8 +26,8 @@ export const create_initiative_entry_visual = ({creature, initiative, index}: {
 
     if (html_initiative_order.children.length === index)
         html_initiative_order.appendChild(html_creature_initiative)
-    else if (html_initiative_order.children.length < index)
-        html_initiative_order.insertBefore(html_creature_initiative, html_creature_initiative.children[index])
+    else
+        html_initiative_order.insertBefore(html_creature_initiative, html_initiative_order.children[index])
 
     return {
         set_current_turn: (value: boolean) => {
