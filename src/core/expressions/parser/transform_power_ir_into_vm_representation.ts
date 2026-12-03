@@ -365,8 +365,7 @@ const transform_trigger = (trigger: NonNullable<IRPower["trigger"]>): Trigger =>
 const CREATURE_TARGET_CONDITION = {
     enemy: "$are_enemies(owner, filter_creature)",
     ally: "$is_ally(owner, filter_creature)",
-    //TODO Expand equals so that we can simplify
-    self: "$and($not($is_ally(owner, filter_creature)), $not($are_enemies(owner, filter_creature)))",
+    self: "$equals(owner, filter_creature)",
 } as const
 
 const parse_creature_target = (target_type: IRCreatureTargetType): InstructionSelectTargetCreature => {
