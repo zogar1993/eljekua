@@ -15,6 +15,7 @@ export type CreatureRule =
     CreatureRuleGainAttackBonus |
     CreatureRuleApplyDefenseModifier |
     CreatureRuleOnHit |
+    CreatureRuleOnAttack |
     CreatureRuleSlowed |
     CreatureRuleRestrictTargeting
 
@@ -51,6 +52,12 @@ export type CreatureRuleApplyDefenseModifier = CreatureRuleScope & {
 
 export type CreatureRuleOnHit = CreatureRuleScope & {
     type: "on_hit"
+    consume_on_trigger: boolean
+    instructions: Array<Instruction>
+}
+
+export type CreatureRuleOnAttack = CreatureRuleScope & {
+    type: "on_attack"
     consume_on_trigger: boolean
     instructions: Array<Instruction>
 }

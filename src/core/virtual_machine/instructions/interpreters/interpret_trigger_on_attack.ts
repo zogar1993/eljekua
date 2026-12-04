@@ -1,0 +1,42 @@
+import {cast_creatures} from "core/game_state/GameQueries";
+import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
+import type {InstructionTriggerOnAttackConsequence} from "core/virtual_machine/instructions/instructions";
+import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
+import {evaluate_creature_rule_conditions} from "core/battlegrid/creatures/evaluate_creature_rule_conditions";
+import type {CreatureRuleOnAttack} from "core/battlegrid/creatures/creature_rule";
+import type {Expr} from "core/virtual_machine/expressions/types";
+
+export const interpret_trigger_on_attack = ({
+                                                            game_state,
+                                                            game_queries,
+                                                        }: InterpretInstructionProps<InstructionTriggerOnAttackConsequence>) => {
+    const {vm_state} = game_state
+    const attacker = vm_state.get_acting_creature()
+    const targets = cast_creatures(vm_state.get_variable(SYSTEM_KEYWORD.PRIMARY_TARGET))
+
+    const on_attack_triggers: Array<OnAttackTrigger> = []
+
+    targets.forEach(defender => {
+        for (const status of attacker.statuses.get("on_attack")) {
+            const rule = status.rule
+            if (!evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})) continue
+
+            const variables = {...rule.variables}
+            variables[SYSTEM_KEYWORD.ATTACKER] = {type: "creatures", value: [attacker]}
+            variables[SYSTEM_KEYWORD.DEFENDER] = {type: "creatures", value: [defender]}
+            variables[SYSTEM_KEYWORD.TARGETS] = {type: "creatures", value: targets}
+            on_attack_triggers.push({variables, instructions: rule.instructions})
+
+            if (rule.consume_on_trigger)
+                attacker.statuses.remove(s => s === status)
+        }
+    })
+
+    for (const trigger of on_attack_triggers)
+        vm_state.add_scoped_instruction_frame(trigger)
+}
+
+type OnAttackTrigger = {
+    variables: Record<string, Expr>
+    instructions: CreatureRuleOnAttack["instructions"]
+}

@@ -42,6 +42,8 @@ export const transform_power_ir_into_vm_representation = (power: IRPower): Power
     const instructions: Array<Instruction> = [
         ...(power.damage ? transform_primary_damage(power.damage) : []),
         ...(power.targeting ? [transform_select_target_ir(power.targeting, attack_roll_params)] : []),
+        //TODO attacks should always have targeting
+        ...(power.type.attack && power.targeting ? [INSTRUCTION_TRIGGER_ON_ATTACK_CONSEQUENCE] : []),
         ...(power.roll ? transform_primary_roll(power.roll) : []),
         ...transform_instructions(power.effect)
     ]
@@ -168,6 +170,10 @@ const transform_primary_roll = (roll: Required<IRPower>["roll"]): Array<Instruct
 
 const INSTRUCTION_TRIGGER_CRITICAL_ROLL_REACTION = {
     type: INSTRUCTION_TYPE.TRIGGER_CRITICAL_ROLL_REACTION,
+}
+
+const INSTRUCTION_TRIGGER_ON_ATTACK_CONSEQUENCE = {
+    type: INSTRUCTION_TYPE.TRIGGER_ON_ATTACK_CONSEQUENCE,
 }
 
 const is_attack_roll_resolution_mode = (resolution: AttackRollResolutionMode): AstNodeFunction => ({
@@ -468,6 +474,9 @@ const transform_apply_status_conditions = (ir: IRInstructionApplyStatus): Instru
 const transform_on_hit_instructions = (instructions: Array<IRInstruction>): Array<Instruction> =>
     rename_instructions_ast_keywords(transform_instructions(instructions), status_rule_keyword_rename)
 
+const transform_on_attack_instructions = (instructions: Array<IRInstruction>): Array<Instruction> =>
+    rename_instructions_ast_keywords(transform_instructions(instructions), status_rule_keyword_rename)
+
 const rename_instructions_ast_keywords = (
     instructions: Array<Instruction>,
     rename: (keyword: string) => string,
@@ -532,6 +541,7 @@ const rename_apply_status_effect_ast_keywords = (
         case "apply_defense_modifier":
             return {...status, value: rename_ast_keywords(status.value, rename)}
         case "on_hit":
+        case "on_attack":
             return {
                 ...status,
                 instructions: rename_instructions_ast_keywords(status.instructions, rename),
@@ -574,6 +584,12 @@ const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): 
                 type: "on_hit",
                 consume_on_trigger: status.consume_on_trigger ?? false,
                 instructions: transform_on_hit_instructions(status.instructions),
+            }
+        case "on_attack":
+            return {
+                type: "on_attack",
+                consume_on_trigger: status.consume_on_trigger ?? false,
+                instructions: transform_on_attack_instructions(status.instructions),
             }
         case "slowed":
             return {type: "slowed"}

@@ -123,6 +123,14 @@ const interpret_creature_rule = ({instruction, game_queries, vm_state}: {
                 conditions,
                 variables,
             }
+        case "on_attack":
+            return {
+                type: "on_attack",
+                consume_on_trigger: status.consume_on_trigger,
+                instructions: status.instructions,
+                conditions,
+                variables,
+            }
         case "slowed":
             return {
                 type: "slowed",

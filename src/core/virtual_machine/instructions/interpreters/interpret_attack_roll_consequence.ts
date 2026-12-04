@@ -29,7 +29,7 @@ export const interpret_attack_roll_consequence = ({
 
     entries.forEach(([defender, hit_status]) => {
         new_instructions.push(save_variable_instruction(defender.id, instruction.defender_label))
-
+        //TODO these on hit reactions could me moved to its own instruction
         const is_hit = hit_status >= HIT_STATUS.HIT
         if (is_hit) {
             for (const status of defender.statuses.get("on_hit")) {

@@ -11,6 +11,7 @@ export const INSTRUCTION_TYPE = {
     SELECT_ATTACK_HIT_STATUS: "select_attack_hit_status",
     ATTACK_ROLL_CONSEQUENCE: "attack_roll_consequence",
     TRIGGER_CRITICAL_ROLL_REACTION: "trigger_critical_roll_reaction",
+    TRIGGER_ON_ATTACK_CONSEQUENCE: "trigger_on_attack_consequence",
     TRIGGER_MOVEMENT_INTERRUPTION: "trigger_movement_interruption",
     WALK_STEP: "walk_step",
     APPLY_DAMAGE: "apply_damage",
@@ -73,6 +74,10 @@ export type InstructionAttackRollConsequence = {
 
 export type InstructionTriggerCriticalRollReaction = {
     type: typeof INSTRUCTION_TYPE.TRIGGER_CRITICAL_ROLL_REACTION
+}
+
+export type InstructionTriggerOnAttackConsequence = {
+    type: typeof INSTRUCTION_TYPE.TRIGGER_ON_ATTACK_CONSEQUENCE
 }
 
 export type InstructionTriggerMovementInterruption = {
@@ -206,6 +211,10 @@ export type InstructionApplyStatusEffect = {
     consume_on_trigger: boolean
     instructions: Array<Instruction>
 } | {
+    type: "on_attack"
+    consume_on_trigger: boolean
+    instructions: Array<Instruction>
+} | {
     type: "slowed"
 }
 
@@ -252,6 +261,7 @@ export type Instruction =
     InstructionSelectAttackHitStatus |
     InstructionAttackRollConsequence |
     InstructionTriggerCriticalRollReaction |
+    InstructionTriggerOnAttackConsequence |
     InstructionTriggerMovementInterruption
 
 

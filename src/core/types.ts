@@ -192,6 +192,10 @@ export type IRApplyStatusEffect = {
     consume_on_trigger?: boolean
     instructions: Array<IRInstruction>
 } | {
+    type: "on_attack"
+    consume_on_trigger?: boolean
+    instructions: Array<IRInstruction>
+} | {
     type: "slowed"
 }
 

@@ -132,12 +132,12 @@ const get_damage_modifier = ({
 export const BASE_RESISTANCE: ExprNumberResolved = {type: "number_resolved", description: "base resistance", value: 0}
 
 const get_creature_resistances = ({
-    defender,
-    attacker,
-    damage_type,
-    game_queries,
-    vm_state,
-}: {
+                                      defender,
+                                      attacker,
+                                      damage_type,
+                                      game_queries,
+                                      vm_state,
+                                  }: {
     defender: Creature
     attacker: Creature
     damage_type: string | null
@@ -160,12 +160,12 @@ const get_creature_resistances = ({
 }
 
 const get_creature_vulnerabilities = ({
-    defender,
-    attacker,
-    damage_type,
-    game_queries,
-    vm_state,
-}: {
+                                          defender,
+                                          attacker,
+                                          damage_type,
+                                          game_queries,
+                                          vm_state,
+                                      }: {
     defender: Creature
     attacker: Creature
     damage_type: string | null

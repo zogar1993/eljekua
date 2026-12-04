@@ -49,6 +49,9 @@ import {
     interpret_trigger_critical_roll_reaction
 } from "core/virtual_machine/instructions/interpreters/interpret_trigger_critical_roll_reaction";
 import {
+    interpret_trigger_on_attack
+} from "core/virtual_machine/instructions/interpreters/interpret_trigger_on_attack";
+import {
     interpret_trigger_movement_interruption
 } from "core/virtual_machine/instructions/interpreters/interpret_trigger_movement_interruption";
 import {interpret_set_hit_status} from "core/virtual_machine/instructions/interpreters/interpret_set_hit_status";
@@ -70,6 +73,8 @@ export const interpret_instruction = (props: InterpretInstructionProps<Instructi
             return interpret_attack_roll_consequence({...props, instruction})
         case INSTRUCTION_TYPE.TRIGGER_CRITICAL_ROLL_REACTION:
             return interpret_trigger_critical_roll_reaction({...props, instruction})
+        case INSTRUCTION_TYPE.TRIGGER_ON_ATTACK_CONSEQUENCE:
+            return interpret_trigger_on_attack({...props, instruction})
         case INSTRUCTION_TYPE.TRIGGER_MOVEMENT_INTERRUPTION:
             return interpret_trigger_movement_interruption({...props, instruction})
         case INSTRUCTION_TYPE.APPLY_DAMAGE:
