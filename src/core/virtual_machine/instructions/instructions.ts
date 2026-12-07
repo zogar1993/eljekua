@@ -12,6 +12,7 @@ export const INSTRUCTION_TYPE = {
     ATTACK_ROLL_CONSEQUENCE: "attack_roll_consequence",
     TRIGGER_CRITICAL_ROLL_REACTION: "trigger_critical_roll_reaction",
     TRIGGER_ON_ATTACK_CONSEQUENCE: "trigger_on_attack_consequence",
+    TRIGGER_ON_HIT: "trigger_on_hit",
     TRIGGER_MOVEMENT_INTERRUPTION: "trigger_movement_interruption",
     WALK_STEP: "walk_step",
     APPLY_DAMAGE: "apply_damage",
@@ -78,6 +79,11 @@ export type InstructionTriggerCriticalRollReaction = {
 
 export type InstructionTriggerOnAttackConsequence = {
     type: typeof INSTRUCTION_TYPE.TRIGGER_ON_ATTACK_CONSEQUENCE
+}
+
+export type InstructionTriggerOnHit = {
+    type: typeof INSTRUCTION_TYPE.TRIGGER_ON_HIT
+    defender_label: string
 }
 
 export type InstructionTriggerMovementInterruption = {
@@ -263,6 +269,7 @@ export type Instruction =
     InstructionAttackRollConsequence |
     InstructionTriggerCriticalRollReaction |
     InstructionTriggerOnAttackConsequence |
+    InstructionTriggerOnHit |
     InstructionTriggerMovementInterruption
 
 
