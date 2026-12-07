@@ -29,7 +29,7 @@ export const create_vm_state = ({game_events}: { game_events: GameEvents }) => {
 
     const get_variable = (name: string) => {
         const variable = get_variable_or_null(name)
-        assert_is_not_null(variable)
+        assert_is_not_null(variable, `Variable "${name}" not found in current scope`)
         return variable
     }
 

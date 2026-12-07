@@ -8,8 +8,8 @@ export function assert_is_true(value: boolean) {
     if (!value) throw new AssertionError("Expected true")
 }
 
-export function assert_is_not_null<T>(value: T | null): asserts value is T {
-    if (value === null) throw new AssertionError("Expected not null")
+export function assert_is_not_null<T>(value: T | null, message?: string): asserts value is T {
+    if (value === null) throw new AssertionError(message ?? "Expected not null")
 }
 
 export function assert_is_not_undefined<T>(value: T | undefined): asserts value is T {
