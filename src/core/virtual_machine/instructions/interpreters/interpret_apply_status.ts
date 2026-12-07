@@ -94,6 +94,13 @@ const interpret_creature_rule = ({instruction, game_queries, variables}: {
                 value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
                 ...scope,
             }
+        case "gain_damage_bonus":
+            return {
+                ...status,
+                value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
+                consume_on_trigger: status.consume_on_trigger,
+                ...scope,
+            }
         default:
             assert_unreachable(`could not interpret status '${JSON.stringify(status)}'`)
     }

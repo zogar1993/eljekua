@@ -48,7 +48,24 @@ export const interpret_apply_damage = ({
         vm_state,
     })
 
-    damage = add_numbers_resolved([damage, modifier])
+
+    const bonuses: Array<ExprNumberResolved> = []
+
+    //TODO the damage bonus should only apply to main damage, and probably to many targets
+    for (const status of damage_author.statuses.get("gain_damage_bonus")) {
+        const {rule} = status
+        vm_state.set_variable(SYSTEM_KEYWORD.DEFENDER, {type: "creatures", value: [target]})
+        if (!evaluate_creature_rule_conditions({rule, attacker: damage_author, game_queries, vm_state})) continue
+
+        bonuses.push(rule.value)
+
+        if (rule.consume_on_trigger)
+            damage_author.statuses.remove(s => s === status)
+    }
+
+    const damage_bonus = bonuses.length === 0 ? BASE_RESISTANCE : add_numbers_resolved(bonuses)
+
+    damage = add_numbers_resolved([damage, modifier, damage_bonus])
 
     if (instruction.half_damage)
         damage = apply_half_damage(damage)

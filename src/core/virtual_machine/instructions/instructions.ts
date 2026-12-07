@@ -208,6 +208,10 @@ export type InstructionApplyStatusEffect = {
     type: "gain_attack_bonus"
     value: AstNode
 } | {
+    type: "gain_damage_bonus"
+    value: AstNode
+    consume_on_trigger: boolean
+} | {
     type: "apply_defense_modifier"
     value: AstNode
     defenses: Array<DefenseCode>

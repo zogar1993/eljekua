@@ -185,6 +185,10 @@ export type IRApplyStatusEffect = {
     type: "gain_attack_bonus"
     value: number | string
 } | {
+    type: "gain_damage_bonus"
+    value: number | string
+    consume_on_trigger?: boolean
+} | {
     type: "apply_defense_modifier"
     value: number | string
     defenses: Array<DefenseCode>

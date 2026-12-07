@@ -13,6 +13,7 @@ export type CreatureRule =
     CreatureRuleGainResistance |
     CreatureRuleGainVulnerability |
     CreatureRuleGainAttackBonus |
+    CreatureRuleGainDamageBonus |
     CreatureRuleApplyDefenseModifier |
     CreatureRuleOnHit |
     CreatureRuleOnAttack |
@@ -42,6 +43,12 @@ export type CreatureRuleGainVulnerability = CreatureRuleScope & {
 export type CreatureRuleGainAttackBonus = CreatureRuleScope & {
     type: "gain_attack_bonus"
     value: ExprNumberResolved
+}
+
+export type CreatureRuleGainDamageBonus = CreatureRuleScope & {
+    type: "gain_damage_bonus"
+    value: ExprNumberResolved
+    consume_on_trigger: boolean
 }
 
 export type CreatureRuleApplyDefenseModifier = CreatureRuleScope & {
