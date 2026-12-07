@@ -472,10 +472,7 @@ const transform_apply_status_conditions = (ir: IRInstructionApplyStatus): Instru
     return conditions.map(condition => rename_ast_keywords(condition, status_rule_keyword_rename))
 }
 
-const transform_on_hit_instructions = (instructions: Array<IRInstruction>): Array<Instruction> =>
-    rename_instructions_ast_keywords(transform_instructions(instructions), status_rule_keyword_rename)
-
-const transform_on_attack_instructions = (instructions: Array<IRInstruction>): Array<Instruction> =>
+const transform_status_trigger_instructions = (instructions: Array<IRInstruction>): Array<Instruction> =>
     rename_instructions_ast_keywords(transform_instructions(instructions), status_rule_keyword_rename)
 
 const rename_instructions_ast_keywords = (
@@ -584,13 +581,13 @@ const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): 
             return {
                 type: "on_hit",
                 consume_on_trigger: status.consume_on_trigger ?? false,
-                instructions: transform_on_hit_instructions(status.instructions),
+                instructions: transform_status_trigger_instructions(status.instructions),
             }
         case "on_attack":
             return {
                 type: "on_attack",
                 consume_on_trigger: status.consume_on_trigger ?? false,
-                instructions: transform_on_attack_instructions(status.instructions),
+                instructions: transform_status_trigger_instructions(status.instructions),
             }
         case "slowed":
             return {type: "slowed"}
