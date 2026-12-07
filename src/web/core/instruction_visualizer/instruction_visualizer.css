@@ -268,8 +268,7 @@
 .instruction--type-select_attack_hit_status .instruction__type-badge,
 .instruction--type-raise_attack_miss .instruction__type-badge,
 .instruction--type-walk_step .instruction__type-badge,
-.instruction--type-trigger_critical_roll_reaction .instruction__type-badge,
-.instruction--type-trigger_movement_interruption .instruction__type-badge,
+.instruction--type-trigger_intervention .instruction__type-badge,
 .instruction--type-apply_damage .instruction__type-badge,
 .instruction--type-apply_status .instruction__type-badge {
     background: #ffcdd2;

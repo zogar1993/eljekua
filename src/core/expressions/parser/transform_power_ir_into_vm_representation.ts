@@ -165,12 +165,13 @@ const transform_primary_roll = (roll: Required<IRPower>["roll"]): Array<Instruct
         hit_status_select,
         ...before_attack_roll_consequences,
         ...attack_roll_consequences,
-        INSTRUCTION_TRIGGER_CRITICAL_ROLL_REACTION,
+        {
+            type: INSTRUCTION_TYPE.TRIGGER_INTERVENTION,
+            activator_label: SYSTEM_KEYWORD.OWNER,
+            intercept: TRIGGER_INTERCEPTION.CRITICAL_HIT,
+            timing: TRIGGER_TIMING.REACTION,
+        },
     ]
-}
-
-const INSTRUCTION_TRIGGER_CRITICAL_ROLL_REACTION = {
-    type: INSTRUCTION_TYPE.TRIGGER_CRITICAL_ROLL_REACTION,
 }
 
 const INSTRUCTION_TRIGGER_ON_ATTACK_CONSEQUENCE = {
@@ -701,9 +702,10 @@ const transform_walk = ({target_label, destination_label}: {
             condition: to_ast(`$is_greater($count(${destination_label}), 1)`),
         },
         {
-            type: INSTRUCTION_TYPE.TRIGGER_MOVEMENT_INTERRUPTION,
-            target_label,
-            destination_label,
+            type: INSTRUCTION_TYPE.TRIGGER_INTERVENTION,
+            activator_label: target_label,
+            intercept: TRIGGER_INTERCEPTION.MOVEMENT,
+            timing: TRIGGER_TIMING.INTERRUPTION,
         },
         {
             type: INSTRUCTION_TYPE.WALK_STEP,

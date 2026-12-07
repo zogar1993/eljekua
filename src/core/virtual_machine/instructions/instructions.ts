@@ -1,5 +1,9 @@
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
-import type {Power} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import type {
+    Power,
+    TriggerInterception,
+    TriggerTiming,
+} from "core/expressions/parser/transform_power_ir_into_vm_representation";
 import type {DefenseCode} from "core/character_sheet/get_creature_defense";
 import type {StatusDurationValue} from "core/types";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
@@ -10,10 +14,9 @@ export const INSTRUCTION_TYPE = {
     ASSESS_ATTACK_HIT_STATUS: "assess_attack_hit_status",
     SELECT_ATTACK_HIT_STATUS: "select_attack_hit_status",
     RAISE_ATTACK_MISS: "raise_attack_miss",
-    TRIGGER_CRITICAL_ROLL_REACTION: "trigger_critical_roll_reaction",
     TRIGGER_ON_ATTACK_CONSEQUENCE: "trigger_on_attack_consequence",
     TRIGGER_ON_HIT: "trigger_on_hit",
-    TRIGGER_MOVEMENT_INTERRUPTION: "trigger_movement_interruption",
+    TRIGGER_INTERVENTION: "trigger_intervention",
     WALK_STEP: "walk_step",
     APPLY_DAMAGE: "apply_damage",
     ADD_TEMPORARY_HIT_POINTS: "add_temporary_hit_points",
@@ -71,10 +74,6 @@ export type InstructionRaiseAttackMiss = {
     defender_label: string
 }
 
-export type InstructionTriggerCriticalRollReaction = {
-    type: typeof INSTRUCTION_TYPE.TRIGGER_CRITICAL_ROLL_REACTION
-}
-
 export type InstructionTriggerOnAttackConsequence = {
     type: typeof INSTRUCTION_TYPE.TRIGGER_ON_ATTACK_CONSEQUENCE
 }
@@ -84,10 +83,11 @@ export type InstructionTriggerOnHit = {
     defender_label: string
 }
 
-export type InstructionTriggerMovementInterruption = {
-    type: typeof INSTRUCTION_TYPE.TRIGGER_MOVEMENT_INTERRUPTION
-    target_label: string
-    destination_label: string
+export type InstructionTriggerIntervention = {
+    type: typeof INSTRUCTION_TYPE.TRIGGER_INTERVENTION
+    activator_label: string
+    intercept: TriggerInterception
+    timing: TriggerTiming
 }
 
 export type InstructionWalkStep = {
@@ -269,10 +269,9 @@ export type Instruction =
     InstructionAssessAttackHitStatus |
     InstructionSelectAttackHitStatus |
     InstructionRaiseAttackMiss |
-    InstructionTriggerCriticalRollReaction |
     InstructionTriggerOnAttackConsequence |
     InstructionTriggerOnHit |
-    InstructionTriggerMovementInterruption
+    InstructionTriggerIntervention
 
 
 export type InstructionSelectTarget =

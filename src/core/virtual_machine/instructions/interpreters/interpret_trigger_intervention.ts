@@ -1,20 +1,53 @@
-import {cast_boolean, type GameQueries} from "core/game_state/GameQueries";
+import {cast_attack_rolls, cast_boolean, cast_creature, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import {type Creature, has_creature_action_available} from "core/battlegrid/creatures/Creature";
 import type {Power, TriggerInterception, TriggerTiming} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import {TRIGGER_INTERCEPTION} from "core/expressions/parser/transform_power_ir_into_vm_representation";
 import type {Expr} from "core/virtual_machine/expressions/types";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {type Instruction, INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
+import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
+import type {InstructionTriggerIntervention} from "core/virtual_machine/instructions/instructions";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import {ACTION_TYPE} from "core/battlegrid/creatures/ActionType";
+import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
+
+export const interpret_trigger_intervention = ({
+                                                   instruction,
+                                                   game_state,
+                                                   game_queries,
+                                               }: InterpretInstructionProps<InstructionTriggerIntervention>) => {
+    const activator = cast_creature(game_state.vm_state.get_variable(instruction.activator_label))
+
+    if (instruction.intercept === TRIGGER_INTERCEPTION.CRITICAL_HIT) {
+        const attack_rolls = cast_attack_rolls(game_state.vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
+        const has_critical_hit = [...attack_rolls.values()].some(hit_status => hit_status === HIT_STATUS.CRIT)
+        if (!has_critical_hit) return
+    }
+
+    const potential_triggers = get_potential_triggers({
+        game_state,
+        game_queries,
+        activator,
+        intercept: instruction.intercept,
+        timing: instruction.timing,
+    })
+
+    if (potential_triggers.length === 0) return
+
+    for (const {creature: trigger_owner, powers} of potential_triggers) {
+        const frame = create_trigger_frame({activator, trigger_owner, powers})
+        game_state.vm_state.add_scoped_instruction_frame(frame)
+    }
+}
 
 const get_potential_triggers = ({
-                                           game_state,
-                                           game_queries,
-                                           activator,
-                                           intercept,
-                                           timing,
-                                       }: {
+                                    game_state,
+                                    game_queries,
+                                    activator,
+                                    intercept,
+                                    timing,
+                                }: {
     game_state: GameState
     game_queries: GameQueries
     activator: Creature
@@ -39,30 +72,6 @@ const get_potential_triggers = ({
             return {creature, powers}
         })
         .filter(({powers}) => powers.length > 0)
-}
-
-// TODO this could be moved to its own instruction
-export const offer_trigger_reactions = ({
-                                            game_state,
-                                            game_queries,
-                                            activator,
-                                            intercept,
-                                            timing,
-                                        }: {
-    game_state: GameState
-    game_queries: GameQueries
-    activator: Creature
-    intercept: TriggerInterception
-    timing: TriggerTiming
-}): void => {
-    const potential_triggers = get_potential_triggers({game_state, game_queries, activator, intercept, timing})
-
-    if (potential_triggers.length === 0) return
-
-    for (const {creature: trigger_owner, powers} of potential_triggers) {
-        const frame = create_trigger_frame({activator, trigger_owner, powers})
-        game_state.vm_state.add_scoped_instruction_frame(frame)
-    }
 }
 
 //TODO allow possibility of disregarding whole movement
