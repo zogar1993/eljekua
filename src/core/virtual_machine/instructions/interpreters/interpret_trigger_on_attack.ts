@@ -2,7 +2,6 @@ import {cast_creatures} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionTriggerOnAttackConsequence} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
-import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {evaluate_creature_rule_conditions} from "core/battlegrid/creatures/evaluate_creature_rule_conditions";
 import type {CreatureRuleOnAttack} from "core/battlegrid/creatures/creature_rule";
 import type {Expr} from "core/virtual_machine/expressions/types";

@@ -1,5 +1,4 @@
-import type {DefenseCode} from "core/character_sheet/get_creature_defense";
-import type {IRInstruction, IRPower} from "core/types";
+import type {IRPower} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
