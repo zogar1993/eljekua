@@ -25,22 +25,25 @@ export const interpret_apply_damage = ({
                                            game_events,
                                        }: InterpretInstructionProps<InstructionApplyDamage>) => {
     const {vm_state} = game_state
-    const attacker = vm_state.get_acting_creature()
+    const damage_author = cast_creature(vm_state.get_variable(instruction.author_label))
 
     const target = cast_creature(vm_state.get_variable(instruction.target_label))
 
-    const hit_status = cast_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
-    const hit_status_value = hit_status.get(target)
+    //TODO hit status should be moved out of here all together
+    if (vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS)) {
+        const hit_status = cast_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
+        const hit_status_value = hit_status.get(target)
 
-    //TODO reevaluate hit status. If an attack misses and does damage to adjacent units on miss, it shouldnt hit.
-    if (hit_status_value === HIT_STATUS.MISS && target.data.archetypes.includes("minion")) return
+        //TODO reevaluate hit status. If an attack misses and does damage to adjacent units on miss, it shouldnt hit.
+        if (hit_status_value === HIT_STATUS.MISS && target.data.archetypes.includes("minion")) return
+    }
 
     let damage = resolve_number(cast_number_expr(game_queries.evaluate(instruction.value)))
 
     const modifier = get_damage_modifier({
         creature: target,
         damage_types: instruction.damage_types,
-        attacker,
+        attacker: damage_author,
         game_queries,
         vm_state,
     })

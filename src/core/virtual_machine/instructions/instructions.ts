@@ -113,6 +113,7 @@ export type InstructionApplyDamage = {
     type: typeof INSTRUCTION_TYPE.APPLY_DAMAGE
     value: AstNode
     target_label: string
+    author_label: string
     half_damage: boolean
     damage_types: Array<string>
     is_primary_attack_damage: boolean

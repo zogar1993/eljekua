@@ -112,6 +112,7 @@ export type IRInstruction =
         type: typeof INSTRUCTION_TYPE.APPLY_DAMAGE
         value: string
         target_label: string
+        author_label?: string
         half_damage?: boolean
         damage_types?: Array<string>
     } |

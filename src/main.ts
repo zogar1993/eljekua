@@ -41,6 +41,7 @@ import {power as cause_fear} from "data/powers/cleric/cause_fear";
 import {power as lance_of_faith} from "data/powers/cleric/lance_of_faith";
 import {power as blessing_of_battle} from "data/powers/cleric/blessing_of_battle";
 import {power as blessing_of_knowledge} from "data/powers/cleric/blessing_of_knowledge";
+import {power as blessing_of_law} from "data/powers/cleric/blessing_of_law";
 import {power as priests_shield} from "data/powers/cleric/priests_shield";
 import {power as righteous_brand} from "data/powers/cleric/righteous_brand";
 
@@ -95,7 +96,7 @@ const start_battle = create_start_battle({game_state, instruction_loop, game_eve
         hp_max: 10,
         level: 1,
         attributes: Object.fromEntries(Object.values(ATTRIBUTES).map(attr => [attr, 14])) as Creature["data"]["attributes"],
-        powers: transform_ir_powers([astral_seal, blessing_of_battle, blessing_of_knowledge, cause_fear, lance_of_faith, priests_shield, righteous_brand]),
+        powers: transform_ir_powers([astral_seal, blessing_of_battle, blessing_of_knowledge, blessing_of_law, cause_fear, lance_of_faith, priests_shield, righteous_brand]),
         team: 1
     })
 

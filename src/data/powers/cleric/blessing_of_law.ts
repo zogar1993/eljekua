@@ -65,9 +65,8 @@ export const power: IRPower = {
             type: INSTRUCTION_TYPE.APPLY_STATUS,
             target_label: "primary_target",
             duration: "until_start_of_your_next_turn",
-            variables: {sanction_owner: "owner"},
             conditions: [
-                '$is_greater($count($filter_creatures(targets, $is_ally(filter_creature, sanction_owner))), 0)',
+                '$is_greater($count($filter_creatures(targets, $is_ally(filter_creature, status_author))), 0)',
             ],
             status: {
                 type: "on_attack",
@@ -75,8 +74,9 @@ export const power: IRPower = {
                 instructions: [
                     {
                         type: INSTRUCTION_TYPE.APPLY_DAMAGE,
-                        value: '$attr_mod(sanction_owner, "con")',
-                        target_label: "owner",
+                        value: '$attr_mod(status_author, "con")',
+                        author_label: "status_author",
+                        target_label: "attacker",
                     },
                 ],
             },

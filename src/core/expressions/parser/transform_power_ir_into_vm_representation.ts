@@ -197,6 +197,7 @@ const transform_generic_instruction = (instruction: IRInstruction): Array<Instru
                 type: INSTRUCTION_TYPE.APPLY_DAMAGE,
                 value: to_ast(instruction.value),
                 target_label: instruction.target_label,
+                author_label: instruction.author_label ?? SYSTEM_KEYWORD.OWNER,
                 damage_types: instruction.damage_types ?? [],
                 half_damage: instruction.half_damage ?? false,
                 is_primary_attack_damage: false,
