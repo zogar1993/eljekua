@@ -82,15 +82,17 @@ describe("trigger transform validation", () => {
             },
         })
 
-        const consequence_index = attack.instructions.findIndex(
-            instruction => instruction.type === INSTRUCTION_TYPE.ATTACK_ROLL_CONSEQUENCE,
+        const loop_index = attack.instructions.findIndex(
+            instruction => instruction.type === INSTRUCTION_TYPE.SAVE_NUMBER_AS_RESOLVED
+                && instruction.label === "hit_status_index",
         )
         const trigger_index = attack.instructions.findIndex(
             instruction => instruction.type === INSTRUCTION_TYPE.TRIGGER_CRITICAL_ROLL_REACTION,
         )
 
-        expect(consequence_index).toBeGreaterThanOrEqual(0)
-        expect(trigger_index).toBe(consequence_index + 1)
+        expect(loop_index).toBeGreaterThanOrEqual(0)
+        expect(trigger_index).toBeGreaterThan(loop_index)
+        expect(attack.instructions.some(instruction => instruction.type === INSTRUCTION_TYPE.TRIGGER_ON_HIT)).toBe(true)
         expect(attack.instructions[trigger_index]).toEqual({
             type: INSTRUCTION_TYPE.TRIGGER_CRITICAL_ROLL_REACTION,
         })

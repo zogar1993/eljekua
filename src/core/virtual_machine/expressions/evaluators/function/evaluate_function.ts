@@ -70,6 +70,12 @@ import {
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_is_race";
 import {evaluate_function_count} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_count";
 import {
+    evaluate_function_hit_status_defender_at
+} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_hit_status_defender_at";
+import {
+    evaluate_function_hit_status_at
+} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_hit_status_at";
+import {
     evaluate_function_filter_creatures
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_filter_creatures";
 import {
@@ -172,6 +178,10 @@ export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstP
             return evaluate_function_is_race({node, game_state, game_queries})
         case FUNCTION_NAME.COUNT:
             return evaluate_function_count({node, game_state, game_queries})
+        case FUNCTION_NAME.HIT_STATUS_DEFENDER_AT:
+            return evaluate_function_hit_status_defender_at({node, game_state, game_queries})
+        case FUNCTION_NAME.HIT_STATUS_AT:
+            return evaluate_function_hit_status_at({node, game_state, game_queries})
         case FUNCTION_NAME.FILTER_CREATURES:
             return evaluate_function_filter_creatures({node, game_state, game_queries})
         case FUNCTION_NAME.FILTER:

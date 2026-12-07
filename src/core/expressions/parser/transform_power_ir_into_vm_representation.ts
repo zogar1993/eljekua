@@ -32,9 +32,11 @@ import {
 import {FUNCTION_NAME} from "core/expressions/function_names";
 import {ATTACK_ROLL_RESOLUTION_MODE, type AttackRollResolutionMode} from "core/settings/AttackRollResolutionMode"
 import {SYSTEM_KEYWORD, SYSTEM_KEYWORDS} from "core/virtual_machine/expressions/AST_NODE";
+import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {transform_record_keys} from "stdlib/record";
 
 const PRIMARY_TARGET_LABEL = "primary_target"
+const HIT_STATUS_INDEX_LABEL = "hit_status_index"
 const STATUS_RULE_VARIABLE_PREFIX = "#"
 
 export const transform_power_ir_into_vm_representation = (power: IRPower): Power => {
@@ -118,12 +120,11 @@ const create_attack_roll_params = (roll: Required<IRPower>["roll"]): Instruction
 const transform_primary_roll = (roll: Required<IRPower>["roll"]): Array<Instruction> => {
     const attack_roll_params = create_attack_roll_params(roll)
     const before_attack_roll_consequences = transform_instructions(roll.before_consequences)
-    const attack_roll_consequences: Instruction = {
-        type: INSTRUCTION_TYPE.ATTACK_ROLL_CONSEQUENCE,
+    const attack_roll_consequences = transform_attack_roll_consequences({
         defender_label: PRIMARY_TARGET_LABEL,
         hit: transform_instructions(roll.hit),
         miss: transform_instructions(roll.miss),
-    }
+    })
 
     const hit_status_select: Instruction = {
         type: INSTRUCTION_TYPE.SELECT_ATTACK_HIT_STATUS,
@@ -163,7 +164,7 @@ const transform_primary_roll = (roll: Required<IRPower>["roll"]): Array<Instruct
         {type: INSTRUCTION_TYPE.JUMP, offset: 2},
         hit_status_select,
         ...before_attack_roll_consequences,
-        attack_roll_consequences,
+        ...attack_roll_consequences,
         INSTRUCTION_TRIGGER_CRITICAL_ROLL_REACTION,
     ]
 }
@@ -510,12 +511,6 @@ const rename_instruction_ast_keywords = (
                     instructions: rename_instructions_ast_keywords(option.instructions, rename),
                 })),
             }
-        case INSTRUCTION_TYPE.ATTACK_ROLL_CONSEQUENCE:
-            return {
-                ...instruction,
-                hit: rename_instructions_ast_keywords(instruction.hit, rename),
-                miss: rename_instructions_ast_keywords(instruction.miss, rename),
-            }
         case INSTRUCTION_TYPE.APPLY_STATUS:
             return {
                 ...instruction,
@@ -615,6 +610,70 @@ const validate_trigger_ir = (power: IRPower) => {
 }
 
 const WALK_STEP_LOOP_BODY_LENGTH = 3
+
+const transform_attack_roll_consequences = ({
+                                                defender_label,
+                                                hit,
+                                                miss,
+                                            }: {
+    defender_label: string
+    hit: Array<Instruction>
+    miss: Array<Instruction>
+}): Array<Instruction> => {
+    const index_label = HIT_STATUS_INDEX_LABEL
+    const hit_status = SYSTEM_KEYWORD.HIT_STATUS
+
+    const loop_body: Array<Instruction> = [
+        {
+            type: INSTRUCTION_TYPE.SAVE_VARIABLE,
+            label: defender_label,
+            value: to_ast(`$hit_status_defender_at(${hit_status}, ${index_label})`),
+        },
+        ...create_if_block({
+            condition: to_ast(`$is_greater_or_equal($hit_status_at(${hit_status}, ${index_label}), ${HIT_STATUS.HIT})`),
+            instructions_if_true: [
+                //TODO move this trigger on hit after the hit and miss happened
+                {type: INSTRUCTION_TYPE.TRIGGER_ON_HIT, defender_label},
+                ...hit,
+            ],
+            instructions_if_false: [
+                {type: INSTRUCTION_TYPE.RAISE_ATTACK_MISS, defender_label},
+                ...miss,
+            ],
+        }),
+        {
+            type: INSTRUCTION_TYPE.SAVE_VARIABLE,
+            label: index_label,
+            value: to_ast(`$add(${index_label}, 1)`),
+        },
+    ]
+    const loop_back_jump: Instruction = {
+        type: INSTRUCTION_TYPE.JUMP,
+        offset: -(loop_body.length + 2),
+    }
+    const loop_body_with_back_jump = [...loop_body, loop_back_jump]
+    const loop_head: Array<Instruction> = [
+        {
+            type: INSTRUCTION_TYPE.JUMP_IF,
+            condition: to_ast(`$is_lower(${index_label}, $count(${hit_status}))`),
+            offset: 2,
+        },
+        {
+            type: INSTRUCTION_TYPE.JUMP,
+            offset: loop_body_with_back_jump.length + 1,
+        },
+    ]
+
+    return [
+        {
+            type: INSTRUCTION_TYPE.SAVE_NUMBER_AS_RESOLVED,
+            label: index_label,
+            value: to_ast("0"),
+        },
+        ...loop_head,
+        ...loop_body_with_back_jump,
+    ]
+}
 
 const create_walk_index_label = (destination_label: string) => `${destination_label}_walk_index`
 
@@ -720,11 +779,6 @@ const mark_primary_attack_damage = (instructions: Array<Instruction>): boolean =
         if (instruction.type === INSTRUCTION_TYPE.APPLY_DAMAGE && instruction.target_label === PRIMARY_TARGET_LABEL) {
             instruction.is_primary_attack_damage = true
             return true
-        }
-
-        if (instruction.type === INSTRUCTION_TYPE.ATTACK_ROLL_CONSEQUENCE) {
-            if (mark_primary_attack_damage(instruction.hit)) return true
-            if (mark_primary_attack_damage(instruction.miss)) return true
         }
 
         if (instruction.type === INSTRUCTION_TYPE.OPTIONS) {

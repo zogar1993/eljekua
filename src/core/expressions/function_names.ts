@@ -25,6 +25,9 @@ export const FUNCTION_NAME = {
     ADJACENT_CREATURES: "adjacent_creatures",
     IS_RACE: "is_race",
     COUNT: "count",
+    //TODO refactor these once we refactor hit status
+    HIT_STATUS_DEFENDER_AT: "hit_status_defender_at",
+    HIT_STATUS_AT: "hit_status_at",
     FILTER_CREATURES: "filter_creatures",
     FILTER: "filter",
     LET: "let",

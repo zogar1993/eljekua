@@ -9,7 +9,7 @@ export const INSTRUCTION_TYPE = {
     SELECT_ATTACK_D20_ROLL: "select_attack_d20_roll",
     ASSESS_ATTACK_HIT_STATUS: "assess_attack_hit_status",
     SELECT_ATTACK_HIT_STATUS: "select_attack_hit_status",
-    ATTACK_ROLL_CONSEQUENCE: "attack_roll_consequence",
+    RAISE_ATTACK_MISS: "raise_attack_miss",
     TRIGGER_CRITICAL_ROLL_REACTION: "trigger_critical_roll_reaction",
     TRIGGER_ON_ATTACK_CONSEQUENCE: "trigger_on_attack_consequence",
     TRIGGER_ON_HIT: "trigger_on_hit",
@@ -66,11 +66,9 @@ export type InstructionSelectAttackHitStatus = {
     defender_label: string
 }
 
-export type InstructionAttackRollConsequence = {
+export type InstructionRaiseAttackMiss = {
+    type: typeof INSTRUCTION_TYPE.RAISE_ATTACK_MISS
     defender_label: string
-    type: typeof INSTRUCTION_TYPE.ATTACK_ROLL_CONSEQUENCE
-    hit: Array<Instruction>
-    miss: Array<Instruction>
 }
 
 export type InstructionTriggerCriticalRollReaction = {
@@ -266,7 +264,7 @@ export type Instruction =
     InstructionSelectAttackD20Roll |
     InstructionAssessAttackHitStatus |
     InstructionSelectAttackHitStatus |
-    InstructionAttackRollConsequence |
+    InstructionRaiseAttackMiss |
     InstructionTriggerCriticalRollReaction |
     InstructionTriggerOnAttackConsequence |
     InstructionTriggerOnHit |

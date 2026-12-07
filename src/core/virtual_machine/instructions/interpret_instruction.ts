@@ -39,8 +39,8 @@ import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {assert_unreachable} from "stdlib/assert";
 import {interpret_end_turn} from "core/virtual_machine/instructions/interpreters/interpret_end_turn";
 import {
-    interpret_attack_roll_consequence
-} from "core/virtual_machine/instructions/interpreters/interpret_attack_roll_consequence";
+    interpret_raise_attack_miss
+} from "core/virtual_machine/instructions/interpreters/interpret_raise_attack_miss";
 import {
     interpret_add_current_turn_base_options
 } from "core/virtual_machine/instructions/interpreters/interpret_add_current_turn_base_options";
@@ -72,8 +72,8 @@ export const interpret_instruction = (props: InterpretInstructionProps<Instructi
             return interpret_assess_attack_hit_status({...props, instruction})
         case INSTRUCTION_TYPE.SELECT_ATTACK_HIT_STATUS:
             return interpret_select_attack_hit_status({...props, instruction})
-        case INSTRUCTION_TYPE.ATTACK_ROLL_CONSEQUENCE:
-            return interpret_attack_roll_consequence({...props, instruction})
+        case INSTRUCTION_TYPE.RAISE_ATTACK_MISS:
+            return interpret_raise_attack_miss({...props, instruction})
         case INSTRUCTION_TYPE.TRIGGER_CRITICAL_ROLL_REACTION:
             return interpret_trigger_critical_roll_reaction({...props, instruction})
         case INSTRUCTION_TYPE.TRIGGER_ON_ATTACK_CONSEQUENCE:

@@ -266,7 +266,7 @@
 .instruction--type-select_attack_d20_roll .instruction__type-badge,
 .instruction--type-assess_attack_hit_status .instruction__type-badge,
 .instruction--type-select_attack_hit_status .instruction__type-badge,
-.instruction--type-attack_roll_consequence .instruction__type-badge,
+.instruction--type-raise_attack_miss .instruction__type-badge,
 .instruction--type-walk_step .instruction__type-badge,
 .instruction--type-trigger_critical_roll_reaction .instruction__type-badge,
 .instruction--type-trigger_movement_interruption .instruction__type-badge,
