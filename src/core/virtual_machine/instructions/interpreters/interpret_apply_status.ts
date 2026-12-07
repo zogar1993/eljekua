@@ -68,75 +68,31 @@ const interpret_duration = ({duration, power_owner}: {
     })
 }
 
-//TODO see if we can simplify conditions and variables
 const interpret_creature_rule = ({instruction, game_queries, variables}: {
     instruction: InstructionApplyStatus,
     game_queries: GameQueries,
     variables: Record<string, Expr>,
 }): CreatureRule => {
-    const conditions = instruction.conditions
-
+    const scope = {
+        conditions: instruction.conditions,
+        variables,
+    }
     const {status} = instruction
 
     switch (status.type) {
         case "grant_combat_advantage":
-            return {
-                type: "grant_combat_advantage",
-                conditions,
-                variables
-            }
+        case "slowed":
+        case "on_hit":
+        case "on_attack":
+            return {...status, ...scope}
         case "gain_attack_bonus":
-            return {
-                type: "gain_attack_bonus",
-                value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
-                conditions,
-                variables,
-            }
+        case "gain_resistance":
+        case "gain_vulnerability":
         case "apply_defense_modifier":
             return {
-                type: "apply_defense_modifier",
-                defenses: status.defenses,
+                ...status,
                 value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
-                conditions,
-                variables,
-            }
-        case "gain_resistance":
-            return {
-                type: "gain_resistance",
-                against_damage_types: status.against_damage_types,
-                value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
-                conditions,
-                variables,
-            }
-        case "gain_vulnerability":
-            return {
-                type: "gain_vulnerability",
-                against_damage_types: status.against_damage_types,
-                value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
-                conditions,
-                variables,
-            }
-        case "on_hit":
-            return {
-                type: "on_hit",
-                consume_on_trigger: status.consume_on_trigger,
-                instructions: status.instructions,
-                conditions,
-                variables,
-            }
-        case "on_attack":
-            return {
-                type: "on_attack",
-                consume_on_trigger: status.consume_on_trigger,
-                instructions: status.instructions,
-                conditions,
-                variables,
-            }
-        case "slowed":
-            return {
-                type: "slowed",
-                conditions,
-                variables
+                ...scope,
             }
         default:
             assert_unreachable(`could not interpret status '${JSON.stringify(status)}'`)
