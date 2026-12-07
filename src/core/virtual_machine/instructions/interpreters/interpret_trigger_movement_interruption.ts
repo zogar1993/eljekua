@@ -16,6 +16,7 @@ export const interpret_trigger_movement_interruption = ({
     const moving_creature = cast_creature(game_state.vm_state.get_variable(instruction.target_label))
     game_state.vm_state.set_variable(SYSTEM_KEYWORD.TRIGGER_ACTIVATOR, {type: "creatures", value: [moving_creature]})
 
+    //TODO offer trigger options?
     offer_trigger_reactions({
         game_state,
         game_queries,
