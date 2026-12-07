@@ -1,4 +1,4 @@
-import {cast_boolean, cast_creatures, type GameQueries} from "core/game_state/GameQueries";
+import {cast_boolean, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import {type Creature, has_creature_action_available} from "core/battlegrid/creatures/Creature";
 import type {Power, TriggerInterception, TriggerTiming} from "core/expressions/parser/transform_power_ir_into_vm_representation";
@@ -8,7 +8,7 @@ import {type Instruction, INSTRUCTION_TYPE} from "core/virtual_machine/instructi
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import {ACTION_TYPE} from "core/battlegrid/creatures/ActionType";
 
-export const get_potential_triggers = ({
+const get_potential_triggers = ({
                                            game_state,
                                            game_queries,
                                            activator,
@@ -22,19 +22,11 @@ export const get_potential_triggers = ({
     timing: TriggerTiming
 }): Array<{ creature: Creature, powers: Array<Power> }> => {
     const {vm_state, initiative_order, creatures} = game_state
-    // We exclude the ones who already were triggered for this power.
-    // This is a little redundant in most cases, but without it, we wouldn't
-    // disregard those who ignored the chance to use the trigger.
-    const already_triggered_key = `already_triggered_${intercept}`
-    const already_triggered = vm_state.has_variable(already_triggered_key) ?
-        cast_creatures(vm_state.get_variable(already_triggered_key)) : []
 
     vm_state.set_variable(SYSTEM_KEYWORD.TRIGGER_ACTIVATOR, {type: "creatures", value: [activator]})
 
     const current_turn_creature = initiative_order.get_current_creature()
-    const trigger_owners = creatures.get_all()
-        .filter(creature => !already_triggered.includes(creature))
-        .map(creature => {
+    return creatures.get_all().map(creature => {
             vm_state.set_variable(SYSTEM_KEYWORD.TRIGGER_OWNER, {type: "creatures", value: [creature]})
             const powers = creature.data.powers.filter(power => {
                 if (!power.trigger) return false
@@ -47,13 +39,9 @@ export const get_potential_triggers = ({
             return {creature, powers}
         })
         .filter(({powers}) => powers.length > 0)
-
-    const new_already_triggered = [...already_triggered, ...trigger_owners.map(({creature}) => creature)]
-    vm_state.set_variable(already_triggered_key, {type: "creatures", value: new_already_triggered})
-
-    return trigger_owners
 }
 
+// TODO this could be moved to its own instruction
 export const offer_trigger_reactions = ({
                                             game_state,
                                             game_queries,
@@ -77,7 +65,8 @@ export const offer_trigger_reactions = ({
     }
 }
 
-export const create_trigger_frame = ({activator, trigger_owner: creature, powers}: {
+//TODO allow possibility of disregarding whole movement
+const create_trigger_frame = ({activator, trigger_owner: creature, powers}: {
     activator: Creature
     trigger_owner: Creature
     powers: Array<Power>

@@ -35,4 +35,4 @@ While trigger conditions are evaluated:
 ## Offering triggers
 
 - Each eligible creature is offered its matching trigger powers as options, plus Ignore.
-- A creature that was already offered triggers for the same interception in the current context is not offered again.
+- Ignore declines only the current interruption; the same creature may be offered again on a later step of the same walk if it is still eligible.

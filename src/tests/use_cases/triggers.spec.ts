@@ -119,6 +119,7 @@ describe("movement interruption triggers", () => {
         then_creature("ragoz").is_at_position({x: 1, y: 0})
 
         when_creature("calendula").selects_action("Ignore")
+        when_creature("linuar").selects_action("Ignore")
 
         then_creature("ragoz").is_at_position({x: 2, y: 0})
     })
