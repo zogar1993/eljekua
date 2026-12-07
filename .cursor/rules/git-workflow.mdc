@@ -1,0 +1,34 @@
+---
+description: Git staging policy — always stage new files; never commit or push
+alwaysApply: true
+---
+
+# Git workflow (eljekua)
+
+**This project overrides generic “commit when the user asks” workflows.**
+
+## Always do
+
+After creating new files, **before your final response**:
+
+1. Run `git status`.
+2. Run `git add <path>` for **every new file you created** in that task.
+3. Confirm those paths no longer appear under `Untracked files`.
+
+Staging is **not** committing. Do this on every implementation task, even when the user did not mention git.
+
+```bash
+git status
+git add path/to/new_file.ts
+git status   # verify: new file is under "Changes to be committed"
+```
+
+## Never do
+
+- **`git commit`** — never, including when the user asks. Tell them changes are staged; they can commit locally.
+- **`git push`** — never, unless they explicitly request it and you are sure that is intended (still prefer they run it).
+- Destructive git commands (`reset --hard`, `push --force`, etc.) unless explicitly requested.
+
+## Why agents miss this
+
+User-global rules often tie `git add` to the commit workflow only. In **this repo**, `git add` runs when you **create files**, independent of commits.

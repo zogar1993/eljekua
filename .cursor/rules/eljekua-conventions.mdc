@@ -13,7 +13,8 @@ Match surrounding files when adding to an existing module.
 
 1. Implement the change.
 2. Run tests / `tsc --noEmit` when you touched runtime code.
-3. Run `@checklist` — run shell commands where the checklist says to (especially `git status` / `git add`).
+3. **Git:** run `git status`, then `git add` every **new file** you created (`@git-workflow`).
+4. Run `@checklist` — verify every item; do not skip git steps already done in step 3.
 
 ## @naming-constants
 
@@ -111,11 +112,13 @@ Defined in `core/instruction_loop.ts`. One selection UX = one `Interaction` type
 
 New interaction: (1) type + union in `instruction_loop.ts`, (2) cleanup in `add_cleanup_to_interaction_confirmation`, (3) emit from interpreter, (4) handle in web, (5) update `tests/utils/interaction_test_helpers.ts`. Reference: `interpret_select_target.ts`.
 
-## @git
+## @git-workflow
 
-- **`git add` is required** when you create new files. Staging is not committing — always stage before finishing.
-- Before your final response, run `git status`. No file you created should appear under "Untracked files".
-- Never `git commit` or `git push` unless the user explicitly asks.
+Full policy: `.cursor/rules/git-workflow.mdc` (always applies).
+
+- **`git add` is mandatory** for every new file you create — run it before your final response, on every task, without waiting for the user to ask.
+- Staging is **not** committing. Modified-only changes do not need staging unless you also created new files.
+- **`git commit` and `git push` are forbidden** for the agent — even if the user asks. Stage and tell them to commit locally.
 - No destructive git commands unless explicitly requested.
 
 ## @checklist
@@ -126,4 +129,4 @@ New interaction: (1) type + union in `instruction_loop.ts`, (2) cleanup in `add_
 - [ ] Imports: `core/` / `stdlib/` paths, `import type` where appropriate
 - [ ] `Array<T>`, `as const`, layout matches neighbors; files end without a trailing newline
 - [ ] Specs: if `specs/` changed, implementation verified and use case tests added/updated in `src/tests/use_cases/` per `create-spec` skill
-- [ ] Git: run `git status`. `git add` every new file you created. Confirm no untracked files remain from your work. Do not commit unless the user asked
+- [ ] Git: new files staged (`git status` — none of your new files under Untracked). Agent did not commit or push
