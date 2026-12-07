@@ -32,6 +32,8 @@ export const SYSTEM_KEYWORD = {
     FILTER_CREATURE: "filter_creature",
     DEFENDER: "defender",
     ATTACKER: "attacker",
+    STATUS_AUTHOR: "status_author",
+    STATUS_BEARER: "status_bearer",
 } as const
 
 export const SYSTEM_KEYWORDS = new Set<string>(Object.values(SYSTEM_KEYWORD))

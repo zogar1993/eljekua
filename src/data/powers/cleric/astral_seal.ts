@@ -75,9 +75,8 @@ export const power: IRPower = {
                 type: INSTRUCTION_TYPE.APPLY_STATUS,
                 target_label: "primary_target",
                 duration: "until_end_of_your_next_turn",
-                variables: {seal_owner: "owner"},
                 conditions: [
-                    "$is_ally(attacker, seal_owner)",
+                    "$is_ally(attacker, status_author)",
                 ],
                 status: {
                     type: "on_hit",
@@ -85,7 +84,7 @@ export const power: IRPower = {
                     instructions: [
                         {
                             type: INSTRUCTION_TYPE.RESTORE_HIT_POINTS,
-                            value: '$add(2, $attr_mod(seal_owner, "cha"))',
+                            value: '$add(2, $attr_mod(status_author, "cha"))',
                             target_label: "attacker",
                         },
                     ],

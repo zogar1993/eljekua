@@ -3,9 +3,10 @@ import type {InterpretInstructionProps} from "core/virtual_machine/instructions/
 import {add_creature_status, type Creature, type StatusDuration} from "core/battlegrid/creatures/Creature";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
 import type {InstructionApplyStatus} from "core/virtual_machine/instructions/instructions";
-import type {VMState} from "core/virtual_machine/VMState";
 import {assert_unreachable} from "stdlib/assert";
 import {transform_record_values} from "stdlib/record";
+import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
+import {Expr} from "core/virtual_machine/expressions/types";
 
 export const interpret_apply_status = ({
                                            instruction,
@@ -16,22 +17,21 @@ export const interpret_apply_status = ({
     const targets = cast_creatures(game_queries.evaluate(instruction.target))
     const power_owner = vm_state.get_acting_creature()
 
-    for (const target of targets)
+
+    for (const target of targets) {
+        const variables = transform_record_values(instruction.variables, (key) => vm_state.get_variable(key))
+        variables[SYSTEM_KEYWORD.STATUS_AUTHOR] = vm_state.get_variable(SYSTEM_KEYWORD.OWNER)
+        variables[SYSTEM_KEYWORD.STATUS_BEARER] = {type: "creatures", value: [target]}
+
         add_creature_status({
             creature: target,
-            status: interpret_status_effect({instruction, game_queries, power_owner, vm_state})
+            status: {
+                rule: interpret_creature_rule({instruction, game_queries, variables}),
+                durations: interpret_duration({duration: instruction.duration, power_owner})
+            }
         })
+    }
 }
-
-const interpret_status_effect = ({instruction, game_queries, power_owner, vm_state}: {
-    instruction: InstructionApplyStatus,
-    power_owner: Creature,
-    game_queries: GameQueries,
-    vm_state: VMState,
-}) => ({
-    rule: interpret_creature_rule({instruction, game_queries, vm_state}),
-    durations: interpret_duration({duration: instruction.duration, power_owner})
-})
 
 const interpret_duration = ({duration, power_owner}: {
     duration: InstructionApplyStatus["duration"],
@@ -68,13 +68,14 @@ const interpret_duration = ({duration, power_owner}: {
     })
 }
 
-const interpret_creature_rule = ({instruction, game_queries, vm_state}: {
+//TODO see if we can simplify conditions and variables
+const interpret_creature_rule = ({instruction, game_queries, variables}: {
     instruction: InstructionApplyStatus,
     game_queries: GameQueries,
-    vm_state: VMState,
+    variables: Record<string, Expr>,
 }): CreatureRule => {
     const conditions = instruction.conditions
-    const variables = transform_record_values(instruction.variables, (key) => vm_state.get_variable(key))
+
     const {status} = instruction
 
     switch (status.type) {
