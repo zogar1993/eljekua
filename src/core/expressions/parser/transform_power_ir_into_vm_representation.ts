@@ -629,13 +629,14 @@ const transform_attack_roll_consequences = ({
     miss: Array<Instruction>
 }): Array<Instruction> => {
     const index_label = HIT_STATUS_INDEX_LABEL
+    const hit_status_defenders = SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS
     const hit_status = SYSTEM_KEYWORD.HIT_STATUS
 
     const loop_body: Array<Instruction> = [
         {
             type: INSTRUCTION_TYPE.SAVE_VARIABLE,
             label: defender_label,
-            value: to_ast(`$hit_status_defender_at(${hit_status}, ${index_label})`),
+            value: to_ast(`$hit_status_defender_at(${hit_status_defenders}, ${index_label})`),
         },
         ...create_if_block({
             condition: to_ast(`$is_greater_or_equal($hit_status_at(${hit_status}, ${index_label}), ${HIT_STATUS.HIT})`),
@@ -663,7 +664,7 @@ const transform_attack_roll_consequences = ({
     const loop_head: Array<Instruction> = [
         {
             type: INSTRUCTION_TYPE.JUMP_IF,
-            condition: to_ast(`$is_lower(${index_label}, $count(${hit_status}))`),
+            condition: to_ast(`$is_lower(${index_label}, $count(${hit_status_defenders}))`),
             offset: 2,
         },
         {

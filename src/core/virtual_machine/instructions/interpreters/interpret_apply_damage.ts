@@ -1,4 +1,4 @@
-import {cast_creature, cast_number_expr, cast_attack_rolls} from "core/game_state/GameQueries";
+import {cast_creature, cast_creatures, cast_number_expr, cast_numbers_resolved} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {
@@ -17,6 +17,7 @@ import type {GameQueries} from "core/game_state/GameQueries";
 import type {VMState} from "core/virtual_machine/VMState";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {subtract_damage_from_creature} from "core/battlegrid/creatures/temporary_hit_points";
+import {assert_have_equal_length} from "stdlib/assert";
 
 export const interpret_apply_damage = ({
                                            instruction,
@@ -30,9 +31,14 @@ export const interpret_apply_damage = ({
     const target = cast_creature(vm_state.get_variable(instruction.target_label))
 
     //TODO hit status should be moved out of here all together
-    if (vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS)) {
-        const hit_status = cast_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
-        const hit_status_value = hit_status.get(target)
+    if (vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS) && vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS)) {
+        const defenders = cast_creatures(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS))
+        const hit_statuses = cast_numbers_resolved(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
+        assert_have_equal_length(defenders, hit_statuses)
+
+        const index = defenders.indexOf(target)
+        if (index === -1) return undefined
+        const hit_status_value = hit_statuses[index]!.value
 
         //TODO reevaluate hit status. If an attack misses and does damage to adjacent units on miss, it shouldnt hit.
         if (hit_status_value === HIT_STATUS.MISS && target.data.archetypes.includes("minion")) return

@@ -44,6 +44,10 @@ export function assert_are_not_equal<T = number | string>(a: T, b: T) {
     if (a === b) throw new AssertionError(`Expected '${to_json(a)}' to not equal '${to_json(b)}'.`)
 }
 
+export function assert_have_equal_length(a: Array<any>, b: Array<any>) {
+    if (a.length !== b.length) throw new AssertionError(`Expected ${to_json(a)} to have equal length to ${to_json(b)}.`)
+}
+
 export function assert_is_lower_than(a: number, b: number) {
     if (a >= b) throw new AssertionError(`Expected ${a} to be lower than ${b}.`)
 }

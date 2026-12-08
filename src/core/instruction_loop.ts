@@ -8,7 +8,7 @@ import {assert_are_equal, assert_is_not_null, assert_is_not_undefined, assert_is
 import {is_branching_instruction} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import type {Creature} from "core/battlegrid/creatures/Creature";
-import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
+import {to_hit_status_number} from "core/virtual_machine/expressions/hit_status_utils";
 import {
     INTERACTION_NONE,
     INTERACTION_TYPE,
@@ -88,13 +88,11 @@ export const create_instruction_loop = ({
             case INTERACTION_TYPE.HIT_STATUS_SELECT: {
                 assert_is_type(current_interaction, INTERACTION_TYPE.HIT_STATUS_SELECT)
 
-                //TODO better organize how hit statuses are stored into variables
+                const defenders = selection.attack_rolls.map(({creature_id}) => creatures.get_by_id(creature_id))
+                const hit_statuses = selection.attack_rolls.map(({hit_status}) => to_hit_status_number(hit_status))
 
-                const attack_rolls = new Map<Creature, HitStatus>()
-                for (const {creature_id, hit_status} of selection.attack_rolls)
-                    attack_rolls.set(creatures.get_by_id(creature_id), hit_status)
-
-                vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS, {type: "attack_rolls", value: attack_rolls})
+                vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS, {type: "creatures", value: defenders})
+                vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS, {type: "numbers", value: hit_statuses})
 
                 break
             }

@@ -1,9 +1,9 @@
-import {cast_creature, cast_attack_rolls} from "core/game_state/GameQueries";
-import type {Creature} from "core/battlegrid/creatures/Creature";
-import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
+import {cast_creatures, cast_creature, cast_numbers_resolved} from "core/game_state/GameQueries";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
+import {to_hit_status_number} from "core/virtual_machine/expressions/hit_status_utils";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionSetHitStatus} from "core/virtual_machine/instructions/instructions";
+import {assert_have_equal_length} from "stdlib/assert";
 
 export const interpret_set_hit_status = ({
                                              instruction,
@@ -12,10 +12,23 @@ export const interpret_set_hit_status = ({
     const {vm_state} = game_state
     const target = cast_creature(vm_state.get_variable(instruction.target_label))
 
-    const attack_rolls: Map<Creature, HitStatus> = vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS) ?
-         cast_attack_rolls(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS)) :
-         new Map()
+    const defenders = vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS) ?
+        [...cast_creatures(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS))] :
+        []
+    const hit_statuses = vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS) ?
+        [...cast_numbers_resolved(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))] :
+        []
 
-    attack_rolls.set(target, instruction.status)
-    vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS, {type: "attack_rolls", value: attack_rolls})
+    assert_have_equal_length(defenders, hit_statuses)
+
+    const index = defenders.indexOf(target)
+    if (index === -1) {
+        defenders.push(target)
+        hit_statuses.push(to_hit_status_number(instruction.status))
+    } else {
+        hit_statuses[index] = to_hit_status_number(instruction.status)
+    }
+
+    vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS, {type: "creatures", value: defenders})
+    vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS, {type: "numbers", value: hit_statuses})
 }

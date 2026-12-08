@@ -8,8 +8,6 @@ import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {Power} from "core/expressions/parser/transform_power_ir_into_vm_representation";
 import type {Position} from "core/battlegrid/Position";
-import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
-import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 
 type FrameElements = {
     core_frame: InstructionFrame
@@ -176,11 +174,6 @@ const create_variable_value_element = (expr: Expr): HTMLElement => {
                 format_creature_names(expr.value),
                 () => create_creature_details(expr.value),
             )
-        case "attack_rolls":
-            return create_expandable_variable_value(
-                `${expr.value.size} roll(s)`,
-                () => create_attack_rolls_details(expr.value),
-            )
         case "attack_d20_rolls":
             return create_expandable_variable_value(
                 `${expr.value.size} d20 roll(s)`,
@@ -287,18 +280,6 @@ const create_creature_details = (creatures: Array<Creature>): HTMLElement => {
             Object.entries(creature.data.attributes).map(([key, value]) => `${key}: ${value}`).join(", "),
         )
 
-        container.append(block)
-    }
-
-    return container
-}
-
-const create_attack_rolls_details = (rolls: Map<Creature, HitStatus>): HTMLElement => {
-    const container = create_html_element("div", "instruction__variable-details-inner")
-
-    for (const [creature, hit_status] of rolls) {
-        const block = create_html_element("div", "instruction__creature-block")
-        append_detail_row(block, creature.data.name, format_hit_status(hit_status))
         container.append(block)
     }
 

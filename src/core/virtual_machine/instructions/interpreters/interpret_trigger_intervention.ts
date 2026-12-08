@@ -1,4 +1,4 @@
-import {cast_attack_rolls, cast_boolean, cast_creature, type GameQueries} from "core/game_state/GameQueries";
+import {cast_boolean, cast_creature, cast_numbers_resolved, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import {type Creature, has_creature_action_available} from "core/battlegrid/creatures/Creature";
 import type {Power, TriggerInterception, TriggerTiming} from "core/expressions/parser/transform_power_ir_into_vm_representation";
@@ -20,8 +20,8 @@ export const interpret_trigger_intervention = ({
     const activator = cast_creature(game_state.vm_state.get_variable(instruction.activator_label))
 
     if (instruction.intercept === TRIGGER_INTERCEPTION.CRITICAL_HIT) {
-        const attack_rolls = cast_attack_rolls(game_state.vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
-        const has_critical_hit = [...attack_rolls.values()].some(hit_status => hit_status === HIT_STATUS.CRIT)
+        const hit_statuses = cast_numbers_resolved(game_state.vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
+        const has_critical_hit = hit_statuses.some(hit_status => hit_status.value === HIT_STATUS.CRIT)
         if (!has_critical_hit) return
     }
 

@@ -4,7 +4,6 @@ import type {GameState} from "core/game_state/GameState";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {Position} from "core/battlegrid/Position";
 import type {Power} from "core/expressions/parser/transform_power_ir_into_vm_representation";
-import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
 import {evaluate_ast} from "core/virtual_machine/expressions/evaluators/evaluate_ast";
 import {assert_has_length_one, assert_unreachable} from "stdlib/assert";
 
@@ -101,11 +100,6 @@ export const cast_power = (expr: Expr): Power => {
 export const cast_number_resolved_expr = (expr: Expr): ExprNumberResolved => {
     if (expr.type === "number_resolved") return expr
     return throw_could_not_cast({expr, to: "number"})
-}
-
-export const cast_attack_rolls = (expr: Expr): Map<Creature, HitStatus> => {
-    if (expr.type === "attack_rolls") return expr.value
-    return throw_could_not_cast({expr, to: "attack_rolls"})
 }
 
 export const cast_attack_d20_rolls = (expr: Expr): Map<Creature, number> => {

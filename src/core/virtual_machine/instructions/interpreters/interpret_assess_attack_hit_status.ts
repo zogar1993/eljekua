@@ -2,9 +2,10 @@ import {cast_boolean, cast_creature, cast_creatures, cast_number_resolved_expr, 
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionAssessAttackHitStatus} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
-import {Creature, remove_creature_statuses} from "core/battlegrid/creatures/Creature";
+import {remove_creature_statuses} from "core/battlegrid/creatures/Creature";
 import {HIT_STATUS, HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
+import {to_hit_status_number} from "core/virtual_machine/expressions/hit_status_utils";
 import {has_combat_advantage} from "core/battlegrid/queries/has_combat_advantage";
 import {add_numbers_resolved} from "core/virtual_machine/expressions/number_utils";
 import {get_creature_defense_for_attack} from "core/character_sheet/get_creature_defense";
@@ -19,7 +20,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
     const defenders = cast_creatures(vm_state.get_variable(instruction.defender_label))
     const power_name = cast_power(vm_state.get_variable(SYSTEM_KEYWORD.CURRENT_POWER)).name
 
-    const roll_results = new Map<Creature, HitStatus>()
+    const roll_hit_statuses: Array<ExprNumberResolved> = []
 
     defenders.forEach(defender => {
         vm_state.set_variable(SYSTEM_KEYWORD.DEFENDER, {type: "creatures", value: [defender]})
@@ -56,7 +57,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
         const defense = get_creature_defense_for_attack({defender, defense_code, attacker, game_queries, vm_state})
         const hit_status = get_hit_status({attack, defense, d20_value})
 
-        roll_results.set(defender, hit_status)
+        roll_hit_statuses.push(to_hit_status_number(hit_status))
 
         game_events.on_creature_attacked.raise({
             creature: attacker,
@@ -69,7 +70,8 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
         })
     })
 
-    vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS, {type: "attack_rolls", value: roll_results})
+    vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS, {type: "creatures", value: defenders})
+    vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS, {type: "numbers", value: roll_hit_statuses})
 }
 
 const COMBAT_ADVANTAGE: ExprNumberResolved = {

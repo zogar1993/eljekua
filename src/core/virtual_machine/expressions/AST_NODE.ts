@@ -27,6 +27,7 @@ export const SYSTEM_KEYWORD = {
     TRIGGER_ACTIVATOR: "trigger_activator",
     TRIGGER_OWNER: "trigger_owner",
     TARGETS: "targets",
+    HIT_STATUS_DEFENDERS: "hit_status_defenders",
     HIT_STATUS: "hit_status",
     ATTACK_D20_ROLLS: "attack_d20_rolls",
     FILTER_CREATURE: "filter_creature",
