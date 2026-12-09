@@ -34,6 +34,13 @@ These apply to every expression unless a section below states otherwise:
 - Result: the sum of all parameters, as a resolved number.
 - Throws when any parameter does not evaluate to a number.
 
+## `$multiply`
+
+- Parameters: one or more number expressions.
+- Result: the product of all parameters, as a resolved or unresolved number.
+- Unresolved parameters contribute their min and max to the product range.
+- Throws when any parameter does not evaluate to a number.
+
 ## `$is_ally`
 
 - Parameters: two creature expressions.

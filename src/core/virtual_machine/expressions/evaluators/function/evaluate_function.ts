@@ -4,6 +4,7 @@ import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunctio
 import {FUNCTION_NAME} from "core/expressions/function_names";
 import {assert_unreachable} from "stdlib/assert";
 import {evaluate_function_add} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_add";
+import {evaluate_function_multiply} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_multiply";
 import {
     evaluate_function_equipped
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_equipped";
@@ -128,6 +129,8 @@ export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstP
     switch (node.name) {
         case FUNCTION_NAME.ADD:
             return evaluate_function_add({node, game_state, game_queries})
+        case FUNCTION_NAME.MULTIPLY:
+            return evaluate_function_multiply({node, game_state, game_queries})
         case FUNCTION_NAME.EXISTS:
             return evaluate_function_exists({node, game_state, game_queries})
         case FUNCTION_NAME.EQUIPPED:

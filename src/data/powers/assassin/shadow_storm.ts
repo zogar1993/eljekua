@@ -37,7 +37,7 @@ export const power: IRPower = {
         amount: 1,
     },
     damage: {
-        lvl_1: '$add({1W},$attr_mod(owner, "dex"),$add($count($adjacent_creatures(primary_target)),$count($adjacent_creatures(primary_target))))',
+        lvl_1: '$add({1W},$attr_mod(owner, "dex"),$multiply(2,$count($adjacent_creatures(primary_target))))',
         lvl_21: '$add({2W},$attr_mod(owner, "dex"),$count($adjacent_creatures(primary_target)))',
     },
     roll: {

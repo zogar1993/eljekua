@@ -3,6 +3,7 @@ export const FUNCTION_NAME = {
     OR: "or",
     AND: "and",
     ADD: "add",
+    MULTIPLY: "multiply",
     DISTANCE: "distance",
     ARE_ENEMIES: "are_enemies",
     HAS_COMBAT_ADVANTAGE: "has_combat_advantage",

@@ -67,6 +67,14 @@ export const add_numbers = (numbers: Array<ExprNumber>): ExprNumberUnresolved =>
     description: "+"
 })
 
+export const multiply_numbers = (numbers: Array<ExprNumber>): ExprNumberUnresolved => ({
+    type: "number_unresolved",
+    min: numbers.reduce((accum, num) => (is_number_resolved(num) ? num.value : num.min) * accum, 1),
+    max: numbers.reduce((accum, num) => (is_number_resolved(num) ? num.value : num.max) * accum, 1),
+    params: numbers,
+    description: "*"
+})
+
 export const is_number_resolved = (value: Expr): value is ExprNumberResolved =>
     value.type === "number_resolved"
 
@@ -81,9 +89,13 @@ export const resolve_number = (number: ExprNumber): ExprNumberResolved => {
     if (number.params === undefined)
         return roll_d(number.max) //TODO P4 this is to be enhanced when randomness apart from dice is added
     const resolved_parts = number.params.map(part => is_number(part) ? resolve_number(part) : part)
+    const is_product = number.description === "*"
     return {
         type: "number_resolved",
-        value: resolved_parts.reduce((result, part) => is_number(part) ? part.value + result : result, 0),
+        value: resolved_parts.reduce(
+            (result, part) => is_number(part) ? (is_product ? part.value * result : part.value + result) : result,
+            is_product ? 1 : 0,
+        ),
         description: number.description,
         params: resolved_parts
     }
