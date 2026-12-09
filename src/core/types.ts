@@ -242,6 +242,7 @@ type IRInstructionSelectTargetMelee = {
     target_type: IRCreatureTargetType
     amount: 1,
     exclude?: ["primary_target"]
+    conditions?: Array<string>
 }
 
 type IRInstructionSelectTargetMovement = {

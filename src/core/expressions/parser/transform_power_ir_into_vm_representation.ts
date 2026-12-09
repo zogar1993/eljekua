@@ -455,16 +455,20 @@ const transform_select_target_ir = (
             target_label: ir.target_label,
             attack_roll,
         }
-    if (ir.targeting_type === "adjacent" || ir.targeting_type === "melee_weapon")
+    if (ir.targeting_type === "adjacent" || ir.targeting_type === "melee_weapon") {
+        const creature_target = parse_creature_target(ir.target_type)
+        const extra_conditions = ir.conditions?.map(condition => to_ast(condition)) ?? []
         return {
             type: INSTRUCTION_TYPE.SELECT_TARGET,
             targeting_type: ir.targeting_type,
-            ...parse_creature_target(ir.target_type),
+            ...creature_target,
+            target_conditions: [...creature_target.target_conditions, ...extra_conditions],
             amount: ir.amount,
             target_label: ir.target_label,
             exclude: ir.exclude ? ir.exclude.map(x => to_ast(x)) : [],
             attack_roll,
         }
+    }
     assert_unreachable(`"${ir.targeting_type}" is not a valid "select_target" targeting_type`)
 }
 
