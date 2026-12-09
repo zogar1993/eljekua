@@ -40,8 +40,10 @@ export const interpret_apply_damage = ({
         if (index === -1) return undefined
         const hit_status_value = hit_statuses[index]!.value
 
-        //TODO reevaluate hit status. If an attack misses and does damage to adjacent units on miss, it shouldnt hit.
-        if (hit_status_value === HIT_STATUS.MISS && target.data.archetypes.includes("minion")) return
+        if (hit_status_value === HIT_STATUS.MISS
+            && target.data.archetypes.includes("minion")
+            && instruction.is_damage_roll)
+            return
     }
 
     let damage = resolve_number(cast_number_expr(game_queries.evaluate(instruction.value)))

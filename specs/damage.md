@@ -4,7 +4,13 @@
 
 - When the target has temporary hit points, subtract those first; any remaining damage reduces current hit points. See **Temporary Hit Points**.
 - Otherwise, damage is subtracted from the target's current hit points.
-- A missed attack cannot damage a minion.
+
+## Damage rolls
+
+- The name is not literal: a damage roll need not involve rolling dice; it can be a fixed amount.
+- A damage roll is the main source of damage from an attack power's damage expression—not every instance of damage dealt by that power.
+- Damage rolls can be modified by statuses on the attacker (for example, damage bonuses), when those statuses' conditions are met.
+- On a miss, a damage roll cannot damage a minion. Other damage dealt on a miss is not subject to this rule.
 
 ## Types
 
