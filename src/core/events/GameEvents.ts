@@ -16,6 +16,7 @@ export type CreatureMovedEvent = {
 export type CreatureReceivedDamageEvent = {
     creature: Creature
     damage: ExprNumberResolved
+    is_damage_roll: boolean
 }
 
 export type CreatureTemporaryHitPointsChangedEvent = {

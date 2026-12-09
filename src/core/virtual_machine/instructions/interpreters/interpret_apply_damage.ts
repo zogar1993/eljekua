@@ -57,16 +57,19 @@ export const interpret_apply_damage = ({
 
     const bonuses: Array<ExprNumberResolved> = []
 
-    //TODO the damage bonus should only apply to main damage, and probably to many targets
-    for (const status of damage_author.statuses.get("gain_damage_bonus")) {
-        const {rule} = status
-        vm_state.set_variable(SYSTEM_KEYWORD.DEFENDER, {type: "creatures", value: [target]})
-        if (!evaluate_creature_rule_conditions({rule, attacker: damage_author, game_queries, vm_state})) continue
+    if (instruction.is_damage_roll) {
+        //TODO should be gain_damage_roll_bonus bonus
+        //TODO check if needs to apply to multiple targets
+        for (const status of damage_author.statuses.get("gain_damage_bonus")) {
+            const {rule} = status
+            vm_state.set_variable(SYSTEM_KEYWORD.DEFENDER, {type: "creatures", value: [target]})
+            if (!evaluate_creature_rule_conditions({rule, attacker: damage_author, game_queries, vm_state})) continue
 
-        bonuses.push(rule.value)
+            bonuses.push(rule.value)
 
-        if (rule.consume_on_trigger)
-            damage_author.statuses.remove(s => s === status)
+            if (rule.consume_on_trigger)
+                damage_author.statuses.remove(s => s === status)
+        }
     }
 
     const damage_bonus = bonuses.length === 0 ? BASE_RESISTANCE : add_numbers_resolved(bonuses)
@@ -78,7 +81,11 @@ export const interpret_apply_damage = ({
 
     subtract_damage_from_creature({creature: target, damage: damage.value})
 
-    game_events.on_creature_received_damage.raise({creature: target, damage})
+    game_events.on_creature_received_damage.raise({
+        creature: target,
+        damage,
+        is_damage_roll: instruction.is_damage_roll,
+    })
 }
 
 const apply_half_damage = (number: ExprNumberResolved): ExprNumberResolved => ({

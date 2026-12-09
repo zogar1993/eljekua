@@ -120,7 +120,7 @@ export type InstructionApplyDamage = {
     author_label: string
     half_damage: boolean
     damage_types: Array<string>
-    is_primary_attack_damage: boolean
+    is_damage_roll: boolean
 }
 
 export type InstructionAddTemporaryHitPoints = {

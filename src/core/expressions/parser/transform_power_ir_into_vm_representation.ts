@@ -36,6 +36,7 @@ import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {transform_record_keys} from "stdlib/record";
 
 const PRIMARY_TARGET_LABEL = "primary_target"
+const PRIMARY_DAMAGE_LABEL = "primary_damage"
 const HIT_STATUS_INDEX_LABEL = "hit_status_index"
 const STATUS_RULE_VARIABLE_PREFIX = "#"
 
@@ -58,8 +59,6 @@ export const transform_power_ir_into_vm_representation = (power: IRPower): Power
         assert_is_included(power.type.action, TRIGGER_ACTION_TYPES)
         validate_trigger_ir(power)
     }
-
-    mark_primary_attack_damage(instructions)
 
     const result: Power = {
         name: power.name,
@@ -194,16 +193,19 @@ const transform_instructions = (instructions: Array<IRInstruction> | undefined):
 
 const transform_generic_instruction = (instruction: IRInstruction): Array<Instruction> => {
     switch (instruction.type) {
-        case INSTRUCTION_TYPE.APPLY_DAMAGE:
+        case INSTRUCTION_TYPE.APPLY_DAMAGE: {
+            const value = to_ast(instruction.value)
             return [{
                 type: INSTRUCTION_TYPE.APPLY_DAMAGE,
-                value: to_ast(instruction.value),
+                value,
                 target_label: instruction.target_label,
                 author_label: instruction.author_label ?? SYSTEM_KEYWORD.OWNER,
                 damage_types: instruction.damage_types ?? [],
                 half_damage: instruction.half_damage ?? false,
-                is_primary_attack_damage: false,
+                is_damage_roll: instruction.is_damage_roll
+                    ?? ast_references_keyword(value, PRIMARY_DAMAGE_LABEL),
             }]
+        }
         case INSTRUCTION_TYPE.ADD_TEMPORARY_HIT_POINTS:
             return [{
                 type: INSTRUCTION_TYPE.ADD_TEMPORARY_HIT_POINTS,
@@ -785,19 +787,12 @@ const create_not_ast = (operand: AstNode): AstNodeFunction => ({
     parameters: [operand]
 })
 
-const mark_primary_attack_damage = (instructions: Array<Instruction>): boolean => {
-    for (const instruction of instructions) {
-        if (instruction.type === INSTRUCTION_TYPE.APPLY_DAMAGE && instruction.target_label === PRIMARY_TARGET_LABEL) {
-            instruction.is_primary_attack_damage = true
-            return true
-        }
+const ast_references_keyword = (node: AstNode, keyword: string): boolean => {
+    if (node.type === "keyword")
+        return node.value === keyword
 
-        if (instruction.type === INSTRUCTION_TYPE.OPTIONS) {
-            for (const option of instruction.options) {
-                if (mark_primary_attack_damage(option.instructions)) return true
-            }
-        }
-    }
+    if (node.type === "function")
+        return node.parameters.some(parameter => ast_references_keyword(parameter, keyword))
 
     return false
 }

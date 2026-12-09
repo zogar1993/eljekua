@@ -115,6 +115,7 @@ export type IRInstruction =
         author_label?: string
         half_damage?: boolean
         damage_types?: Array<string>
+        is_damage_roll?: boolean
     } |
     {
         type: typeof INSTRUCTION_TYPE.ADD_TEMPORARY_HIT_POINTS
