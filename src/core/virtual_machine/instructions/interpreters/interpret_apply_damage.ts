@@ -60,9 +60,8 @@ export const interpret_apply_damage = ({
     const bonuses: Array<ExprNumberResolved> = []
 
     if (instruction.is_damage_roll) {
-        //TODO should be gain_damage_roll_bonus bonus
         //TODO check if needs to apply to multiple targets
-        for (const status of damage_author.statuses.get("gain_damage_bonus")) {
+        for (const status of damage_author.statuses.get("gain_damage_roll_bonus")) {
             const {rule} = status
             vm_state.set_variable(SYSTEM_KEYWORD.DEFENDER, {type: "creatures", value: [target]})
             if (!evaluate_creature_rule_conditions({rule, attacker: damage_author, game_queries, vm_state})) continue

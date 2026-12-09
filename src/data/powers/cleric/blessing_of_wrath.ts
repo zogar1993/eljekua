@@ -71,7 +71,7 @@ export const power: IRPower = {
                 variables: {afflicted_creature: "primary_target"},
                 conditions: ["$includes(afflicted_creature, defender)"],
                 status: {
-                    type: "gain_damage_bonus",
+                    type: "gain_damage_roll_bonus",
                     value: '$attr_mod(owner, "con")',
                     consume_on_trigger: true,
                 },
@@ -88,8 +88,8 @@ export const power: IRPower = {
                 {step: "select_target", creature: "cleric", target: "ally"},
             ],
             assertions: [
-                {assert: "status_count", creature: "ally", rule_type: "gain_damage_bonus", count: 1},
-                {assert: "status_count", creature: "enemy", rule_type: "gain_damage_bonus", count: 0},
+                {assert: "status_count", creature: "ally", rule_type: "gain_damage_roll_bonus", count: 1},
+                {assert: "status_count", creature: "enemy", rule_type: "gain_damage_roll_bonus", count: 0},
             ],
         },
         {
@@ -101,8 +101,8 @@ export const power: IRPower = {
                 {step: "select_target", creature: "cleric", target: "cleric"},
             ],
             assertions: [
-                {assert: "status_count", creature: "cleric", rule_type: "gain_damage_bonus", count: 1},
-                {assert: "status_count", creature: "ally", rule_type: "gain_damage_bonus", count: 0},
+                {assert: "status_count", creature: "cleric", rule_type: "gain_damage_roll_bonus", count: 1},
+                {assert: "status_count", creature: "ally", rule_type: "gain_damage_roll_bonus", count: 0},
             ],
         },
         {
@@ -117,7 +117,7 @@ export const power: IRPower = {
                 ...ally_attacks_enemy,
             ],
             assertions: [
-                {assert: "status_count", creature: "ally", rule_type: "gain_damage_bonus", count: 0},
+                {assert: "status_count", creature: "ally", rule_type: "gain_damage_roll_bonus", count: 0},
             ],
         },
         {
@@ -136,7 +136,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "cleric", option: "End turn"},
             ],
             assertions: [
-                {assert: "status_count", creature: "ally", rule_type: "gain_damage_bonus", count: 0},
+                {assert: "status_count", creature: "ally", rule_type: "gain_damage_roll_bonus", count: 0},
             ],
         },
     ],

@@ -186,7 +186,7 @@ export type IRApplyStatusEffect = {
     type: "gain_attack_bonus"
     value: number | string
 } | {
-    type: "gain_damage_bonus"
+    type: "gain_damage_roll_bonus"
     value: number | string
     consume_on_trigger?: boolean
 } | {

@@ -1,5 +1,5 @@
 import type {
-    CreatureRuleGainDamageBonus,
+    CreatureRuleGainDamageRollBonus,
     CreatureRuleGainResistance,
     CreatureRuleGainVulnerability,
 } from "core/battlegrid/creatures/creature_rule";
@@ -20,9 +20,9 @@ export const create_gain_vulnerability_rule = (value: number, ...against_damage_
     against_damage_types: against_damage_types.length > 0 ? against_damage_types : null,
 })
 
-export const create_gain_damage_bonus_rule = (value: number): CreatureRuleGainDamageBonus => ({
-    type: "gain_damage_bonus",
-    value: {type: "number_resolved", value, description: "gain damage bonus"},
+export const create_gain_damage_roll_bonus_rule = (value: number): CreatureRuleGainDamageRollBonus => ({
+    type: "gain_damage_roll_bonus",
+    value: {type: "number_resolved", value, description: "gain damage roll bonus"},
     conditions: [],
     variables: {},
     consume_on_trigger: false,

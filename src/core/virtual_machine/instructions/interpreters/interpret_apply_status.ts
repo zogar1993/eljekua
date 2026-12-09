@@ -94,7 +94,7 @@ const interpret_creature_rule = ({instruction, game_queries, variables}: {
                 value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
                 ...scope,
             }
-        case "gain_damage_bonus":
+        case "gain_damage_roll_bonus":
             return {
                 ...status,
                 value: cast_number_resolved_expr(game_queries.evaluate(status.value)),

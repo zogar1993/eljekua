@@ -6,7 +6,7 @@ import {add_creature_status} from "core/battlegrid/creatures/Creature";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
 import {
-    create_gain_damage_bonus_rule,
+    create_gain_damage_roll_bonus_rule,
     create_gain_resistance_rule,
     create_gain_vulnerability_rule,
 } from "tests/utils/creature_rule_test_helpers";
@@ -324,7 +324,7 @@ describe("damage rolls", () => {
             creature: get_creature_by_name("linuar"),
             status: {
                 durations: [{until: "encounter_end"}],
-                rule: GAIN_DAMAGE_BONUS_EFFECT(DAMAGE_BONUS),
+                rule: GAIN_DAMAGE_ROLL_BONUS_EFFECT(DAMAGE_BONUS),
             },
         })
 
@@ -343,7 +343,7 @@ describe("damage rolls", () => {
             creature: get_creature_by_name("linuar"),
             status: {
                 durations: [{until: "encounter_end"}],
-                rule: GAIN_DAMAGE_BONUS_EFFECT(DAMAGE_BONUS),
+                rule: GAIN_DAMAGE_ROLL_BONUS_EFFECT(DAMAGE_BONUS),
             },
         })
 
@@ -464,4 +464,4 @@ const GREATER = 3
 
 const GAIN_RESISTANCE_EFFECT = create_gain_resistance_rule
 const GAIN_VULNERABILITY_EFFECT = create_gain_vulnerability_rule
-const GAIN_DAMAGE_BONUS_EFFECT = create_gain_damage_bonus_rule
+const GAIN_DAMAGE_ROLL_BONUS_EFFECT = create_gain_damage_roll_bonus_rule

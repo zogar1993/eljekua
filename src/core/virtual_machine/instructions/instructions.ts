@@ -208,7 +208,7 @@ export type InstructionApplyStatusEffect = {
     type: "gain_attack_bonus"
     value: AstNode
 } | {
-    type: "gain_damage_bonus"
+    type: "gain_damage_roll_bonus"
     value: AstNode
     consume_on_trigger: boolean
 } | {
