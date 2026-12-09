@@ -47,6 +47,7 @@ import {power as blessing_of_wrath} from "data/powers/cleric/blessing_of_wrath";
 import {power as blessing_of_the_wild} from "data/powers/cleric/blessing_of_the_wild";
 import {power as priests_shield} from "data/powers/cleric/priests_shield";
 import {power as righteous_brand} from "data/powers/cleric/righteous_brand";
+import {power as shadow_storm} from "data/powers/assassin/shadow_storm";
 
 const game_events = create_game_events()
 const game_state = create_game_state({game_events, battle_grid_size: {x: 10, y: 10}})
@@ -103,6 +104,19 @@ const start_battle = create_start_battle({game_state, instruction_loop, game_eve
         team: 1
     })
 
+    const shadow = build_character({
+        name: "dagger",
+        position: {x: 0, y: 0, footprint: 1},
+        image: `url("/public/crossbow.svg")`,
+        speed: 6,
+        hp_current: 8,
+        hp_max: 8,
+        level: 1,
+        attributes: Object.fromEntries(Object.values(ATTRIBUTES).map(attr => [attr, 14])) as Creature["data"]["attributes"],
+        powers: transform_ir_powers([shadow_storm]),
+        team: 1,
+    })
+
     const ritualist = build_monster(evil_ritualist, {
         position: {x: 3, y: 3, footprint: 1},
         image: `url("/public/wizard-staff.svg")`,
@@ -118,6 +132,7 @@ const start_battle = create_start_battle({game_state, instruction_loop, game_eve
 
     add_creature({data: bob})
     add_creature({data: maik})
+    add_creature({data: shadow})
     add_creature({data: ritualist})
 
     start_battle()

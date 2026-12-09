@@ -37,7 +37,7 @@ export type IRPower = {
     class?: string
     level?: number
     description?: string
-    keywords?: Array<"Arcane" | "Cold" | "Divine" | "Evocation" | "Fear" | "Healing" | "Implement" | "Invigorating" | "Martial" | "Radiant" | "Weapon">
+    keywords?: Array<"Arcane" | "Cold" | "Divine" | "Evocation" | "Fear" | "Healing" | "Implement" | "Invigorating" | "Martial" | "Radiant" | "Shadow" | "Weapon">
     type: {
         action: ActionType
         cooldown?: "at-will" | "encounter" | "daily"

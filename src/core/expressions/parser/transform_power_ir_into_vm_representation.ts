@@ -42,10 +42,10 @@ const STATUS_RULE_VARIABLE_PREFIX = "#"
 export const transform_power_ir_into_vm_representation = (power: IRPower): Power => {
     const attack_roll_params = power.roll ? create_attack_roll_params(power.roll) : null
     const instructions: Array<Instruction> = [
-        ...(power.damage ? transform_primary_damage(power.damage) : []),
         ...(power.targeting ? [transform_select_target_ir(power.targeting, attack_roll_params)] : []),
         //TODO attacks should always have targeting
         ...(power.type.attack && power.targeting ? [INSTRUCTION_TRIGGER_ON_ATTACK_CONSEQUENCE] : []),
+        ...(power.damage ? transform_primary_damage(power.damage) : []),
         ...(power.roll ? transform_primary_roll(power.roll) : []),
         ...transform_instructions(power.effect)
     ]
