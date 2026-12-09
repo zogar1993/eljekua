@@ -333,29 +333,29 @@ const transform_primary_damage = (damage: NonNullable<IRPower["damage"]>): Array
         label: "primary_damage"
     }];
 
-    const up_to_lvl_11_block = damage.lvl_11 ? create_if_block({
+    const below_lvl_21_block = damage.lvl_11 ? create_if_block({
         condition: to_ast("$is_lower($level(owner),11)"),
-        instructions_if_true: [
+        instructions_if_true: lvl_1_block,
+        instructions_if_false: [
             {
                 type: INSTRUCTION_TYPE.SAVE_VARIABLE,
                 value: to_ast(damage.lvl_11),
                 label: "primary_damage"
             }
         ],
-        instructions_if_false: lvl_1_block
     }) : lvl_1_block;
 
     return damage.lvl_21 ? create_if_block({
         condition: to_ast("$is_lower($level(owner),21)"),
-        instructions_if_true: [
+        instructions_if_true: below_lvl_21_block,
+        instructions_if_false: [
             {
                 type: INSTRUCTION_TYPE.SAVE_VARIABLE,
                 value: to_ast(damage.lvl_21),
                 label: "primary_damage"
             }
         ],
-        instructions_if_false: up_to_lvl_11_block
-    }) : up_to_lvl_11_block
+    }) : below_lvl_21_block
 }
 
 const transform_trigger = (trigger: NonNullable<IRPower["trigger"]>): Trigger => {
