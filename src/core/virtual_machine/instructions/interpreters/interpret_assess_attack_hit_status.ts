@@ -71,7 +71,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
     })
 
     vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS, {type: "creatures", value: defenders})
-    vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS, {type: "numbers", value: roll_hit_statuses})
+    vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS_VALUES, {type: "numbers", value: roll_hit_statuses})
 }
 
 const COMBAT_ADVANTAGE: ExprNumberResolved = {

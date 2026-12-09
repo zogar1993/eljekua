@@ -5,5 +5,5 @@ import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 export const to_hit_status_number = (status: HitStatus): ExprNumberResolved => ({
     type: "number_resolved",
     value: status,
-    description: "hit_status",
+    description: "hit_status_values",
 })

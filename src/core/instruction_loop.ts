@@ -92,7 +92,7 @@ export const create_instruction_loop = ({
                 const hit_statuses = selection.attack_rolls.map(({hit_status}) => to_hit_status_number(hit_status))
 
                 vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS, {type: "creatures", value: defenders})
-                vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS, {type: "numbers", value: hit_statuses})
+                vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS_VALUES, {type: "numbers", value: hit_statuses})
 
                 break
             }

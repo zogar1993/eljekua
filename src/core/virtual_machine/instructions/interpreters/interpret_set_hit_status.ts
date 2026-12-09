@@ -15,8 +15,8 @@ export const interpret_set_hit_status = ({
     const defenders = vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS) ?
         [...cast_creatures(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS))] :
         []
-    const hit_statuses = vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS) ?
-        [...cast_numbers_resolved(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))] :
+    const hit_statuses = vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS_VALUES) ?
+        [...cast_numbers_resolved(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS_VALUES))] :
         []
 
     assert_have_equal_length(defenders, hit_statuses)
@@ -30,5 +30,5 @@ export const interpret_set_hit_status = ({
     }
 
     vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS, {type: "creatures", value: defenders})
-    vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS, {type: "numbers", value: hit_statuses})
+    vm_state.set_variable(SYSTEM_KEYWORD.HIT_STATUS_VALUES, {type: "numbers", value: hit_statuses})
 }

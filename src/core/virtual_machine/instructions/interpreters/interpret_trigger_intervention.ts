@@ -20,7 +20,7 @@ export const interpret_trigger_intervention = ({
     const activator = cast_creature(game_state.vm_state.get_variable(instruction.activator_label))
 
     if (instruction.intercept === TRIGGER_INTERCEPTION.CRITICAL_HIT) {
-        const hit_statuses = cast_numbers_resolved(game_state.vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
+        const hit_statuses = cast_numbers_resolved(game_state.vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS_VALUES))
         const has_critical_hit = hit_statuses.some(hit_status => hit_status.value === HIT_STATUS.CRIT)
         if (!has_critical_hit) return
     }

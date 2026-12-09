@@ -15,12 +15,12 @@ describe("$get_by_index", () => {
 
     test("returns the number at the given index", () => {
         const {evaluate_expression, game_state} = create_expression_test_context()
-        game_state.vm_state.set_variable("hit_status", {
+        game_state.vm_state.set_variable("hit_status_values", {
             type: "numbers",
             value: [to_hit_status_number(HIT_STATUS.MISS), to_hit_status_number(HIT_STATUS.HIT)],
         })
 
-        expect(cast_number(evaluate_expression("$get_by_index(hit_status, 1)"))).toBe(HIT_STATUS.HIT)
+        expect(cast_number(evaluate_expression("$get_by_index(hit_status_values, 1)"))).toBe(HIT_STATUS.HIT)
     })
 
     test("throws when the index is out of bounds", () => {

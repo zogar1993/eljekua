@@ -31,9 +31,9 @@ export const interpret_apply_damage = ({
     const target = cast_creature(vm_state.get_variable(instruction.target_label))
 
     //TODO hit status should be moved out of here all together
-    if (vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS) && vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS)) {
+    if (vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS) && vm_state.has_variable(SYSTEM_KEYWORD.HIT_STATUS_VALUES)) {
         const defenders = cast_creatures(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS))
-        const hit_statuses = cast_numbers_resolved(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS))
+        const hit_statuses = cast_numbers_resolved(vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS_VALUES))
         assert_have_equal_length(defenders, hit_statuses)
 
         const index = defenders.indexOf(target)
