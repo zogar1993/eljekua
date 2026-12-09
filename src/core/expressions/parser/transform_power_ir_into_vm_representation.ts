@@ -630,16 +630,17 @@ const transform_attack_roll_consequences = ({
 }): Array<Instruction> => {
     const index_label = HIT_STATUS_INDEX_LABEL
     const hit_status_defenders = SYSTEM_KEYWORD.HIT_STATUS_DEFENDERS
+    //TODO rename hit status to hit status values
     const hit_status = SYSTEM_KEYWORD.HIT_STATUS
 
     const loop_body: Array<Instruction> = [
         {
             type: INSTRUCTION_TYPE.SAVE_VARIABLE,
             label: defender_label,
-            value: to_ast(`$hit_status_defender_at(${hit_status_defenders}, ${index_label})`),
+            value: to_ast(`$get_by_index(${hit_status_defenders}, ${index_label})`),
         },
         ...create_if_block({
-            condition: to_ast(`$is_greater_or_equal($hit_status_at(${hit_status}, ${index_label}), ${HIT_STATUS.HIT})`),
+            condition: to_ast(`$is_greater_or_equal($get_by_index(${hit_status}, ${index_label}), ${HIT_STATUS.HIT})`),
             instructions_if_true: [
                 //TODO move this trigger on hit after the hit and miss happened
                 {type: INSTRUCTION_TYPE.TRIGGER_ON_HIT, defender_label},

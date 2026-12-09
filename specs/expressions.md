@@ -82,6 +82,14 @@ These apply to every expression unless a section below states otherwise:
 - Result: the number of creatures in that list, as a resolved number.
 - Returns `0` for an empty list.
 
+## `$get_by_index`
+
+- Parameters: a creatures, numbers, or positions expression, and an index number.
+- Result: the element at that index.
+- For creatures and positions, returns a collection containing that single element.
+- For numbers, returns the resolved number at that index.
+- Throws when the index is out of bounds.
+
 ## `$filter_creatures`
 
 - Parameters: a creatures expression and a boolean condition.
