@@ -215,6 +215,7 @@ export const initialize_battle_grid_ui = ({
                 AnimationQueue.add_animation(() => visual.move_one_square(position))
                 break
             case "push":
+            case "pull":
                 AnimationQueue.add_animation(() => visual.push_to(position))
                 break
         }

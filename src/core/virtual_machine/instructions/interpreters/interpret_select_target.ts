@@ -8,6 +8,7 @@ import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {
     InstructionSelectTarget,
     InstructionSelectTargetMovement,
+    InstructionSelectTargetPull,
     InstructionSelectTargetPush
 } from "core/virtual_machine/instructions/instructions";
 import {INTERACTION_TYPE} from "core/interactions/Interactions";
@@ -46,7 +47,7 @@ export const interpret_select_target = ({
             const path = get_shortest_path({creature: owner, destination: position, battle_grid})
 
             vm_state.set_variable(target_label, {type: "positions", value: path})
-        } else if (instruction.targeting_type === "push") {
+        } else if (instruction.targeting_type === "push" || instruction.targeting_type === "pull") {
             vm_state.set_variable(target_label, {type: "positions", value: [position]})
         } else {
             if (instruction.target_type === "terrain") {
@@ -83,7 +84,7 @@ export const interpret_select_target = ({
     }
 
     if (is_path_selection_targeting_type(instruction)) {
-        const moving_creature = instruction.targeting_type === "push"
+        const moving_creature = instruction.targeting_type === "push" || instruction.targeting_type === "pull"
             ? cast_creature(game_queries.evaluate(instruction.defender))
             : owner
 
@@ -148,8 +149,8 @@ export const interpret_select_target = ({
     }
 }
 
-const is_path_selection_targeting_type = (instruction: InstructionSelectTarget): instruction is InstructionSelectTargetMovement | InstructionSelectTargetPush => {
-    return instruction.targeting_type === "movement" || instruction.targeting_type === "push"
+const is_path_selection_targeting_type = (instruction: InstructionSelectTarget): instruction is InstructionSelectTargetMovement | InstructionSelectTargetPush | InstructionSelectTargetPull => {
+    return instruction.targeting_type === "movement" || instruction.targeting_type === "push" || instruction.targeting_type === "pull"
 }
 
 const assert_position_is_clickable = ({position, clickable}: {

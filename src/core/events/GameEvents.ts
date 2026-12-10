@@ -10,7 +10,7 @@ import type {InstructionAssessAttackHitStatus} from "core/virtual_machine/instru
 export type CreatureMovedEvent = {
     creature: Creature
     position: Position
-    movement_type: "move" | "push"
+    movement_type: "move" | "push" | "pull"
 }
 
 export type CreatureReceivedDamageEvent = {

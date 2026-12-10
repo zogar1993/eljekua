@@ -6,6 +6,7 @@ import {get_reach_adjacent} from "core/battlegrid/position/get_reach_adjacent";
 import {get_reach_ranged} from "core/battlegrid/position/get_reach_ranged";
 import {get_reach_line_of_sight} from "core/battlegrid/position/get_reach_line_of_sight";
 import {get_reach_area_burst} from "core/battlegrid/position/get_reach_area_burst";
+import {get_reach_pull} from "core/battlegrid/position/get_reach_pull";
 import {get_reach_push} from "core/battlegrid/position/get_reach_push";
 import type {BattleGrid} from "core/battlegrid/BattleGrid";
 import {AST} from "core/virtual_machine/expressions/AST_NODE";
@@ -51,6 +52,12 @@ export const get_reach = ({instruction, battle_grid, game_queries}: {
             const defender = cast_creature(game_queries.evaluate(instruction.defender))
             const distance = cast_number(game_queries.evaluate(instruction.distance))
             return get_reach_push({anchor, defender, distance, battle_grid})
+        }
+        case "pull": {
+            const anchor = cast_position(game_queries.evaluate(instruction.anchor))
+            const defender = cast_creature(game_queries.evaluate(instruction.defender))
+            const distance = cast_number(game_queries.evaluate(instruction.distance))
+            return get_reach_pull({anchor, defender, distance, battle_grid})
         }
         default: {
             throw `targeting type '${(instruction as InstructionSelectTarget).type}' not supported`

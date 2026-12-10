@@ -20,7 +20,7 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
     if (instruction.targeting_type === "area_burst")
         return in_range
 
-    if (instruction.targeting_type === "push")
+    if (instruction.targeting_type === "push" || instruction.targeting_type === "pull")
         return in_range
 
     if (instruction.targeting_type === "movement") {

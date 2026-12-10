@@ -282,22 +282,25 @@ const transform_generic_instruction = (instruction: IRInstruction): Array<Instru
                 initialization: instruction.initialization,
             }]
         case "push":
+        case "pull": {
+            const position_label = `${instruction.type}_position`
             return [
                 {
                     type: INSTRUCTION_TYPE.SELECT_TARGET,
-                    targeting_type: "push",
+                    targeting_type: instruction.type,
                     distance: to_ast(instruction.amount),
                     anchor: to_ast("$position(owner)"),
                     defender: to_ast(instruction.target_label),
-                    target_label: "push_position"
+                    target_label: position_label
                 },
                 {
                     type: INSTRUCTION_TYPE.FORCE_MOVEMENT,
-                    movement_type: "push",
+                    movement_type: instruction.type,
                     target: to_ast(instruction.target_label),
-                    destination: to_ast("push_position")
+                    destination: to_ast(position_label)
                 }
             ]
+        }
         case INSTRUCTION_TYPE.APPLY_STATUS: {
             return [{
                 type: INSTRUCTION_TYPE.APPLY_STATUS,

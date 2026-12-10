@@ -280,7 +280,8 @@ export type InstructionSelectTarget =
     InstructionSelectTargetMelee |
     InstructionSelectTargetAreaBurst |
     InstructionSelectTargetMovement |
-    InstructionSelectTargetPush
+    InstructionSelectTargetPush |
+    InstructionSelectTargetPull
 
 export type InstructionSelectTargetCreature = {
     target_type: "creature"
@@ -340,6 +341,15 @@ export type InstructionSelectTargetMovement = {
 export type InstructionSelectTargetPush = {
     type: typeof INSTRUCTION_TYPE.SELECT_TARGET
     targeting_type: "push"
+    distance: AstNode
+    anchor: AstNode
+    defender: AstNode
+    target_label: string
+}
+
+export type InstructionSelectTargetPull = {
+    type: typeof INSTRUCTION_TYPE.SELECT_TARGET
+    targeting_type: "pull"
     distance: AstNode
     anchor: AstNode
     defender: AstNode

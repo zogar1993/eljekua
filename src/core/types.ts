@@ -153,6 +153,10 @@ export type IRInstruction =
     amount: number | string,
     target_label: string
 } | {
+    type: "pull",
+    amount: number | string,
+    target_label: string
+} | {
     type: typeof INSTRUCTION_TYPE.EXECUTE_POWER,
     power_label: string,
     initialization?: Array<{ from_label: string, to_label: string }>,

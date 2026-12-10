@@ -10,11 +10,12 @@ export const interpret_force_movement = ({
                                          }: InterpretInstructionProps<InstructionForceMovement>) => {
     const creature = cast_creature(game_queries.evaluate(instruction.target))
     switch (instruction.movement_type) {
-        case "push": {
+        case "push":
+        case "pull": {
             const destination = cast_positions(game_queries.evaluate(instruction.destination))
             const position = destination[destination.length - 1]
             creature.data.position = position
-            game_events.on_creature_moved.raise({creature, position, movement_type: "push"})
+            game_events.on_creature_moved.raise({creature, position, movement_type: instruction.movement_type})
             break
         }
         default:
