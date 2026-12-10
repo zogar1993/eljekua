@@ -16,7 +16,7 @@ const WEAPON_DAMAGE_DICE_AT_LEVEL_21 = 2
 
 const hit_enemy_setup = [
     {step: "start_battle" as const},
-    {step: "turn" as const, creature: "assassin"},
+    {step: "set_turn" as const, creature: "assassin"},
     {step: "select_option" as const, creature: "assassin", option: "Shadow Storm"},
     {step: "select_target" as const, creature: "assassin", target: "enemy"},
     {step: "select_hit" as const, creature: "assassin", target: "enemy", hit_status: HIT_STATUS.HIT},

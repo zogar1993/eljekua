@@ -17,7 +17,7 @@ const THREE_CREATURE_SETUP = [
 
 const attack_enemy_setup = [
     {step: "start_battle" as const},
-    {step: "turn" as const, creature: "cleric"},
+    {step: "set_turn" as const, creature: "cleric"},
     {step: "select_option" as const, creature: "cleric", option: "Blessing of the Wild"},
     {step: "select_target" as const, creature: "cleric", target: "enemy"},
     {step: "select_hit" as const, creature: "cleric", target: "enemy", hit_status: HIT_STATUS.MISS},

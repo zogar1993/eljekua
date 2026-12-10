@@ -164,7 +164,7 @@ const execute_step = ({
         case "start_battle":
             context.start_battle()
             break
-        case "turn": {
+        case "set_turn": {
             const creature = get_creature(step.creature)
             context.game_state.available_interaction.set_available_interactions(INTERACTION_NONE)
             context.set_current_turn_to_creature({creature})

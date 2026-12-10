@@ -15,7 +15,7 @@ const THREE_CREATURE_SETUP = [
 
 const hit_enemy_setup = [
     {step: "start_battle" as const},
-    {step: "turn" as const, creature: "cleric"},
+    {step: "set_turn" as const, creature: "cleric"},
     {step: "select_option" as const, creature: "cleric", option: "Blessing of Wrath"},
     {step: "select_target" as const, creature: "cleric", target: "enemy"},
     {step: "select_hit" as const, creature: "cleric", target: "enemy", hit_status: HIT_STATUS.HIT},
@@ -113,7 +113,7 @@ export const power: IRPower = {
                 ...hit_enemy_setup,
                 {step: "select_target", creature: "cleric", target: "ally"},
                 {step: "select_option", creature: "cleric", option: "End turn"},
-                {step: "turn", creature: "ally"},
+                {step: "set_turn", creature: "ally"},
                 ...ally_attacks_enemy,
             ],
             assertions: [
@@ -128,11 +128,11 @@ export const power: IRPower = {
                 ...hit_enemy_setup,
                 {step: "select_target", creature: "cleric", target: "ally"},
                 {step: "select_option", creature: "cleric", option: "End turn"},
-                {step: "turn", creature: "ally"},
+                {step: "set_turn", creature: "ally"},
                 {step: "select_option", creature: "ally", option: "End turn"},
-                {step: "turn", creature: "enemy"},
+                {step: "set_turn", creature: "enemy"},
                 {step: "select_option", creature: "enemy", option: "End turn"},
-                {step: "turn", creature: "cleric"},
+                {step: "set_turn", creature: "cleric"},
                 {step: "select_option", creature: "cleric", option: "End turn"},
             ],
             assertions: [

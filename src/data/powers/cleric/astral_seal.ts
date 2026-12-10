@@ -13,15 +13,14 @@ const UNSSEALED_DEFENSE_TOTAL = 12
 
 const seal_hit_setup = [
     {step: "start_battle" as const},
-    //TODO clean up set turn since it is not clean
-    {step: "turn" as const, creature: "cleric"},
+    {step: "set_turn" as const, creature: "cleric"},
     {step: "select_option" as const, creature: "cleric", option: "Astral Seal"},
     {step: "select_target" as const, creature: "cleric", target: "enemy"},
     {step: "select_hit" as const, creature: "cleric", target: "enemy", hit_status: HIT_STATUS.HIT},
 ]
 
 const ally_attack_hit = [
-    {step: "turn" as const, creature: "ally"},
+    {step: "set_turn" as const, creature: "ally"},
     {step: "select_option" as const, creature: "ally", option: "Melee Basic Attack"},
     {step: "select_target" as const, creature: "ally", target: "enemy"},
     {step: "select_hit" as const, creature: "ally", target: "enemy", hit_status: HIT_STATUS.HIT},
@@ -124,11 +123,11 @@ export const power: IRPower = {
             steps: [
                 ...seal_hit_setup,
                 {step: "select_option", creature: "cleric", option: "End turn"},
-                {step: "turn", creature: "ally"},
+                {step: "set_turn", creature: "ally"},
                 {step: "select_option", creature: "ally", option: "End turn"},
-                {step: "turn", creature: "enemy"},
+                {step: "set_turn", creature: "enemy"},
                 {step: "select_option", creature: "enemy", option: "End turn"},
-                {step: "turn", creature: "cleric"},
+                {step: "set_turn", creature: "cleric"},
                 {step: "select_option", creature: "cleric", option: "End turn"},
             ],
             assertions: [
@@ -163,7 +162,7 @@ export const power: IRPower = {
                 ...seal_hit_setup,
                 ...ally_attack_hit,
                 {step: "select_option", creature: "ally", option: "End turn"},
-                {step: "turn", creature: "ally"},
+                {step: "set_turn", creature: "ally"},
                 {step: "select_option", creature: "ally", option: "Melee Basic Attack"},
                 {step: "select_target", creature: "ally", target: "enemy"},
                 {step: "select_hit", creature: "ally", target: "enemy", hit_status: HIT_STATUS.HIT},
@@ -181,12 +180,12 @@ export const power: IRPower = {
             ],
             steps: [
                 {step: "start_battle"},
-                {step: "turn", creature: "cleric"},
+                {step: "set_turn", creature: "cleric"},
                 {step: "select_option", creature: "cleric", option: "Astral Seal"},
                 {step: "select_target", creature: "cleric", target: "enemy"},
                 {step: "select_hit", creature: "cleric", target: "enemy", hit_status: HIT_STATUS.HIT},
                 {step: "select_option", creature: "cleric", option: "End turn"},
-                {step: "turn", creature: "cleric"},
+                {step: "set_turn", creature: "cleric"},
                 ...cleric_attack_hit,
             ],
             assertions: [

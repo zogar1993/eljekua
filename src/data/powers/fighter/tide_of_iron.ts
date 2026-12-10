@@ -9,7 +9,7 @@ const PUSHED_POSITION = {x: 4, y: 2, footprint: 1} as const
 
 const hit_setup = [
     {step: "start_battle" as const},
-    {step: "turn" as const, creature: "fighter"},
+    {step: "set_turn" as const, creature: "fighter"},
     {step: "select_option" as const, creature: "fighter", option: "Tide of Iron"},
     {step: "select_target" as const, creature: "fighter", target: "target"},
     {step: "select_hit" as const, creature: "fighter", target: "target", hit_status: HIT_STATUS.HIT},

@@ -73,7 +73,7 @@ export type IRPowerTestCreature = {
 
 export type IRPowerTestStep =
     | { step: "start_battle" }
-    | { step: "turn", creature: string }
+    | { step: "set_turn", creature: string }
     | { step: "select_option", creature: string, option: string }
     | { step: "select_target", creature: string, target: string }
     | { step: "select_hit", creature: string, target: string, hit_status: HitStatus }
