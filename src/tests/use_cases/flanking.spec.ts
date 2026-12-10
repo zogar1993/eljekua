@@ -58,6 +58,7 @@ describe("combat advantage", () => {
             position: FLANKING_TARGET_POSITION,
             attributes: ZERO_ATTRIBUTES,
         })
+        start_battle()
         given_creature("calendula").is_in_its_turn()
 
         when_creature("calendula").selects_action("Grant Combat Advantage")
@@ -235,6 +236,7 @@ describe("granted combat advantage", () => {
             position: FLANKING_TARGET_POSITION,
             attributes: ZERO_ATTRIBUTES,
         })
+        start_battle()
         given_creature("linuar").is_in_its_turn()
 
         when_creature("linuar").selects_action("Grant Combat Advantage")

@@ -110,7 +110,7 @@ describe("movement interruption triggers", () => {
         given_a_creature_is_created({name: "linuar", team: 1, position: {x: 0, y: 1, footprint: 1}})
         given_a_creature_is_created({name: "calendula", team: 1, position: {x: 2, y: 1, footprint: 1}})
         given_a_creature_is_created({name: "ragoz", team: 2, position: {x: 0, y: 0, footprint: 1}})
-        test_game.start_initiative()
+        test_game.start_battle()
         given_creature("ragoz").is_in_its_turn()
 
         when_creature("ragoz").moves_through({x: 1, y: 0}, {x: 2, y: 0})
@@ -158,7 +158,7 @@ describe("critical hit reaction triggers", () => {
             powers: [ALLY_CRITICAL_HIT_REACTION],
         })
         given_a_creature_is_created({name: "ragoz", team: 2, position: {x: 1, y: 1, footprint: 1}, hp_current: 5, hp_max: 5})
-        test_game.start_initiative()
+        test_game.start_battle()
         given_creature("linuar").is_in_its_turn()
 
         when_creature("linuar").selects_action("Attack")
@@ -185,7 +185,7 @@ describe("critical hit reaction triggers", () => {
             powers: [ALLY_CRITICAL_HIT_REACTION],
         })
         given_a_creature_is_created({name: "ragoz", team: 2, position: {x: 1, y: 1, footprint: 1}})
-        test_game.start_initiative()
+        test_game.start_battle()
         given_creature("linuar").is_in_its_turn()
 
         when_creature("linuar").selects_action("Attack")

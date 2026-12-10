@@ -35,6 +35,8 @@ export const SYSTEM_KEYWORD = {
     ATTACKER: "attacker",
     STATUS_AUTHOR: "status_author",
     STATUS_BEARER: "status_bearer",
+    // Simply signals that the base frame has been reached
+    BASE_FRAME: "base_frame",
 } as const
 
 export const SYSTEM_KEYWORDS = new Set<string>(Object.values(SYSTEM_KEYWORD))

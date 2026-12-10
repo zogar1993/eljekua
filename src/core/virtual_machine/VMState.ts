@@ -83,7 +83,7 @@ export const create_vm_state = ({game_events}: { game_events: GameEvents }) => {
         return instruction_frames[instruction_frames.length - 1]
     }
 
-    const pop_frame = () => {
+    const pop_instruction_frame = () => {
         assert_is_not_empty(instruction_frames)
         const frame = instruction_frames.pop()
 
@@ -102,7 +102,7 @@ export const create_vm_state = ({game_events}: { game_events: GameEvents }) => {
                 return frame.instructions[frame.current_instruction]
             }
 
-            pop_frame()
+            pop_instruction_frame()
 
             game_events.on_instruction_frame_popped.raise()
         }
@@ -143,6 +143,7 @@ export const create_vm_state = ({game_events}: { game_events: GameEvents }) => {
         set_variable,
         has_variable,
 
+        pop_instruction_frame,
         set_variables,
     }
 }

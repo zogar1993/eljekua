@@ -36,6 +36,7 @@ describe("blocking movement", () => {
     test("shift does not offer a square blocked by a structure", () => {
         given_a_creature_is_created({name: "mover", team: 1, position: CREATURE_START})
         set_structure_at(test_game.battle_grid, BLOCKED_SQUARE, OPAQUE_SOLID_WALL)
+        test_game.start_battle()
         given_creature("mover").is_in_its_turn()
 
         test_game.instruction_loop.select({type: INTERACTION_TYPE.OPTION_SELECT, option: "Shift"})
@@ -52,6 +53,7 @@ describe("blocking movement", () => {
     test("walk does not offer a square blocked by a structure", () => {
         given_a_creature_is_created({name: "mover", team: 1, position: CREATURE_START})
         set_structure_at(test_game.battle_grid, BLOCKED_SQUARE, OPAQUE_SOLID_WALL)
+        test_game.start_battle()
         given_creature("mover").is_in_its_turn()
 
         test_game.instruction_loop.select({type: INTERACTION_TYPE.OPTION_SELECT, option: "Walk"})
@@ -68,6 +70,7 @@ describe("blocking movement", () => {
     test("walk paths around a square blocked by a structure", () => {
         given_a_creature_is_created({name: "mover", team: 1, position: CREATURE_START})
         set_structure_at(test_game.battle_grid, BLOCKED_SQUARE, OPAQUE_SOLID_WALL)
+        test_game.start_battle()
         given_creature("mover").is_in_its_turn()
 
         const mover = test_game.creatures.get_all().find(creature => creature.data.name === "mover")!
@@ -101,6 +104,7 @@ describe("blocking movement", () => {
     test("shift does not offer a square separated by a blocking x-axis separator", () => {
         given_a_creature_is_created({name: "mover", team: 1, position: CREATURE_START})
         set_x_separator_at(test_game.battle_grid, CREATURE_START, OPAQUE_SOLID_WALL)
+        test_game.start_battle()
         given_creature("mover").is_in_its_turn()
 
         test_game.instruction_loop.select({type: INTERACTION_TYPE.OPTION_SELECT, option: "Shift"})
@@ -117,6 +121,7 @@ describe("blocking movement", () => {
     test("walk allows diagonal movement when only one adjacent separator blocks", () => {
         given_a_creature_is_created({name: "mover", team: 1, position: {x: 0, y: 0, footprint: 1}})
         set_x_separator_at(test_game.battle_grid, {x: 0, y: 0, footprint: 1}, OPAQUE_SOLID_WALL)
+        test_game.start_battle()
         given_creature("mover").is_in_its_turn()
 
         test_game.instruction_loop.select({type: INTERACTION_TYPE.OPTION_SELECT, option: "Walk"})
@@ -133,6 +138,7 @@ describe("blocking movement", () => {
     test("does not block movement when structure blocks_movement is false", () => {
         given_a_creature_is_created({name: "mover", team: 1, position: CREATURE_START})
         set_structure_at(test_game.battle_grid, BLOCKED_SQUARE, OPAQUE_TRANSVERSABLE_WALL)
+        test_game.start_battle()
         given_creature("mover").is_in_its_turn()
 
         test_game.instruction_loop.select({type: INTERACTION_TYPE.OPTION_SELECT, option: "Shift"})

@@ -21,7 +21,7 @@ const {given_a_creature_is_created, given_creature, when_creature, then_creature
     attack_log,
 })
 
-const start_battle = test_game.start_initiative
+const start_battle = test_game.start_battle
 
 describe("when an enemy leaves a space adjacent to a creature", () => {
     test(`the creature can perform an opportunity attack to it`, () => {
