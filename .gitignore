@@ -2,3 +2,5 @@
 node_modules
 *.iml
 dist
+.stryker-tmp
+reports

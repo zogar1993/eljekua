@@ -4,12 +4,16 @@
   "packageManager": "pnpm@11.7.0",
   "scripts": {
     "test": "jest",
+    "test:mutation": "stryker run",
     "build": "esbuild src/main.ts --bundle --outfile=dist/bundle.js --format=esm --sourcemap",
     "watch": "esbuild src/main.ts --bundle --outfile=dist/bundle.js --format=esm --sourcemap --watch",
     "dev": "concurrently -k \"pnpm:watch\" \"pnpm:start\"",
     "start": "live-server --open=./index.html --watch=./"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/jest-runner": "^10.1.1",
+    "@stryker-mutator/typescript-checker": "^10.1.1",
     "@types/jest": "30.0.0",
     "@types/node": "22.15.3",
     "concurrently": "9.1.2",
