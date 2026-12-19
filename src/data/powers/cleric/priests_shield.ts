@@ -94,10 +94,7 @@ export const power: IRPower = {
             name: "grants +1 AC to the owner and a selected adjacent ally",
             attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
             creatures: [...THREE_CREATURE_SETUP],
-            steps: [
-                ...shield_hit_setup,
-                {step: "select_target", creature: "cleric", target: "ally"},
-            ],
+            steps: [...shield_hit_setup],
             assertions: [
                 {assert: "defense_against", defender: "cleric", attacker: "enemy", defense: "ac", value: SHIELDED_AC},
                 {assert: "defense_against", defender: "ally", attacker: "enemy", defense: "ac", value: SHIELDED_AC},
@@ -135,7 +132,6 @@ export const power: IRPower = {
             creatures: [...THREE_CREATURE_SETUP],
             steps: [
                 ...shield_hit_setup,
-                {step: "select_target", creature: "cleric", target: "ally"},
                 {step: "select_option", creature: "cleric", option: "End turn"},
                 {step: "set_turn", creature: "ally"},
                 {step: "select_option", creature: "ally", option: "End turn"},
