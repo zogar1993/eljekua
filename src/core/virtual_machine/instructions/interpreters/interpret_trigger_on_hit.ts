@@ -26,7 +26,6 @@ export const interpret_trigger_on_hit = ({
         variables[SYSTEM_KEYWORD.DEFENDER] = {type: "creatures", value: [defender]}
         on_hit_triggers.push({variables, instructions: rule.instructions})
 
-        //TODO should have a cleaner removal
         if (rule.consume_on_trigger)
             defender.statuses.remove(s => s === status)
     }
