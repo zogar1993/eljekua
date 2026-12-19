@@ -48,6 +48,7 @@ import {power as blessing_of_the_wild} from "data/powers/cleric/blessing_of_the_
 import {power as priests_shield} from "data/powers/cleric/priests_shield";
 import {power as righteous_brand} from "data/powers/cleric/righteous_brand";
 import {power as shadow_storm} from "data/powers/assassin/shadow_storm";
+import {power as adamantine_blast} from "data/powers/adamant_instructor/adamantine_blast";
 
 const game_events = create_game_events()
 const game_state = create_game_state({game_events, battle_grid_size: {x: 10, y: 10}})
@@ -100,7 +101,7 @@ const start_battle = create_start_battle({game_state, instruction_loop, game_eve
         hp_max: 10,
         level: 1,
         attributes: Object.fromEntries(Object.values(ATTRIBUTES).map(attr => [attr, 14])) as Creature["data"]["attributes"],
-        powers: transform_ir_powers([astral_seal, blessing_of_battle, blessing_of_knowledge, blessing_of_law, blessing_of_light, blessing_of_the_wild, blessing_of_wrath, cause_fear, lance_of_faith, priests_shield, righteous_brand]),
+        powers: transform_ir_powers([adamantine_blast, astral_seal, blessing_of_battle, blessing_of_knowledge, blessing_of_law, blessing_of_light, blessing_of_the_wild, blessing_of_wrath, cause_fear, lance_of_faith, priests_shield, righteous_brand]),
         team: 1
     })
 

@@ -193,6 +193,10 @@ const execute_step = ({
             assert_acting_creature(context, get_creature(step.creature))
             context.instruction_loop.select({type: INTERACTION_TYPE.SELECT_PATH, path: step.path})
             break
+        case "select_area":
+            assert_acting_creature(context, get_creature(step.creature))
+            context.instruction_loop.select({type: INTERACTION_TYPE.SELECT_AREA, center: step.center})
+            break
     }
 }
 

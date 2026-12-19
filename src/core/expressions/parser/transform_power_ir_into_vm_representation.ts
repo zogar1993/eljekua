@@ -429,6 +429,16 @@ const transform_select_target_ir = (
             radius: ir.radius,
             attack_roll,
         }
+    if (ir.targeting_type === "close_blast")
+        return {
+            type: INSTRUCTION_TYPE.SELECT_TARGET,
+            targeting_type: ir.targeting_type,
+            ...parse_creature_target(ir.target_type),
+            amount: ir.amount,
+            target_label: ir.target_label,
+            size: to_ast(ir.size),
+            attack_roll,
+        }
     if (ir.targeting_type === "movement")
         return {
             type: INSTRUCTION_TYPE.SELECT_TARGET,

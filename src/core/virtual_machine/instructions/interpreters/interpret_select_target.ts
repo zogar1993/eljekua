@@ -2,6 +2,10 @@ import {cast_creature, cast_number} from "core/game_state/GameQueries";
 import type {Position} from "core/battlegrid/Position";
 import {assert_is_footprint_one, positions_share_surface} from "core/battlegrid/Position";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
+import {
+    get_close_blast_targets_for_target_hint,
+    resolve_close_blast_for_target_hint,
+} from "core/battlegrid/position/get_close_blast_area";
 import {get_reach_area_burst} from "core/battlegrid/position/get_reach_area_burst";
 import {get_valid_targets} from "core/battlegrid/position/get_valid_targets";
 import type {Creature} from "core/battlegrid/creatures/Creature";
@@ -14,9 +18,17 @@ import type {
 import {INTERACTION_TYPE} from "core/interactions/Interactions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {get_shortest_path} from "core/battlegrid/queries/get_shortest_path";
-import {assert_is_not_empty, assert_is_true, assert_unreachable, to_json} from "stdlib/assert";
+import {
+    assert_is_greater_than,
+    assert_is_not_empty,
+    assert_is_true,
+    assert_unreachable,
+    to_json
+} from "stdlib/assert";
 import {bound_minmax} from "stdlib/bound_minmax";
 import {get_creature_defense_for_attack} from "core/character_sheet/get_creature_defense";
+import {BattleGrid} from "core/battlegrid/BattleGrid";
+import {VMState} from "core/virtual_machine/VMState";
 
 export const interpret_select_target = ({
                                             instruction,
@@ -30,38 +42,10 @@ export const interpret_select_target = ({
     assert_is_not_empty(clickable)
 
     const owner = cast_creature(vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
+
+    if (attempt_to_auto_resolve_target_selection({owner, clickable, battle_grid, instruction, vm_state})) return
+
     const target_label = instruction.target_label
-
-    if (clickable.length === 1 && instruction.target_label !== SYSTEM_KEYWORD.PRIMARY_TARGET) {
-        const position = clickable[0]
-
-        if (instruction.targeting_type === "area_burst") {
-            assert_is_footprint_one(position)
-            const distance = instruction.radius
-            const highlighted_area = get_reach_area_burst({origin: position, distance, battle_grid})
-            const target_positions = highlighted_area.filter(p => battle_grid.is_terrain_occupied(p))
-            const targets = battle_grid.get_creatures_in_positions(target_positions)
-
-            vm_state.set_variable(target_label, {type: "creatures", value: targets})
-        } else if (instruction.targeting_type === "movement") {
-            const path = get_shortest_path({creature: owner, destination: position, battle_grid})
-
-            vm_state.set_variable(target_label, {type: "positions", value: path})
-        } else if (instruction.targeting_type === "push" || instruction.targeting_type === "pull") {
-            vm_state.set_variable(target_label, {type: "positions", value: [position]})
-        } else {
-            if (instruction.target_type === "terrain") {
-                vm_state.set_variable(target_label, {type: "positions", value: [position]})
-            } else if (instruction.target_type === "creature") {
-                const creature = battle_grid.get_creature_by_position(position)
-                vm_state.set_variable(target_label, {type: "creatures", value: [creature]})
-            } else {
-                assert_unreachable(`'${to_json(instruction)}' does not have a valid target_type`)
-            }
-        }
-
-        return
-    }
 
     const get_attack_hit_chance_against = (defender: Creature) => {
         if (!("attack_roll" in instruction) || instruction.attack_roll === null) return null
@@ -123,6 +107,41 @@ export const interpret_select_target = ({
             get_targets_for_position,
             get_attack_hit_chance_against,
         })
+    } else if (instruction.targeting_type === "close_blast") {
+        //TODO check if we can do close blast better
+        const size = cast_number(game_queries.evaluate(instruction.size))
+
+        const get_area_for_position = (position: Position) => {
+            assert_is_footprint_one(position)
+            const placement = resolve_close_blast_for_target_hint({
+                owner_position: owner.data.position,
+                target_hint: position,
+                size,
+                battle_grid,
+            })
+            return placement?.area ?? []
+        }
+
+        const get_targets_for_position = (position: Position): Array<Creature> => {
+            assert_position_is_clickable({position, clickable})
+            assert_is_footprint_one(position)
+
+            return get_close_blast_targets_for_target_hint({
+                owner_position: owner.data.position,
+                target_hint: position,
+                size,
+                battle_grid,
+            })
+        }
+
+        available_interaction.set_available_interactions({
+            type: INTERACTION_TYPE.SELECT_AREA,
+            target_label,
+            clickable,
+            get_area_for_position,
+            get_targets_for_position,
+            get_attack_hit_chance_against,
+        })
     } else if (instruction.target_type === "terrain") {
 
         available_interaction.set_available_interactions({
@@ -147,6 +166,44 @@ export const interpret_select_target = ({
     } else {
         assert_unreachable(`'${to_json(instruction)}' does not have a valid target_type`)
     }
+}
+
+const attempt_to_auto_resolve_target_selection = ({clickable, instruction, owner, battle_grid, vm_state}: {
+    owner: Creature,
+    clickable: Array<Position>,
+    instruction: InstructionSelectTarget
+    battle_grid: BattleGrid,
+    vm_state: VMState
+}) => {
+    assert_is_greater_than(clickable.length, 0)
+
+    if (clickable.length > 1) return false
+    //TODO we should not rely on primary target
+    if (SYSTEM_KEYWORD.PRIMARY_TARGET) return false
+
+    if (instruction.targeting_type === "area_burst") return false
+    if (instruction.targeting_type === "close_blast") return false
+
+    const position = clickable[0]
+    const target_label = instruction.target_label
+
+    if (instruction.targeting_type === "movement") {
+        const path = get_shortest_path({creature: owner, destination: position, battle_grid})
+
+        vm_state.set_variable(target_label, {type: "positions", value: path})
+    } else if (instruction.targeting_type === "push" || instruction.targeting_type === "pull") {
+        vm_state.set_variable(target_label, {type: "positions", value: [position]})
+    } else {
+        if (instruction.target_type === "terrain") {
+            vm_state.set_variable(target_label, {type: "positions", value: [position]})
+        } else if (instruction.target_type === "creature") {
+            const creature = battle_grid.get_creature_by_position(position)
+            vm_state.set_variable(target_label, {type: "creatures", value: [creature]})
+        } else {
+            assert_unreachable(`'${to_json(instruction)}' does not have a valid target_type`)
+        }
+    }
+    return true
 }
 
 const is_path_selection_targeting_type = (instruction: InstructionSelectTarget): instruction is InstructionSelectTargetMovement | InstructionSelectTargetPush | InstructionSelectTargetPull => {

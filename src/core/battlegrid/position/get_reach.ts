@@ -1,16 +1,15 @@
 import {cast_creature, cast_position, cast_number, type GameQueries} from "core/game_state/GameQueries";
-import {assert_is_footprint_one} from "core/battlegrid/Position";
 import {get_reach_movement} from "core/battlegrid/position/get_reach_movement";
 import {get_reach_melee} from "core/battlegrid/position/get_reach_melee";
 import {get_reach_adjacent} from "core/battlegrid/position/get_reach_adjacent";
-import {get_reach_ranged} from "core/battlegrid/position/get_reach_ranged";
 import {get_reach_line_of_sight} from "core/battlegrid/position/get_reach_line_of_sight";
-import {get_reach_area_burst} from "core/battlegrid/position/get_reach_area_burst";
+import {positions_share_surface} from "core/battlegrid/Position";
 import {get_reach_pull} from "core/battlegrid/position/get_reach_pull";
 import {get_reach_push} from "core/battlegrid/position/get_reach_push";
 import type {BattleGrid} from "core/battlegrid/BattleGrid";
 import {AST} from "core/virtual_machine/expressions/AST_NODE";
 import type {InstructionSelectTarget} from "core/virtual_machine/instructions/instructions";
+import {get_reach_line_of_effect} from "core/battlegrid/position/get_reach_line_of_effect";
 
 
 export const get_reach = ({instruction, battle_grid, game_queries}: {
@@ -32,20 +31,21 @@ export const get_reach = ({instruction, battle_grid, game_queries}: {
             const origin = cast_creature(game_queries.evaluate(AST.OWNER)).data.position
             return get_reach_adjacent({origin, battle_grid})
         }
-        case "ranged": {
-            const origin = cast_creature(game_queries.evaluate(AST.OWNER)).data.position
-            const distance = cast_number(game_queries.evaluate(instruction.distance))
-            return get_reach_ranged({origin, distance, battle_grid})
-        }
         case "line_of_sight": {
             const origin = cast_creature(game_queries.evaluate(AST.OWNER)).data.position
             return get_reach_line_of_sight({origin, battle_grid})
         }
+        case "ranged":
         case "area_burst": {
             const origin = cast_creature(game_queries.evaluate(AST.OWNER)).data.position
-            assert_is_footprint_one(origin)
-            const distance = cast_number(game_queries.evaluate(instruction.distance))
-            return get_reach_area_burst({origin, distance, battle_grid})
+            const max_distance = cast_number(game_queries.evaluate(instruction.distance))
+            return get_reach_line_of_effect({origin, max_distance, battle_grid})
+        }
+        case "close_blast": {
+            const origin = cast_creature(game_queries.evaluate(AST.OWNER)).data.position
+            const max_distance = cast_number(game_queries.evaluate(instruction.size))
+            const reach = get_reach_line_of_effect({origin, max_distance, battle_grid})
+            return reach.filter(position => !positions_share_surface(origin, position))
         }
         case "push": {
             const anchor = cast_position(game_queries.evaluate(instruction.anchor))

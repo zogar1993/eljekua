@@ -78,6 +78,7 @@ export type IRPowerTestStep =
     | { step: "select_target", creature: string, target: string }
     | { step: "select_hit", creature: string, target: string, hit_status: HitStatus }
     | { step: "select_path", creature: string, path: Array<Position> }
+    | { step: "select_area", creature: string, center: Position }
 
 export type IRPowerTestAssertion =
     | { assert: "position", creature: string, at: Position }
@@ -104,6 +105,7 @@ type Targeting =
     Omit<IRInstructionSelectTargetMelee, "type" | "target_label"> |
     Omit<IRInstructionSelectTargetMovement, "type" | "target_label"> |
     Omit<IRInstructionSelectTargetAreaBurst, "type" | "target_label"> |
+    Omit<IRInstructionSelectTargetCloseBlast, "type" | "target_label"> |
     Omit<IRInstructionSelectTargetRanged, "type" | "target_label"> |
     Omit<IRInstructionSelectTargetLineOfSight, "type" | "target_label">
 
@@ -239,7 +241,8 @@ export type IRInstructionSelectTarget =
         IRInstructionSelectTargetMovement |
         IRInstructionSelectTargetRanged |
         IRInstructionSelectTargetLineOfSight |
-        IRInstructionSelectTargetAreaBurst)
+        IRInstructionSelectTargetAreaBurst |
+        IRInstructionSelectTargetCloseBlast)
 
 type IRInstructionSelectTargetMelee = {
     targeting_type: "adjacent" | "melee_weapon"
@@ -276,6 +279,13 @@ type IRInstructionSelectTargetAreaBurst = {
     amount: "all"
     distance: number
     radius: number
+}
+
+type IRInstructionSelectTargetCloseBlast = {
+    targeting_type: "close_blast"
+    target_type: "creature"
+    amount: "all"
+    size: number
 }
 
 type IRTrigger = {

@@ -52,6 +52,10 @@ export function assert_is_lower_than(a: number, b: number) {
     if (a >= b) throw new AssertionError(`Expected ${a} to be lower than ${b}.`)
 }
 
+export function assert_is_greater_than(a: number, b: number) {
+    if (a <= b) throw new AssertionError(`Expected ${a} to be greater than ${b}.`)
+}
+
 export function assert_is_not_negative(value: number) {
     if (value < 0) throw new AssertionError(`Expected non-negative number, got ${value}`)
 }

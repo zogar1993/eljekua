@@ -279,6 +279,7 @@ export type InstructionSelectTarget =
     InstructionSelectTargetLineOfSight |
     InstructionSelectTargetMelee |
     InstructionSelectTargetAreaBurst |
+    InstructionSelectTargetCloseBlast |
     InstructionSelectTargetMovement |
     InstructionSelectTargetPush |
     InstructionSelectTargetPull
@@ -326,6 +327,15 @@ export type InstructionSelectTargetAreaBurst = {
     amount: "all"
     distance: AstNode
     radius: number
+    target_label: string
+    attack_roll: InstructionAttackRollParams | null
+} & InstructionSelectTargetCreature
+
+export type InstructionSelectTargetCloseBlast = {
+    type: typeof INSTRUCTION_TYPE.SELECT_TARGET,
+    targeting_type: "close_blast"
+    amount: "all"
+    size: AstNode
     target_label: string
     attack_roll: InstructionAttackRollParams | null
 } & InstructionSelectTargetCreature
