@@ -179,7 +179,7 @@ const attempt_to_auto_resolve_target_selection = ({clickable, instruction, owner
 
     if (clickable.length > 1) return false
     //TODO we should not rely on primary target
-    if (SYSTEM_KEYWORD.PRIMARY_TARGET) return false
+    if (instruction.target_label === SYSTEM_KEYWORD.PRIMARY_TARGET) return false
 
     if (instruction.targeting_type === "area_burst") return false
     if (instruction.targeting_type === "close_blast") return false
