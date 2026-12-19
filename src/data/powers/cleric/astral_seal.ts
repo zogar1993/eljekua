@@ -191,7 +191,6 @@ export const power: IRPower = {
             assertions: [
                 {assert: "hp", creature: "cleric", hp_current: 10},
                 {assert: "status_count", creature: "enemy", rule_type: "on_hit", count: 1},
-                //TODO add assertion that the power stack is clean
             ],
         },
     ],
