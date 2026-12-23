@@ -43,6 +43,7 @@ export const FUNCTION_NAME = {
     SIZE: "size",
     TARGETING_TYPE: "targeting_type",
     INCLUDES: "includes",
+    UNION: "union",
 } as const
 
 export type FunctionName = typeof FUNCTION_NAME[keyof typeof FUNCTION_NAME]

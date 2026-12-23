@@ -121,6 +121,9 @@ import {
 import {
     evaluate_function_includes
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_includes";
+import {
+    evaluate_function_union
+} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_union";
 
 export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstProps<AstNodeFunction>): Expr => {
     switch (node.name) {
@@ -212,6 +215,8 @@ export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstP
             return evaluate_function_targeting_type({node, game_state, game_queries})
         case FUNCTION_NAME.INCLUDES:
             return evaluate_function_includes({node, game_state, game_queries})
+        case FUNCTION_NAME.UNION:
+            return evaluate_function_union({node, game_state, game_queries})
         default:
             assert_unreachable(`function name '${node.name}' not supported when evaluating node`)
     }
