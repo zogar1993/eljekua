@@ -1,5 +1,5 @@
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
-import type {Creature} from "core/battlegrid/creatures/Creature";
+import {restore_creature_actions, type Creature} from "core/battlegrid/creatures/Creature";
 import type {Position} from "core/battlegrid/Position";
 import {positions_share_surface} from "core/battlegrid/Position";
 import {create_game_events} from "core/events/GameEvents";
@@ -197,6 +197,9 @@ const execute_step = ({
         case "select_area":
             assert_acting_creature(context, get_creature(step.creature))
             context.instruction_loop.select({type: INTERACTION_TYPE.SELECT_AREA, center: step.center})
+            break
+        case "grant_actions":
+            restore_creature_actions({creature: get_creature(step.creature), actions: step.actions})
             break
     }
 }

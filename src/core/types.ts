@@ -79,6 +79,7 @@ export type IRPowerTestStep =
     | { step: "select_hit", creature: string, target: string, hit_status: HitStatus }
     | { step: "select_path", creature: string, path: Array<Position> }
     | { step: "select_area", creature: string, center: Position }
+    | { step: "grant_actions", creature: string, actions: Array<ActionType> }
 
 export type IRPowerTestAssertion =
     | { assert: "position", creature: string, at: Position }
