@@ -43,7 +43,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
         remove_creature_statuses({
             creature: attacker,
             type: "next_attack_roll_against_target",
-            until_creature: defender
+            until_creature: attacker,
         })
 
         if (has_combat_advantage({attacker, defender, battle_grid, game_queries, vm_state}))

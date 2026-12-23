@@ -57,7 +57,7 @@ const interpret_duration = ({duration, power_owner, variables}: {
             case "until_your_next_attack_roll_against_target":
                 return {
                     until: "next_attack_roll_against_target",
-                    creature: get_attack_roll_duration_creature({variables, power_owner}),
+                    creature: cast_creature(variables[SYSTEM_KEYWORD.STATUS_BEARER]),
                 }
             case "until_end_of_encounter":
                 return {
@@ -67,17 +67,6 @@ const interpret_duration = ({duration, power_owner, variables}: {
                 assert_unreachable(`duration '${duration}' not supported`)
         }
     })
-}
-
-const get_attack_roll_duration_creature = ({variables, power_owner}: {
-    variables: Record<string, Expr>,
-    power_owner: Creature,
-}): Creature => {
-    const afflicted_creature = variables["#afflicted_creature"]
-    if (afflicted_creature !== undefined)
-        return cast_creature(afflicted_creature)
-
-    return power_owner
 }
 
 const interpret_creature_rule = ({instruction, game_queries, variables}: {
