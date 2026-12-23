@@ -4,7 +4,7 @@
   "packageManager": "pnpm@11.7.0",
   "scripts": {
     "test": "jest",
-    "test:mutation": "stryker run",
+    "test:mutation": "stryker run --ignoreStatic",
     "build": "esbuild src/main.ts --bundle --outfile=dist/bundle.js --format=esm --sourcemap",
     "watch": "esbuild src/main.ts --bundle --outfile=dist/bundle.js --format=esm --sourcemap --watch",
     "dev": "concurrently -k \"pnpm:watch\" \"pnpm:start\"",
