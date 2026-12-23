@@ -24,6 +24,7 @@ export const power: IRPower = {
                 targeting_type: "adjacent",
                 target_type: "enemy",
                 amount: 1,
+                //TODO move exclude to conditions
                 exclude: ["primary_target"],
                 target_label: "secondary_target"
             },
