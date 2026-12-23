@@ -22,6 +22,15 @@ const ally_attacks_enemy = [
     {step: "select_hit" as const, creature: "ally", target: "enemy", hit_status: HIT_STATUS.HIT},
 ]
 
+const ally_attacks_enemy_miss = [
+    {step: "select_option" as const, creature: "ally", option: "Melee Basic Attack"},
+    {step: "select_target" as const, creature: "ally", target: "enemy"},
+    {step: "select_hit" as const, creature: "ally", target: "enemy", hit_status: HIT_STATUS.MISS},
+]
+
+/** After warlord smash (2 damage), ally melee 1W+STR (22) without CHA damage bonus */
+const ENEMY_HP_AFTER_MISS_THEN_ALLY_HIT_WITHOUT_DAMAGE_BONUS = -14
+
 export const power: IRPower = {
     name: "Furious Smash",
     class: "Warlord",
@@ -69,13 +78,12 @@ export const power: IRPower = {
             {
                 type: INSTRUCTION_TYPE.APPLY_STATUS,
                 target_label: "buffed_ally",
-                duration: "until_end_of_your_next_turn",
+                duration: ["until_end_of_your_next_turn", "until_your_next_attack_roll_against_target"],
                 variables: {afflicted_creature: "primary_target"},
                 conditions: ["$includes(afflicted_creature, defender)"],
                 status: {
                     type: "gain_damage_roll_bonus",
                     value: '$attr_mod(owner, "cha")',
-                    consume_on_trigger: true,
                 },
             },
         ],
@@ -111,6 +119,27 @@ export const power: IRPower = {
             assertions: [
                 {assert: "status_count", creature: "ally", rule_type: "gain_attack_bonus", count: 1},
                 {assert: "status_count", creature: "ally", rule_type: "gain_damage_roll_bonus", count: 1},
+            ],
+        },
+        {
+            name: "consumes damage bonus on a miss so a later hit does not deal extra damage",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [
+                {name: "warlord", role: "owner" as const, position: WARLORD_POSITION, team: 1},
+                {name: "ally", position: ALLY_ADJACENT_TO_TARGET_POSITION, team: 1},
+                {name: "enemy", position: ENEMY_POSITION, team: 2},
+            ],
+            steps: [
+                ...hit_enemy_setup,
+                {step: "select_option", creature: "warlord", option: "End turn"},
+                {step: "set_turn", creature: "ally"},
+                ...ally_attacks_enemy_miss,
+                {step: "grant_actions", creature: "ally", actions: ["standard"]},
+                ...ally_attacks_enemy,
+            ],
+            assertions: [
+                {assert: "hp", creature: "enemy", hp_current: ENEMY_HP_AFTER_MISS_THEN_ALLY_HIT_WITHOUT_DAMAGE_BONUS},
+                {assert: "status_count", creature: "ally", rule_type: "gain_damage_roll_bonus", count: 0},
             ],
         },
         {
