@@ -271,6 +271,7 @@ type IRInstructionSelectTargetLineOfSight = {
     targeting_type: "line_of_sight"
     target_type: "terrain" | IRCreatureTargetType
     amount: 1
+    conditions?: Array<string>
 }
 
 type IRInstructionSelectTargetAreaBurst = {

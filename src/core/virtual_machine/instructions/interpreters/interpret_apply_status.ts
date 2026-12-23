@@ -1,4 +1,4 @@
-import {cast_creatures, cast_number_resolved_expr, type GameQueries} from "core/game_state/GameQueries";
+import {cast_creature, cast_creatures, cast_number_resolved_expr, type GameQueries} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import {add_creature_status, type Creature, type StatusDuration} from "core/battlegrid/creatures/Creature";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
@@ -27,15 +27,16 @@ export const interpret_apply_status = ({
             creature: target,
             status: {
                 rule: interpret_creature_rule({instruction, game_queries, variables}),
-                durations: interpret_duration({duration: instruction.duration, power_owner})
+                durations: interpret_duration({duration: instruction.duration, power_owner, variables})
             }
         })
     }
 }
 
-const interpret_duration = ({duration, power_owner}: {
+const interpret_duration = ({duration, power_owner, variables}: {
     duration: InstructionApplyStatus["duration"],
-    power_owner: Creature
+    power_owner: Creature,
+    variables: Record<string, Expr>,
 }): Array<StatusDuration> => {
     return duration.map(duration => {
         switch (duration) {
@@ -56,7 +57,7 @@ const interpret_duration = ({duration, power_owner}: {
             case "until_your_next_attack_roll_against_target":
                 return {
                     until: "next_attack_roll_against_target",
-                    creature: power_owner
+                    creature: get_attack_roll_duration_creature({variables, power_owner}),
                 }
             case "until_end_of_encounter":
                 return {
@@ -66,6 +67,17 @@ const interpret_duration = ({duration, power_owner}: {
                 assert_unreachable(`duration '${duration}' not supported`)
         }
     })
+}
+
+const get_attack_roll_duration_creature = ({variables, power_owner}: {
+    variables: Record<string, Expr>,
+    power_owner: Creature,
+}): Creature => {
+    const afflicted_creature = variables["#afflicted_creature"]
+    if (afflicted_creature !== undefined)
+        return cast_creature(afflicted_creature)
+
+    return power_owner
 }
 
 const interpret_creature_rule = ({instruction, game_queries, variables}: {
