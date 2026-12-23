@@ -282,7 +282,8 @@ export type InstructionSelectTarget =
     InstructionSelectTargetCloseBlast |
     InstructionSelectTargetMovement |
     InstructionSelectTargetPush |
-    InstructionSelectTargetPull
+    InstructionSelectTargetPull |
+    InstructionSelectTargetCustom
 
 export type InstructionSelectTargetCreature = {
     target_type: "creature"
@@ -365,6 +366,13 @@ export type InstructionSelectTargetPull = {
     defender: AstNode
     target_label: string
 }
+
+export type InstructionSelectTargetCustom = {
+    type: typeof INSTRUCTION_TYPE.SELECT_TARGET
+    targeting_type: "custom"
+    targets: AstNode
+    target_label: string
+} & InstructionSelectTargetCreature
 
 export type InstructionExpendAction = {
     type: typeof INSTRUCTION_TYPE.EXPEND_ACTION

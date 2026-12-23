@@ -1,4 +1,4 @@
-import {cast_boolean, cast_creature, cast_positions, type GameQueries} from "core/game_state/GameQueries";
+import {cast_boolean, cast_creature, cast_creatures, cast_positions, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import type {BattleGrid} from "core/battlegrid/BattleGrid";
 import {is_creature_targetable} from "core/battlegrid/creatures/is_creature_targetable";
@@ -15,6 +15,22 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
     game_queries: GameQueries,
     game_state: GameState,
 }) => {
+    //TODO merge get valid targets with get_reach
+    if (instruction.targeting_type === "custom") {
+        const owner = cast_creature(game_queries.evaluate(AST.OWNER))
+        const {vm_state} = game_state
+        const candidate_creatures = cast_creatures(game_queries.evaluate(instruction.targets))
+        const creatures = candidate_creatures.filter(creature => {
+            vm_state.set_variable(SYSTEM_KEYWORD.FILTER_CREATURE, {type: "creatures", value: [creature]})
+            for (const condition of instruction.target_conditions) {
+                if (!cast_boolean(game_queries.evaluate(condition)))
+                    return false
+            }
+            return is_creature_targetable({creature, attacker: owner, game_queries, game_state})
+        })
+        return creatures.map(creature => creature.data.position)
+    }
+
     const in_range = get_reach({instruction, battle_grid, game_queries})
 
     if (instruction.targeting_type === "area_burst" || instruction.targeting_type === "close_blast")

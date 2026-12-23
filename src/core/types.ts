@@ -107,7 +107,8 @@ type Targeting =
     Omit<IRInstructionSelectTargetAreaBurst, "type" | "target_label"> |
     Omit<IRInstructionSelectTargetCloseBlast, "type" | "target_label"> |
     Omit<IRInstructionSelectTargetRanged, "type" | "target_label"> |
-    Omit<IRInstructionSelectTargetLineOfSight, "type" | "target_label">
+    Omit<IRInstructionSelectTargetLineOfSight, "type" | "target_label"> |
+    Omit<IRInstructionSelectTargetCustom, "type" | "target_label">
 
 export type IRInstruction =
     {
@@ -242,7 +243,8 @@ export type IRInstructionSelectTarget =
         IRInstructionSelectTargetRanged |
         IRInstructionSelectTargetLineOfSight |
         IRInstructionSelectTargetAreaBurst |
-        IRInstructionSelectTargetCloseBlast)
+        IRInstructionSelectTargetCloseBlast |
+        IRInstructionSelectTargetCustom)
 
 type IRInstructionSelectTargetMelee = {
     targeting_type: "adjacent" | "melee_weapon"
@@ -264,6 +266,7 @@ type IRInstructionSelectTargetRanged = {
     terrain_prerequisite?: "unoccupied"
     amount: 1
     distance: string | number
+    //TODO this could be simply a condition
     exclude?: ["primary_target"]
 }
 
@@ -271,6 +274,7 @@ type IRInstructionSelectTargetLineOfSight = {
     targeting_type: "line_of_sight"
     target_type: "terrain" | IRCreatureTargetType
     amount: 1
+    conditions?: Array<string>
 }
 
 type IRInstructionSelectTargetAreaBurst = {
@@ -286,6 +290,12 @@ type IRInstructionSelectTargetCloseBlast = {
     target_type: "creature"
     amount: "all"
     size: number
+}
+
+type IRInstructionSelectTargetCustom = {
+    targeting_type: "custom"
+    targets: string
+    target_type: IRCreatureTargetType
 }
 
 type IRTrigger = {

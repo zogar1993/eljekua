@@ -59,6 +59,8 @@ export const get_reach = ({instruction, battle_grid, game_queries}: {
             const distance = cast_number(game_queries.evaluate(instruction.distance))
             return get_reach_pull({anchor, defender, distance, battle_grid})
         }
+        case "custom":
+            return []
         default: {
             throw `targeting type '${(instruction as InstructionSelectTarget).type}' not supported`
         }
