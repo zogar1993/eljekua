@@ -1,6 +1,6 @@
 import {cast_creature, cast_number} from "core/game_state/GameQueries";
-import type {Position} from "core/battlegrid/Position";
-import {assert_is_footprint_one, positions_share_surface} from "core/battlegrid/Position";
+import type {Position, PositionFootprintOne} from "core/battlegrid/Position";
+import {assert_are_footprint_one, assert_position_footprint_one_is_contained, positions_share_surface} from "core/battlegrid/Position";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import {
     get_close_blast_targets_for_target_hint,
@@ -86,13 +86,13 @@ export const interpret_select_target = ({
             get_path_to_destination,
         })
     } else if (instruction.targeting_type === "area_burst") {
-        const get_area_for_position = (position: Position) => {
-            assert_is_footprint_one(position)
-            return get_reach_area_burst({origin: position, distance: instruction.radius, battle_grid})
-        }
+        assert_are_footprint_one(clickable)
 
-        const get_targets_for_position = (position: Position): Array<Creature> => {
-            assert_position_is_clickable({position, clickable})
+        const get_area_for_position = (position: PositionFootprintOne) =>
+            get_reach_area_burst({origin: position, distance: instruction.radius, battle_grid})
+
+        const get_targets_for_position = (position: PositionFootprintOne): Array<Creature> => {
+            assert_position_footprint_one_is_contained(clickable, position)
 
             const area = get_area_for_position(position)
             const target_positions = area.filter(p => battle_grid.is_terrain_occupied(p))
@@ -108,11 +108,12 @@ export const interpret_select_target = ({
             get_attack_hit_chance_against,
         })
     } else if (instruction.targeting_type === "close_blast") {
+        assert_are_footprint_one(clickable)
+
         //TODO check if we can do close blast better
         const size = cast_number(game_queries.evaluate(instruction.size))
 
-        const get_area_for_position = (position: Position) => {
-            assert_is_footprint_one(position)
+        const get_area_for_position = (position: PositionFootprintOne) => {
             const placement = resolve_close_blast_for_target_hint({
                 owner_position: owner.data.position,
                 target_hint: position,
@@ -122,9 +123,8 @@ export const interpret_select_target = ({
             return placement?.area ?? []
         }
 
-        const get_targets_for_position = (position: Position): Array<Creature> => {
-            assert_position_is_clickable({position, clickable})
-            assert_is_footprint_one(position)
+        const get_targets_for_position = (position: PositionFootprintOne): Array<Creature> => {
+            assert_position_footprint_one_is_contained(clickable, position)
 
             return get_close_blast_targets_for_target_hint({
                 owner_position: owner.data.position,
@@ -143,6 +143,7 @@ export const interpret_select_target = ({
             get_attack_hit_chance_against,
         })
     } else if (instruction.target_type === "terrain") {
+        assert_are_footprint_one(clickable)
 
         available_interaction.set_available_interactions({
             type: INTERACTION_TYPE.SELECT_TERRAIN,

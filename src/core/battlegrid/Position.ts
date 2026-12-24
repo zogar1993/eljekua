@@ -27,6 +27,10 @@ export function assert_are_footprint_one(positions: Array<Position>): asserts po
     assert(positions.every(position => position_is_footprint_one(position)), () => `Expected positions to be f1: ${JSON.stringify(positions)}`)
 }
 
+export function assert_position_footprint_one_is_contained(positions: Array<PositionFootprintOne>, position: PositionFootprintOne) {
+    assert_is_true(positions.some(p => positions_equal_footprint_one(p, position)))
+}
+
 const position_is_footprint_one = (position: Position): position is PositionFootprintOne =>
     position.footprint === 1
 

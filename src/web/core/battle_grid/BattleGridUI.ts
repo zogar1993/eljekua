@@ -107,15 +107,28 @@ export const initialize_battle_grid_ui = ({
             get_creature_visual(creature).remove_hit_chance()
     }
 
-    const show_attack_success_chances_for_position = (
-        interactions: InteractionsSelectCreature | InteractionsSelectArea,
+    const show_attack_success_chances_for_creature = (
+        interactions: InteractionsSelectCreature,
         position: Position,
     ) => {
         clear_attack_success_chances()
 
-        const targets = interactions.type === INTERACTION_TYPE.SELECT_CREATURE
-            ? [interactions.get_target_for_position(position)]
-            : interactions.get_targets_for_position(position)
+        const targets = [interactions.get_target_for_position(position)]
+
+        for (const creature of targets) {
+            const hit_chance = interactions.get_attack_hit_chance_against(creature)
+            if (hit_chance === null) return;
+            get_creature_visual(creature).display_hit_chance(hit_chance)
+        }
+    }
+
+    const show_attack_success_chances_for_area = (
+        interactions: InteractionsSelectArea,
+        center: PositionFootprintOne,
+    ) => {
+        clear_attack_success_chances()
+
+        const targets = interactions.get_targets_for_position(center)
 
         for (const creature of targets) {
             const hit_chance = interactions.get_attack_hit_chance_against(creature)
@@ -161,11 +174,13 @@ export const initialize_battle_grid_ui = ({
             const path = interactions.get_path_to_destination(position)
             set_highlights({positions: path, highlight: SQUARE_HIGHLIGHT.PATH})
         } else if (interactions.type === INTERACTION_TYPE.SELECT_AREA) {
-            const area = interactions.get_area_for_position(position)
+            const center = get_position_by_coordinate({positions: interactions.clickable, coordinate: coordinate!})
+            if (center === null) return
+            const area = interactions.get_area_for_position(center)
             set_highlights({positions: area, highlight: SQUARE_HIGHLIGHT.AREA})
-            show_attack_success_chances_for_position(interactions, position)
+            show_attack_success_chances_for_area(interactions, center)
         } else if (interactions.type === INTERACTION_TYPE.SELECT_CREATURE) {
-            show_attack_success_chances_for_position(interactions, position)
+            show_attack_success_chances_for_creature(interactions, position)
         }
         set_hovers({positions: transform_position_to_f1(position)})
     })
@@ -174,25 +189,33 @@ export const initialize_battle_grid_ui = ({
         const interactions = current_interaction
         if (!is_click_coordinate_interaction(interactions)) return
 
-        const position = get_position_by_coordinate({coordinate, positions: interactions.clickable})
-        if (position === null) return
-        if (!is_click_coordinate_interaction(interactions)) return
-
         switch (interactions.type) {
-            case INTERACTION_TYPE.SELECT_PATH:
+            case INTERACTION_TYPE.SELECT_PATH: {
+                const position = get_position_by_coordinate({coordinate, positions: interactions.clickable})
+                if (position === null) return
                 const path = interactions.get_path_to_destination(position)
                 game_input.select({type: INTERACTION_TYPE.SELECT_PATH, path})
                 break
-            case INTERACTION_TYPE.SELECT_CREATURE:
+            }
+            case INTERACTION_TYPE.SELECT_CREATURE: {
+                const position = get_position_by_coordinate({coordinate, positions: interactions.clickable})
+                if (position === null) return
                 const creature = interactions.get_target_for_position(position)
                 game_input.select({type: INTERACTION_TYPE.SELECT_CREATURE, creature_id: creature.id})
                 break
-            case INTERACTION_TYPE.SELECT_AREA:
-                game_input.select({type: INTERACTION_TYPE.SELECT_AREA, center: position})
+            }
+            case INTERACTION_TYPE.SELECT_AREA: {
+                const center = get_position_by_coordinate({coordinate, positions: interactions.clickable})
+                if (center === null) return
+                game_input.select({type: INTERACTION_TYPE.SELECT_AREA, center})
                 break
-            case INTERACTION_TYPE.SELECT_TERRAIN:
+            }
+            case INTERACTION_TYPE.SELECT_TERRAIN: {
+                const position = get_position_by_coordinate({coordinate, positions: interactions.clickable})
+                if (position === null) return
                 game_input.select({type: INTERACTION_TYPE.SELECT_TERRAIN, position})
                 break
+            }
         }
     })
 

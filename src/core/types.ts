@@ -9,7 +9,7 @@ import type {
     CreatureRuleGrantCombatAdvantage,
 } from "core/battlegrid/creatures/creature_rule";
 import {MODIFIER_TYPE} from "core/battlegrid/creatures/Modifier";
-import type {Position} from "core/battlegrid/Position";
+import type {Position, PositionFootprintOne} from "core/battlegrid/Position";
 import type {Size} from "core/battlegrid/creatures/SIZES";
 import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
 import type {InteractionType} from "core/interactions/Interactions";
@@ -80,7 +80,7 @@ export type IRPowerTestStep =
     | { step: "select_target", creature: string, target: string }
     | { step: "select_hit", creature: string, target: string, hit_status: HitStatus }
     | { step: "select_path", creature: string, path: Array<Position> }
-    | { step: "select_area", creature: string, center: Position }
+    | { step: "select_area", creature: string, center: PositionFootprintOne }
     | { step: "grant_actions", creature: string, actions: Array<ActionType> }
 
 export type IRPowerTestAssertion =

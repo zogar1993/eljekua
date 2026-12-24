@@ -2,8 +2,7 @@ import type {GameQueries} from "core/game_state/GameQueries";
 import {interpret_instruction} from "core/virtual_machine/instructions/interpret_instruction";
 import type {GameState} from "core/game_state/GameState";
 import type {GameEvents} from "core/events/GameEvents";
-import type {Position} from "core/battlegrid/Position";
-import {positions_share_surface} from "core/battlegrid/Position";
+import {assert_position_footprint_one_is_contained} from "core/battlegrid/Position";
 import {assert_are_equal, assert_is_not_null, assert_is_not_undefined, assert_is_true, assert_is_type} from "stdlib/assert";
 import {is_branching_instruction} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
@@ -41,7 +40,7 @@ export const create_instruction_loop = ({
 
                 const position = selection.position
 
-                assert_position_is_contained({position, area: current_interaction.clickable})
+                assert_position_footprint_one_is_contained(current_interaction.clickable, position)
 
                 vm_state.set_variable(current_interaction.target_label, {type: "positions", value: [position]})
                 break
@@ -60,7 +59,7 @@ export const create_instruction_loop = ({
 
                 const position = selection.center
 
-                assert_position_is_contained({position, area: current_interaction.clickable})
+                assert_position_footprint_one_is_contained(current_interaction.clickable, position)
 
                 const targets = current_interaction.get_targets_for_position(position)
                 vm_state.set_variable(current_interaction.target_label, {type: "creatures", value: targets})
@@ -70,7 +69,6 @@ export const create_instruction_loop = ({
                 assert_is_type(current_interaction, INTERACTION_TYPE.SELECT_PATH)
 
                 //TODO validate path is valid
-                //assert_position_is_contained({position, area: interaction.clickable})
 
                 vm_state.set_variable(current_interaction.target_label, {type: "positions", value: selection.path})
 
@@ -136,11 +134,3 @@ export const create_instruction_loop = ({
 }
 
 export type InstructionLoop = ReturnType<typeof create_instruction_loop>
-
-const assert_position_is_contained = ({position, area}: {
-    position: Position,
-    area: Array<Position>
-}) => {
-    //TODO is this needed to share surface or can we just use equal?
-    assert_is_true(area.some(target => positions_share_surface(target, position)))
-}

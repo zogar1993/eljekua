@@ -1,7 +1,7 @@
 import type {OptionButton} from "core/battlegrid/creature_option/CreatureOption";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
-import type {Position} from "core/battlegrid/Position";
+import type {Position, PositionFootprintOne} from "core/battlegrid/Position";
 import type {AttackSuccessChance} from "core/virtual_machine/instructions/interpreters/interpret_select_target";
 
 export const INTERACTION_TYPE = {
@@ -50,7 +50,7 @@ export type InteractionsSelectD20Roll = {
 export type InteractionsSelectTerrain = {
     type: typeof INTERACTION_TYPE.SELECT_TERRAIN
     target_label: string
-    clickable: Array<Position>
+    clickable: Array<PositionFootprintOne>
 }
 
 export type InteractionsSelectCreature = {
@@ -64,9 +64,9 @@ export type InteractionsSelectCreature = {
 export type InteractionsSelectArea = {
     type: typeof INTERACTION_TYPE.SELECT_AREA
     target_label: string
-    clickable: Array<Position>
-    get_area_for_position: (position: Position) => Array<Position>
-    get_targets_for_position: (position: Position) => Array<Creature>
+    clickable: Array<PositionFootprintOne>
+    get_area_for_position: (position: PositionFootprintOne) => Array<PositionFootprintOne>
+    get_targets_for_position: (position: PositionFootprintOne) => Array<Creature>
     get_attack_hit_chance_against: (creature: Creature) => AttackSuccessChance | null
 }
 
@@ -104,7 +104,7 @@ export type InteractionSelectionSelectD20Roll = {
 
 export type InteractionSelectionSelectTerrain = {
     type: typeof INTERACTION_TYPE.SELECT_TERRAIN
-    position: Position
+    position: PositionFootprintOne
 }
 
 export type InteractionSelectionSelectCreature = {
@@ -114,7 +114,7 @@ export type InteractionSelectionSelectCreature = {
 
 export type InteractionSelectionSelectArea = {
     type: typeof INTERACTION_TYPE.SELECT_AREA
-    center: Position
+    center: PositionFootprintOne
 }
 
 export type InteractionSelectionSelectPath = {

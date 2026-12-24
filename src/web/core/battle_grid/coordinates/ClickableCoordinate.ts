@@ -5,18 +5,18 @@ export type ClickableCoordinate = { x: number, y: number }
 
 export const coordinates_equal = (a: ClickableCoordinate, b: ClickableCoordinate) => a.x === b.x && a.y === b.y
 
-export const get_position_by_coordinate = ({coordinate, positions}: {
+export const get_position_by_coordinate = <P extends Position>({coordinate, positions}: {
     coordinate: ClickableCoordinate,
-    positions: Array<Position>
-}): Position | null => {
+    positions: Array<P>
+}): P | null => {
     const possible_positions = positions.filter(position => is_coordinate_in_position({coordinate, position}))
 
     if (possible_positions.length === 0) return null;
 
-    let position: Position = positions[0]
+    let position: P = positions[0]
     let likelihood: number = calculate_likelihood({coordinate, position})
     for (let i = 1; i < positions.length; i++) {
-        const challenger = positions[i]
+        const challenger: P = positions[i]
         const challenger_likelihood = calculate_likelihood({coordinate, position: challenger})
         if (challenger_likelihood > likelihood) {
             position = challenger
