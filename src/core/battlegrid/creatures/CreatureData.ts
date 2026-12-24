@@ -6,6 +6,7 @@ import type {Size} from "core/battlegrid/creatures/SIZES";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
 import type {Modifier} from "core/battlegrid/creatures/Modifier";
 import type {ClassCode} from "data/classes/class_codes";
+import type {RaceCode} from "data/races/race_codes";
 
 export type CreatureData = {
     name: string
@@ -22,6 +23,7 @@ export type CreatureData = {
     hp_max: number
     team: number | null
     race: string | null
+    playable_race: RaceCode | null
     character_class: ClassCode | null
     archetypes: Array<string>
     constant_rules: Array<CreatureRule>

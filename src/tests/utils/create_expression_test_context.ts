@@ -47,6 +47,7 @@ export const create_expression_test_context = () => {
             level: overrides.level ?? 1,
             team: overrides.team ?? null,
             race: overrides.race ?? null,
+            playable_race: overrides.playable_race ?? null,
             character_class: overrides.character_class ?? null,
             attributes: overrides.attributes ?? Object.fromEntries(
                 Object.values(ATTRIBUTES).map(attribute => [attribute, 10]),

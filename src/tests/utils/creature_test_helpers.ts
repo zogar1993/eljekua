@@ -44,6 +44,7 @@ export const create_creature_test_helpers = ({
             level: c.level ?? 1,
             team: c.team ?? null,
             race: c.race ?? null,
+            playable_race: c.playable_race ?? null,
             character_class: c.character_class ?? null,
             attributes: c.attributes ?? Object.fromEntries(
                 Object.values(ATTRIBUTES).map(attr => [attr, default_attribute_value]),

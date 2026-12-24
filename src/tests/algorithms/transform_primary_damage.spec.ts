@@ -59,6 +59,7 @@ const create_scaled_attack_creature = ({name, level, position}: {
         level,
         team: 1,
         race: null,
+        playable_race: null,
         character_class: null,
         attributes: Object.fromEntries(Object.values(ATTRIBUTES).map(attribute => [attribute, 14])) as CreatureData["attributes"],
         trained_skills: [],
