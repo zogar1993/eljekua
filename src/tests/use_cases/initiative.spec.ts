@@ -25,6 +25,7 @@ const create_creature_data = (name: string) => ({
     level: 1,
     team: 1,
     race: null,
+    character_class: null,
     attributes: Object.fromEntries(
         Object.values(ATTRIBUTES).map(attr => [attr, 10]),
     ) as Creature["data"]["attributes"],

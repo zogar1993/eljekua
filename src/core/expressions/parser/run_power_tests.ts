@@ -122,6 +122,7 @@ const create_creature_data_from_ir = ({
     level: creature_ir.level ?? 1,
     team: creature_ir.team ?? null,
     race: null,
+    character_class: null,
     attributes: Object.fromEntries(
         Object.values(ATTRIBUTES).map(attribute => [attribute, 14]),
     ) as CreatureData["attributes"],
