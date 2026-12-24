@@ -448,14 +448,19 @@ const transform_select_target_ir = (
             destination_requirement: ir.destination_requirement ? to_ast(ir.destination_requirement) : null,
         }
     if (ir.targeting_type === "ranged") {
+        const parsed = parse_target(ir.target_type)
+        const extra_conditions = ir.conditions?.map(condition => to_ast(condition)) ?? []
+        const target_conditions = parsed.target_type === "creature"
+            ? [...parsed.target_conditions, ...extra_conditions]
+            : undefined
         return {
             type: INSTRUCTION_TYPE.SELECT_TARGET,
             targeting_type: ir.targeting_type,
-            ...parse_target(ir.target_type),
+            ...parsed,
+            ...(target_conditions ? {target_conditions} : {}),
             amount: ir.amount,
             target_label: ir.target_label,
             distance: to_ast(ir.distance),
-            exclude: ir.exclude ? ir.exclude.map(x => to_ast(x)) : [],
             attack_roll,
         }
     }
@@ -485,7 +490,6 @@ const transform_select_target_ir = (
             target_conditions: [...creature_target.target_conditions, ...extra_conditions],
             amount: ir.amount,
             target_label: ir.target_label,
-            exclude: ir.exclude ? ir.exclude.map(x => to_ast(x)) : [],
             attack_roll,
         }
     }

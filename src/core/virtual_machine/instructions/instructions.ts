@@ -301,7 +301,6 @@ export type InstructionSelectTargetRanged = {
     amount: 1
     distance: AstNode
     target_label: string
-    exclude: Array<AstNode>
     attack_roll: InstructionAttackRollParams | null
 } & (InstructionSelectTargetCreature | InstructionSelectTargetTerrain)
 
@@ -317,7 +316,6 @@ export type InstructionSelectTargetMelee = {
     type: typeof INSTRUCTION_TYPE.SELECT_TARGET
     targeting_type: "adjacent" | "melee_weapon"
     amount: 1,
-    exclude: Array<AstNode>
     target_label: string
     attack_roll: InstructionAttackRollParams | null
 } & InstructionSelectTargetCreature

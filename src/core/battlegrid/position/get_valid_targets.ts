@@ -117,9 +117,8 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
         }
     }
 
-    let valid_targets: Array<Position>
     if (instruction.target_type === "terrain") {
-        valid_targets = in_range.filter(position => !battle_grid.is_terrain_occupied(position))
+        return in_range.filter(position => !battle_grid.is_terrain_occupied(position))
     } else if (instruction.target_type === "creature") {
         assert_are_footprint_one(in_range)
         const owner = cast_creature(game_queries.evaluate(AST.OWNER))
@@ -133,18 +132,8 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
             }
             return is_creature_targetable({creature, attacker: owner, game_queries, game_state})
         })
-        valid_targets = creatures.map(creature => creature.data.position)
+        return creatures.map(creature => creature.data.position)
     } else {
         assert_unreachable(`"${to_json(instruction)}" does not have an instruction targeting_type`)
     }
-
-    const results: Array<Position> = []
-    const excluded_positions = ('exclude' in instruction ? instruction.exclude : [])
-        .flatMap(node => cast_positions(game_queries.evaluate(node)))
-    for (const position of valid_targets) {
-        if (excluded_positions.some(excluded => positions_share_surface(excluded, position))) continue
-        results.push(position)
-    }
-
-    return results
 }

@@ -253,7 +253,6 @@ type IRInstructionSelectTargetMelee = {
     targeting_type: "adjacent" | "melee_weapon"
     target_type: IRCreatureTargetType
     amount: 1,
-    exclude?: ["primary_target"]
     conditions?: Array<string>
 }
 
@@ -269,8 +268,7 @@ type IRInstructionSelectTargetRanged = {
     terrain_prerequisite?: "unoccupied"
     amount: 1
     distance: string | number
-    //TODO this could be simply a condition
-    exclude?: ["primary_target"]
+    conditions?: Array<string>
 }
 
 type IRInstructionSelectTargetLineOfSight = {
