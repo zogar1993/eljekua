@@ -95,6 +95,9 @@ import {
     evaluate_function_level
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_level";
 import {
+    evaluate_function_half_level
+} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_half_level";
+import {
     evaluate_function_attr_mod
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_attr_mod";
 import {
@@ -197,6 +200,8 @@ export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstP
             return evaluate_function_max({node, game_state, game_queries})
         case FUNCTION_NAME.LEVEL:
             return evaluate_function_level({node, game_state, game_queries})
+        case FUNCTION_NAME.HALF_LEVEL:
+            return evaluate_function_half_level({node, game_state, game_queries})
         case FUNCTION_NAME.ATTR_MOD:
             return evaluate_function_attr_mod({node, game_state, game_queries})
         case FUNCTION_NAME.ATTR_MOD_LVL:

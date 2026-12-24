@@ -34,6 +34,7 @@ export const FUNCTION_NAME = {
     MIN: "min",
     MAX: "max",
     LEVEL: "level",
+    HALF_LEVEL: "half_level",
     ATTR_MOD: "attr_mod",
     ATTR_MOD_LVL: "attr_mod_lvl",
     TEMPLATE_NAME: "template_name",
