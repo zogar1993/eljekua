@@ -92,6 +92,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "cleric", option: "End turn"},
                 {step: "set_turn", creature: "enemy"},
                 ...enemy_attack_ally,
+                {step: "select_option", creature: "enemy", option: "End turn"},
             ],
             assertions: [
                 {assert: "hp", creature: "enemy", hp_current: 10 - CONSTITUTION_MODIFIER},
@@ -108,6 +109,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "enemy", option: "Melee Basic Attack"},
                 {step: "select_target", creature: "enemy", target: "cleric"},
                 {step: "select_hit", creature: "enemy", target: "cleric", hit_status: HIT_STATUS.HIT},
+                {step: "select_option", creature: "enemy", option: "End turn"},
             ],
             assertions: [
                 {assert: "hp", creature: "enemy", hp_current: 10},
@@ -125,6 +127,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "enemy", option: "End turn"},
                 {step: "set_turn", creature: "enemy"},
                 ...enemy_attack_ally,
+                {step: "select_option", creature: "enemy", option: "End turn"},
             ],
             assertions: [
                 {assert: "hp", creature: "enemy", hp_current: 10 - CONSTITUTION_MODIFIER},
@@ -143,6 +146,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "cleric", option: "End turn"},
                 {step: "set_turn", creature: "enemy"},
                 ...enemy_attack_ally,
+                {step: "select_option", creature: "enemy", option: "End turn"},
             ],
             assertions: [
                 {assert: "hp", creature: "enemy", hp_current: 10 - CONSTITUTION_MODIFIER},
@@ -163,6 +167,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "cleric", option: "End turn"},
                 {step: "set_turn", creature: "enemy"},
                 ...enemy_attack_ally,
+                {step: "select_option", creature: "enemy", option: "End turn"},
             ],
             assertions: [
                 {assert: "hp", creature: "enemy", hp_current: 10},

@@ -75,7 +75,7 @@ export const power: IRPower = {
             name: "grants combat advantage against the target to an ally",
             attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
             creatures: [...THREE_CREATURE_SETUP],
-            steps: [...hit_enemy_setup],
+            steps: [...hit_enemy_setup, {step: "select_option", creature: "cleric", option: "End turn"}],
             assertions: [
                 {assert: "has_combat_advantage", attacker: "ally", defender: "enemy", value: true},
             ],
@@ -110,6 +110,7 @@ export const power: IRPower = {
             steps: [
                 ...hit_enemy_setup,
                 {step: "select_target", creature: "cleric", target: "other_ally"},
+                {step: "select_option", creature: "cleric", option: "End turn"},
             ],
             assertions: [
                 {assert: "has_combat_advantage", attacker: "other_ally", defender: "enemy", value: true},
@@ -125,7 +126,7 @@ export const power: IRPower = {
                 {name: "enemy", position: ENEMY_POSITION, team: 2},
                 {name: "other_enemy", position: {x: 1, y: 3, footprint: 1}, team: 2},
             ],
-            steps: [...hit_enemy_setup],
+            steps: [...hit_enemy_setup, {step: "select_option", creature: "cleric", option: "End turn"}],
             assertions: [
                 {assert: "has_combat_advantage", attacker: "ally", defender: "enemy", value: true},
                 {assert: "has_combat_advantage", attacker: "ally", defender: "other_enemy", value: false},

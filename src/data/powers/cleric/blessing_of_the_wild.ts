@@ -101,6 +101,7 @@ export const power: IRPower = {
                 ...attack_enemy_setup,
                 {step: "select_target", creature: "cleric", target: "cleric"},
                 {step: "select_path", creature: "cleric", path: [CLERIC_POSITION, CLERIC_SHIFTED_POSITION]},
+                {step: "select_option", creature: "cleric", option: "End turn"},
             ],
             assertions: [
                 {assert: "position", creature: "cleric", at: CLERIC_SHIFTED_POSITION},
@@ -114,6 +115,7 @@ export const power: IRPower = {
                 ...attack_enemy_setup,
                 {step: "select_target", creature: "cleric", target: "ally"},
                 {step: "select_path", creature: "ally", path: [ALLY_POSITION, ALLY_SHIFTED_POSITION]},
+                {step: "select_option", creature: "cleric", option: "End turn"},
             ],
             assertions: [
                 {assert: "position", creature: "ally", at: ALLY_SHIFTED_POSITION},
@@ -128,6 +130,7 @@ export const power: IRPower = {
                 ...attack_enemy_setup,
                 {step: "select_target", creature: "cleric", target: "cleric"},
                 {step: "select_path", creature: "cleric", path: [CLERIC_POSITION, CLERIC_SHIFTED_POSITION]},
+                {step: "select_option", creature: "cleric", option: "End turn"},
             ],
             assertions: [
                 {assert: "position", creature: "cleric", at: CLERIC_SHIFTED_POSITION},

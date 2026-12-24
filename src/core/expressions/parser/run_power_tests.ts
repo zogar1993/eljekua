@@ -42,8 +42,6 @@ export const run_power_test = ({power_name, power, test}: {
         const creatures = setup_creatures({context, test, power})
         execute_steps({context, creatures, steps: test.steps})
         run_assertions({context, creatures, assertions: test.assertions})
-        if (test.expect_end_turn_option !== false)
-            run_assertion({context, creatures, assertion: {assert: "options_include", options: ["End turn"]}})
     } catch (error) {
         if (error instanceof AssertionError)
             throw new AssertionError(`Power '${power_name}' test '${test.name}': ${error.message}`)

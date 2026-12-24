@@ -94,7 +94,7 @@ export const power: IRPower = {
             name: "grants +1 AC to the owner and a selected adjacent ally",
             attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
             creatures: [...THREE_CREATURE_SETUP],
-            steps: [...shield_hit_setup],
+            steps: [...shield_hit_setup, {step: "select_option", creature: "cleric", option: "End turn"}],
             assertions: [
                 {assert: "defense_against", defender: "cleric", attacker: "enemy", defense: "ac", value: SHIELDED_AC},
                 {assert: "defense_against", defender: "ally", attacker: "enemy", defense: "ac", value: SHIELDED_AC},
@@ -107,7 +107,7 @@ export const power: IRPower = {
                 {name: "cleric", role: "owner", position: CLERIC_POSITION, team: 1},
                 {name: "enemy", position: ENEMY_POSITION, team: 2},
             ],
-            steps: [...shield_hit_setup],
+            steps: [...shield_hit_setup, {step: "select_option", creature: "cleric", option: "End turn"}],
             assertions: [
                 {assert: "defense_against", defender: "cleric", attacker: "enemy", defense: "ac", value: SHIELDED_AC},
             ],
@@ -120,7 +120,7 @@ export const power: IRPower = {
                 {name: "ally", position: FAR_ALLY_POSITION, team: 1},
                 {name: "enemy", position: ENEMY_POSITION, team: 2},
             ],
-            steps: [...shield_hit_setup],
+            steps: [...shield_hit_setup, {step: "select_option", creature: "cleric", option: "End turn"}],
             assertions: [
                 {assert: "defense_against", defender: "cleric", attacker: "enemy", defense: "ac", value: SHIELDED_AC},
                 {assert: "defense_against", defender: "ally", attacker: "enemy", defense: "ac", value: BASE_AC},

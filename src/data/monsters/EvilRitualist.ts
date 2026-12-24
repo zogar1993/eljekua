@@ -93,7 +93,6 @@ const unholy_vigor: IRPower = {
             assertions: [
                 {assert: "can_select_option", option: "Unholy Vigor"},
             ],
-            expect_end_turn_option: false,
         },
         {
             name: "triggers on ally crit",
@@ -111,7 +110,6 @@ const unholy_vigor: IRPower = {
             assertions: [
                 {assert: "can_select_option", option: "Unholy Vigor"},
             ],
-            expect_end_turn_option: false,
         },
         {
             name: "does not trigger on far away ally crit",
@@ -125,6 +123,7 @@ const unholy_vigor: IRPower = {
                 {step: "start_battle"},
                 {step: "set_turn", creature: "ally"},
                 ...crit_with_melee_basic_attack("ally", "enemy"),
+                {step: "select_option", creature: "ally", option: "End turn"},
             ],
             assertions: [
                 {assert: "options_exclude", options: ["Unholy Vigor"]},
@@ -143,10 +142,10 @@ const unholy_vigor: IRPower = {
                 {step: "set_turn", creature: "ally"},
                 ...crit_with_melee_basic_attack("ally", "enemy"),
                 {step: "select_option", creature: "ritualist", option: "Ignore"},
+                {step: "select_option", creature: "ally", option: "End turn"},
             ],
             assertions: [
                 {assert: "options_exclude", options: ["Unholy Vigor"]},
-                {assert: "can_select_option", option: "End turn"},
             ],
         },
     ],

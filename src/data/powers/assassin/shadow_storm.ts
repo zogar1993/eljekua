@@ -62,7 +62,7 @@ export const power: IRPower = {
                 {name: "enemy", position: ENEMY_POSITION, team: 2},
                 {name: "bystander", position: ADJACENT_TO_ENEMY_POSITION, team: 2},
             ],
-            steps: hit_enemy_setup,
+            steps: [...hit_enemy_setup, {step: "select_option" as const, creature: "assassin", option: "End turn"}],
             assertions: [
                 {
                     assert: "hp",
@@ -78,7 +78,7 @@ export const power: IRPower = {
                 {name: "assassin", role: "owner", position: ASSASSIN_POSITION, team: 1},
                 {name: "enemy", position: ENEMY_POSITION, team: 2},
             ],
-            steps: hit_enemy_setup,
+            steps: [...hit_enemy_setup, {step: "select_option" as const, creature: "assassin", option: "End turn"}],
             assertions: [
                 {
                     assert: "hp",
@@ -95,7 +95,7 @@ export const power: IRPower = {
                 {name: "enemy", position: ENEMY_POSITION, team: 2},
                 {name: "bystander", position: ADJACENT_TO_ENEMY_POSITION, team: 2},
             ],
-            steps: hit_enemy_setup,
+            steps: [...hit_enemy_setup, {step: "select_option" as const, creature: "assassin", option: "End turn"}],
             assertions: [
                 {
                     assert: "hp",

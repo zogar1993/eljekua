@@ -120,7 +120,10 @@ export const power: IRPower = {
                 {name: "target", position: TARGET_POSITION, team: 2, size: "huge"},
             ],
             steps: hit_setup,
-            assertions: [{assert: "options_exclude", options: ["Push"]}],
+            assertions: [
+                {assert: "options_exclude", options: ["Push"]},
+                {assert: "can_select_option", option: "End turn"},
+            ],
         },
         {
             name: "can choose not to push",
@@ -132,6 +135,7 @@ export const power: IRPower = {
             steps: [
                 ...hit_setup,
                 {step: "select_option", creature: "fighter", option: "Don't Push"},
+                {step: "select_option", creature: "fighter", option: "End turn"},
             ],
             assertions: [
                 {assert: "position", creature: "fighter", at: FIGHTER_POSITION},
@@ -150,6 +154,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "fighter", option: "Push"},
                 {step: "select_path", creature: "fighter", path: [TARGET_POSITION, PUSHED_POSITION]},
                 {step: "select_option", creature: "fighter", option: "Don't Follow"},
+                {step: "select_option", creature: "fighter", option: "End turn"},
             ],
             assertions: [
                 {assert: "position", creature: "fighter", at: FIGHTER_POSITION},
@@ -168,6 +173,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "fighter", option: "Push"},
                 {step: "select_path", creature: "fighter", path: [TARGET_POSITION, PUSHED_POSITION]},
                 {step: "select_option", creature: "fighter", option: "Follow"},
+                {step: "select_option", creature: "fighter", option: "End turn"},
             ],
             assertions: [
                 {assert: "position", creature: "fighter", at: TARGET_POSITION},

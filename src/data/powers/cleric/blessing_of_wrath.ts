@@ -86,6 +86,7 @@ export const power: IRPower = {
             steps: [
                 ...hit_enemy_setup,
                 {step: "select_target", creature: "cleric", target: "ally"},
+                {step: "select_option", creature: "cleric", option: "End turn"},
             ],
             assertions: [
                 {assert: "status_count", creature: "ally", rule_type: "gain_damage_roll_bonus", count: 1},
@@ -99,6 +100,7 @@ export const power: IRPower = {
             steps: [
                 ...hit_enemy_setup,
                 {step: "select_target", creature: "cleric", target: "cleric"},
+                {step: "select_option", creature: "cleric", option: "End turn"},
             ],
             assertions: [
                 {assert: "status_count", creature: "cleric", rule_type: "gain_damage_roll_bonus", count: 1},
@@ -115,6 +117,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "cleric", option: "End turn"},
                 {step: "set_turn", creature: "ally"},
                 ...ally_attacks_enemy,
+                {step: "select_option", creature: "ally", option: "End turn"},
             ],
             assertions: [
                 {assert: "status_count", creature: "ally", rule_type: "gain_damage_roll_bonus", count: 0},

@@ -95,7 +95,7 @@ export const power: IRPower = {
             name: "applies a penalty to all defenses",
             attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
             creatures: [...THREE_CREATURE_SETUP],
-            steps: [...seal_hit_setup],
+            steps: [...seal_hit_setup, {step: "select_option", creature: "cleric", option: "End turn"}],
             assertions: [
                 {assert: "status_count", creature: "enemy", rule_type: "on_hit", count: 1},
                 {assert: "defense_against", defender: "enemy", attacker: "cleric", defense: "ac", value: SEALED_DEFENSE_TOTAL},
@@ -111,6 +111,7 @@ export const power: IRPower = {
             steps: [
                 ...seal_hit_setup,
                 ...ally_attack_hit,
+                {step: "select_option", creature: "ally", option: "End turn"},
             ],
             assertions: [
                 {assert: "defense_against", defender: "enemy", attacker: "cleric", defense: "reflex", value: SEALED_DEFENSE_TOTAL},
@@ -145,6 +146,7 @@ export const power: IRPower = {
             steps: [
                 ...seal_hit_setup,
                 ...ally_attack_hit,
+                {step: "select_option", creature: "ally", option: "End turn"},
             ],
             assertions: [
                 {assert: "hp_at_least", creature: "ally", hp_current: 7},
@@ -166,6 +168,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "ally", option: "Melee Basic Attack"},
                 {step: "select_target", creature: "ally", target: "enemy"},
                 {step: "select_hit", creature: "ally", target: "enemy", hit_status: HIT_STATUS.HIT},
+                {step: "select_option", creature: "ally", option: "End turn"},
             ],
             assertions: [
                 {assert: "status_count", creature: "enemy", rule_type: "on_hit", count: 0},
@@ -191,6 +194,7 @@ export const power: IRPower = {
             assertions: [
                 {assert: "hp", creature: "cleric", hp_current: 10},
                 {assert: "status_count", creature: "enemy", rule_type: "on_hit", count: 1},
+                {assert: "can_select_option", option: "End turn"},
             ],
         },
     ],

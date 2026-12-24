@@ -99,6 +99,7 @@ export const power: IRPower = {
             ],
             steps: [
                 ...hit_enemy_setup,
+                {step: "select_option", creature: "warlord", option: "End turn"},
             ],
             assertions: [
                 {assert: "status_count", creature: "ally", rule_type: "gain_attack_bonus", count: 1},
@@ -115,6 +116,7 @@ export const power: IRPower = {
             ],
             steps: [
                 ...hit_enemy_setup,
+                {step: "select_option", creature: "warlord", option: "End turn"},
             ],
             assertions: [
                 {assert: "status_count", creature: "ally", rule_type: "gain_attack_bonus", count: 1},
@@ -136,6 +138,7 @@ export const power: IRPower = {
                 ...ally_attacks_enemy_miss,
                 {step: "grant_actions", creature: "ally", actions: ["standard"]},
                 ...ally_attacks_enemy,
+                {step: "select_option", creature: "ally", option: "End turn"},
             ],
             assertions: [
                 {assert: "hp", creature: "enemy", hp_current: ENEMY_HP_AFTER_MISS_THEN_ALLY_HIT_WITHOUT_DAMAGE_BONUS},
@@ -155,6 +158,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "warlord", option: "End turn"},
                 {step: "set_turn", creature: "ally"},
                 ...ally_attacks_enemy,
+                {step: "select_option", creature: "ally", option: "End turn"},
             ],
             assertions: [
                 {assert: "status_count", creature: "ally", rule_type: "gain_damage_roll_bonus", count: 0},

@@ -102,7 +102,6 @@ export type IRPowerTest = {
     creatures: Array<IRPowerTestCreature>
     steps: Array<IRPowerTestStep>
     assertions: Array<IRPowerTestAssertion>
-    expect_end_turn_option?: boolean
 }
 
 type Targeting =
