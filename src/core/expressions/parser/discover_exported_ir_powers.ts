@@ -18,6 +18,17 @@ export const is_ir_power = (value: unknown): value is IRPower => {
     return true
 }
 
+export const is_monster = (value: unknown): value is { powers: Array<IRPower> } => {
+    if (typeof value !== "object" || value === null) return false
+
+    const candidate = value as Record<string, unknown>
+
+    if (typeof candidate.template !== "string") return false
+    if (!Array.isArray(candidate.powers)) return false
+
+    return candidate.powers.every(power => is_ir_power(power))
+}
+
 export const collect_ir_powers_from_exports = (module_exports: Record<string, unknown>): Array<IRPower> => {
     const powers: Array<IRPower> = []
 
@@ -29,12 +40,25 @@ export const collect_ir_powers_from_exports = (module_exports: Record<string, un
     return powers
 }
 
+export const collect_ir_powers_from_monster_module_exports = (module_exports: Record<string, unknown>): Array<IRPower> => {
+    const powers: Array<IRPower> = []
+
+    for (const value of Object.values(module_exports)) {
+        if (!is_monster(value)) continue
+
+        for (const power of value.powers)
+            powers.push(power)
+    }
+
+    return powers
+}
+
 export const assert_ir_powers_have_unique_names = (powers: Array<IRPower>): void => {
     const seen = new Set<string>()
 
     for (const power of powers) {
         if (seen.has(power.name))
-            throw new AssertionError(`Duplicate power name "${power.name}" discovered under src/data/powers`)
+            throw new AssertionError(`Duplicate power name "${power.name}" discovered in bundled power test sources`)
 
         seen.add(power.name)
     }

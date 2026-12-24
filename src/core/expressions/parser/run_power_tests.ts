@@ -6,6 +6,8 @@ import {create_game_events} from "core/events/GameEvents";
 import {create_game_state} from "core/game_state/GameState";
 import {create_game_queries} from "core/game_state/GameQueries";
 import type {Power} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import {transform_power_ir_into_vm_representation} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import {power as melee_basic_attack_ir} from "data/basic_powers/melee_basic_attack";
 import {create_instruction_loop} from "core/instruction_loop";
 import {create_add_creature_to_game} from "core/use_cases/add_creature_to_game";
 import {create_start_battle} from "core/use_cases/start_battle";
@@ -40,7 +42,8 @@ export const run_power_test = ({power_name, power, test}: {
         const creatures = setup_creatures({context, test, power})
         execute_steps({context, creatures, steps: test.steps})
         run_assertions({context, creatures, assertions: test.assertions})
-        run_assertion({context, creatures, assertion: {assert: "options_include", options: ["End turn"]}})
+        if (test.expect_end_turn_option !== false)
+            run_assertion({context, creatures, assertion: {assert: "options_include", options: ["End turn"]}})
     } catch (error) {
         if (error instanceof AssertionError)
             throw new AssertionError(`Power '${power_name}' test '${test.name}': ${error.message}`)
@@ -101,6 +104,8 @@ const setup_creatures = ({
     return result
 }
 
+const MELEE_BASIC_ATTACK_POWER = transform_power_ir_into_vm_representation(melee_basic_attack_ir)
+
 const create_creature_data_from_ir = ({
                                           creature_ir,
                                           power,
@@ -109,7 +114,7 @@ const create_creature_data_from_ir = ({
     power: Power,
 }): CreatureData => ({
     name: creature_ir.name,
-    template: null,
+    template: creature_ir.template ?? null,
     position: creature_ir.position,
     size: creature_ir.size ?? "medium",
     image: "",
@@ -124,7 +129,10 @@ const create_creature_data_from_ir = ({
     ) as CreatureData["attributes"],
     trained_skills: [],
     skills: {},
-    powers: creature_ir.role === "owner" ? [power] : [],
+    powers: [
+        ...(creature_ir.role === "owner" ? [power] : []),
+        ...(creature_ir.include_basic_attacks ? [MELEE_BASIC_ATTACK_POWER] : []),
+    ],
     archetypes: [],
     constant_rules: [],
     modifiers: [],

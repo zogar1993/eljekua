@@ -69,6 +69,8 @@ export type IRPowerTestCreature = {
     speed?: number
     hp_current?: number
     hp_max?: number
+    template?: string | null
+    include_basic_attacks?: boolean
 }
 
 export type IRPowerTestStep =
@@ -100,6 +102,7 @@ export type IRPowerTest = {
     creatures: Array<IRPowerTestCreature>
     steps: Array<IRPowerTestStep>
     assertions: Array<IRPowerTestAssertion>
+    expect_end_turn_option?: boolean
 }
 
 type Targeting =
