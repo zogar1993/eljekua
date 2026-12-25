@@ -1,5 +1,5 @@
 import {SKILLS} from "core/character_sheet/skills";
-import type {IRCreatureRuleGainResistance, IRPower} from "core/types";
+import type {IRCreatureRuleGainAttackBonus, IRCreatureRuleGainResistance, IRPower} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {RACES} from "data/races/race_codes";
 import type {Race} from "data/races/Race";
@@ -8,6 +8,12 @@ const tiefling_fire_resistance: IRCreatureRuleGainResistance = {
     type: "gain_resistance",
     value: "$add(5, $half_level(status_bearer))",
     against_damage_types: ["fire"],
+}
+
+const tiefling_bloodhunt: IRCreatureRuleGainAttackBonus = {
+    type: "gain_attack_bonus",
+    value: 1,
+    conditions: ["$is_bloodied(defender)"],
 }
 
 const infernal_wrath: IRPower = {
@@ -64,5 +70,5 @@ export const tiefling: Race = {
         },
     ],
     powers: [infernal_wrath],
-    constant_rules: [tiefling_fire_resistance],
+    constant_rules: [tiefling_fire_resistance, tiefling_bloodhunt],
 }

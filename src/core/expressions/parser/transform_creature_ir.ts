@@ -26,6 +26,14 @@ export const transform_ir_creature_rule = (rule: IRCreatureRule): CreatureRule =
             variables: {},
         }
     }
+    if (rule.type === "gain_attack_bonus") {
+        return {
+            type: "gain_attack_bonus",
+            value: {type: "number_resolved", value: rule.value, description: "gain attack bonus"},
+            conditions: (rule.conditions ?? []).map(condition => to_ast(condition)),
+            variables: {},
+        }
+    }
     return assert_unreachable(`could not transform ir creature rule '${JSON.stringify(rule)}'`)
 }
 

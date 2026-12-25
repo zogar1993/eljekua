@@ -309,8 +309,15 @@ export type IRCreatureRuleGainResistance = {
     against_damage_types: Array<string> | null
 }
 
+export type IRCreatureRuleGainAttackBonus = {
+    type: "gain_attack_bonus"
+    value: number
+    conditions?: Array<string>
+}
+
 export type IRCreatureRule =
     IRCreatureRuleGainResistance |
+    IRCreatureRuleGainAttackBonus |
     IRCreatureRuleRestrictTargeting
 
 export type IRModifierAttackRoll = {
