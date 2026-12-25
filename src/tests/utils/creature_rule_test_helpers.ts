@@ -3,10 +3,11 @@ import type {
     CreatureRuleGainResistance,
     CreatureRuleGainVulnerability,
 } from "core/battlegrid/creatures/creature_rule";
+import {to_ast} from "core/expressions/parser/to_ast";
 
 export const create_gain_resistance_rule = (value: number, ...against_damage_types: Array<string>): CreatureRuleGainResistance => ({
     type: "gain_resistance",
-    value: {type: "number_resolved", value, description: "gain resistance"},
+    value: to_ast(value),
     conditions: [],
     variables: {},
     against_damage_types: against_damage_types.length > 0 ? against_damage_types : null,
@@ -14,7 +15,7 @@ export const create_gain_resistance_rule = (value: number, ...against_damage_typ
 
 export const create_gain_vulnerability_rule = (value: number, ...against_damage_types: Array<string>): CreatureRuleGainVulnerability => ({
     type: "gain_vulnerability",
-    value: {type: "number_resolved", value, description: "gain vulnerability"},
+    value: to_ast(value),
     conditions: [],
     variables: {},
     against_damage_types: against_damage_types.length > 0 ? against_damage_types : null,

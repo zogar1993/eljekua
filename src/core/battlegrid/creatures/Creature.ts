@@ -11,6 +11,7 @@ import {power as shift} from "data/basic_powers/shift";
 import {power as melee_basic_attack} from "data/basic_powers/melee_basic_attack";
 import {power as bull_rush} from "data/basic_powers/bull_rush";
 import {power as opportunity_attack} from "data/basic_powers/opportunity_attack";
+import {resolve_playable_race_constant_rules} from "data/races/resolve_playable_race_constant_rules";
 
 const BASIC_MOVEMENT_ACTIONS = transform_ir_powers([walk, shift])
 const BASIC_ATTACK_ACTIONS = transform_ir_powers([melee_basic_attack, bull_rush, opportunity_attack])
@@ -31,10 +32,13 @@ export const create_creature = ({id, data}: { id: number, data: CreatureData }) 
         : [...BASIC_MOVEMENT_ACTIONS]
     const {constant_rules, modifiers, powers, ...creature_data} = data
     const d = {...creature_data, powers: [...basic_powers, ...powers]}
+    const playable_race_constant_rules = data.playable_race !== null
+        ? resolve_playable_race_constant_rules(data.playable_race)
+        : []
     return {
         id,
         data: d,
-        constant_rules: [...constant_rules],
+        constant_rules: [...playable_race_constant_rules, ...constant_rules],
         modifiers: [...modifiers],
         statuses: new StatusCollection(),
         available_actions: [] as Array<ActionType>,

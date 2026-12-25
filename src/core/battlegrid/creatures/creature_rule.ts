@@ -30,13 +30,13 @@ export type CreatureRuleGrantCombatAdvantage = CreatureRuleScope & {
 
 export type CreatureRuleGainResistance = CreatureRuleScope & {
     type: "gain_resistance"
-    value: ExprNumberResolved
+    value: AstNode
     against_damage_types: Array<string> | null
 }
 
 export type CreatureRuleGainVulnerability = CreatureRuleScope & {
     type: "gain_vulnerability"
-    value: ExprNumberResolved
+    value: AstNode
     against_damage_types: Array<string> | null
 }
 

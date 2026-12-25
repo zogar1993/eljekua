@@ -85,10 +85,11 @@ const interpret_creature_rule = ({instruction, game_queries, variables}: {
         case "slowed":
         case "on_hit":
         case "on_attack":
-            return {...status, ...scope}
-        case "gain_attack_bonus":
+            //TODO sus, gain resistance and gain vulnerability are working differently here
         case "gain_resistance":
         case "gain_vulnerability":
+            return {...status, ...scope}
+        case "gain_attack_bonus":
         case "apply_defense_modifier":
             return {
                 ...status,

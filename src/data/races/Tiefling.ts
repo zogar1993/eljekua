@@ -1,7 +1,42 @@
 import {SKILLS} from "core/character_sheet/skills";
-import {power as infernal_wrath} from "data/races/infernal_wrath";
+import type {IRCreatureRuleGainResistance, IRPower} from "core/types";
+import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {RACES} from "data/races/race_codes";
 import type {Race} from "data/races/Race";
+
+const tiefling_fire_resistance: IRCreatureRuleGainResistance = {
+    type: "gain_resistance",
+    value: "$add(5, $half_level(status_bearer))",
+    against_damage_types: ["fire"],
+}
+
+const infernal_wrath: IRPower = {
+    name: "Infernal Wrath",
+    description: "You call upon the hellfire burning in your soul to punish your enemy.",
+    type: {
+        action: "free",
+        cooldown: "encounter",
+        attack: false,
+    },
+    targeting: {
+        targeting_type: "custom",
+        targets: "trigger_activator",
+        target_type: "enemy",
+    },
+    damage: {
+        lvl_1: '$add({1d6}, $max($attr_mod(owner, "int"), $attr_mod(owner, "cha")))',
+        lvl_11: '$add({2d6}, $max($attr_mod(owner, "int"), $attr_mod(owner, "cha")))',
+        lvl_21: '$add({3d6}, $max($attr_mod(owner, "int"), $attr_mod(owner, "cha")))',
+    },
+    effect: [
+        {
+            type: INSTRUCTION_TYPE.APPLY_DAMAGE,
+            value: "primary_damage",
+            target_label: "primary_target",
+            damage_types: ["fire"],
+        },
+    ],
+}
 
 export const tiefling: Race = {
     code: RACES.TIEFLING,
@@ -24,14 +59,10 @@ export const tiefling: Race = {
             description: "You gain a +1 racial bonus to attack rolls against bloodied enemies.",
         },
         {
-            name: "Fire Resistance",
-            description: "You have fire resistance equal to 5 + one-half your level.",
-        },
-        {
             name: "Infernal Wrath",
             description: "You have the infernal wrath power.",
         },
     ],
     powers: [infernal_wrath],
-    constant_rules: [],
+    constant_rules: [tiefling_fire_resistance],
 }
