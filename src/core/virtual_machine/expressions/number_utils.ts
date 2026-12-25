@@ -87,7 +87,7 @@ export const is_number = (value: Expr): value is ExprNumber =>
 export const resolve_number = (number: ExprNumber): ExprNumberResolved => {
     if (is_number_resolved(number)) return number
     if (number.params === undefined)
-        return roll_d(number.max) //TODO P4 this is to be enhanced when randomness apart from dice is added
+        return roll_d(number.max)
     const resolved_parts = number.params.map(part => is_number(part) ? resolve_number(part) : part)
     const is_product = number.description === "*"
     return {
