@@ -10,13 +10,11 @@ export const is_creature_targetable = ({creature, attacker, game_queries, game_s
     game_queries: GameQueries
     game_state: GameState
 }): boolean => {
-    for (const rule of creature.constant_rules) {
-        if (rule.type !== "restrict_targeting")
-            continue
-        if (are_creatures_allied(attacker, creature))
-            continue
+    if (are_creatures_allied(attacker, creature))
+        return true
 
-        const {vm_state} = game_state
+    const {vm_state} = game_state
+    for (const {rule} of creature.statuses.get("restrict_targeting")) {
         const targets = game_state.creatures.get_all()
             .filter(target => !are_creatures_allied(attacker, target))
 

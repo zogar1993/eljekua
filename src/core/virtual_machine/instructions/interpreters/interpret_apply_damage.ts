@@ -188,14 +188,6 @@ const get_creature_resistances = ({
 }) => {
     const type_resistances: Array<ExprNumberResolved> = []
 
-    //todo constant rules and statuses could be merged, as status with permanent duration
-    for (const rule of defender.constant_rules) {
-        if (rule.type === "gain_resistance" && effect_applies_to_damage_type(rule, damage_type)) {
-            vm_state.set_variables(rule.variables)
-            type_resistances.push(cast_number_resolved_expr(game_queries.evaluate(rule.value)))
-        }
-    }
-
     for (const {rule} of defender.statuses.get("gain_resistance"))
         if (evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})
             && effect_applies_to_damage_type(rule, damage_type)) {
@@ -220,13 +212,6 @@ const get_creature_vulnerabilities = ({
     vm_state: VMState
 }) => {
     const type_vulnerabilities: Array<ExprNumberResolved> = []
-
-    for (const rule of defender.constant_rules) {
-        if (rule.type === "gain_vulnerability" && effect_applies_to_damage_type(rule, damage_type)) {
-            vm_state.set_variables(rule.variables)
-            type_vulnerabilities.push(cast_number_resolved_expr(game_queries.evaluate(rule.value)))
-        }
-    }
 
     for (const {rule} of defender.statuses.get("gain_vulnerability"))
         if (evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})

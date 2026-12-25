@@ -35,12 +35,14 @@ export const create_creature = ({id, data}: { id: number, data: CreatureData }) 
     const playable_race_constant_rules = data.playable_race !== null
         ? resolve_playable_race_constant_rules(data.playable_race)
         : []
+    const statuses = new StatusCollection()
+    for (const rule of [...playable_race_constant_rules, ...constant_rules])
+        statuses.add({rule, durations: []})
     return {
         id,
         data: d,
-        constant_rules: [...playable_race_constant_rules, ...constant_rules],
         modifiers: [...modifiers],
-        statuses: new StatusCollection(),
+        statuses,
         available_actions: [] as Array<ActionType>,
         temporary_hit_points: 0,
     }
