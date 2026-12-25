@@ -1,8 +1,37 @@
 import {SKILLS} from "core/character_sheet/skills";
+import type {Position} from "core/battlegrid/Position";
 import type {IRCreatureRuleGainAttackBonus, IRCreatureRuleGainResistance, IRPower} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
+import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
+import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {RACES} from "data/races/race_codes";
 import type {Race} from "data/races/Race";
+
+const TIEFLING_POSITION = {x: 0, y: 0, footprint: 1} as const
+const ENEMY_ALPHA_POSITION = {x: 1, y: 0, footprint: 1} as const
+const ENEMY_BRAVO_POSITION = {x: 0, y: 1, footprint: 1} as const
+
+const tiefling_owner = {
+    name: "tiefling",
+    role: "owner" as const,
+    position: TIEFLING_POSITION,
+    team: 1,
+    hp_max: 20,
+    hp_current: 10,
+} as const
+
+const enemy_with_basic_attack = (name: string, position: Position) => ({
+    name,
+    position,
+    team: 2,
+    include_basic_attacks: true,
+})
+
+const enemy_attacks_tiefling = (attacker: string) => [
+    {step: "select_option" as const, creature: attacker, option: "Melee Basic Attack"},
+    {step: "select_target" as const, creature: attacker, target: "tiefling"},
+    {step: "select_hit" as const, creature: attacker, target: "tiefling", hit_status: HIT_STATUS.HIT},
+]
 
 const tiefling_fire_resistance: IRCreatureRuleGainResistance = {
     type: "gain_resistance",
@@ -16,7 +45,7 @@ const tiefling_bloodhunt: IRCreatureRuleGainAttackBonus = {
     conditions: ["$is_bloodied(defender)"],
 }
 
-const infernal_wrath: IRPower = {
+export const infernal_wrath: IRPower = {
     name: "Infernal Wrath",
     description: "You call upon the hellfire burning in your soul to punish your enemy.",
     type: {
@@ -40,6 +69,48 @@ const infernal_wrath: IRPower = {
             value: "primary_damage",
             target_label: "primary_target",
             damage_types: ["fire"],
+        },
+    ],
+    tests: [
+        {
+            name: "enemy attacks, infernal wrath is activated, other enemy attacks, the encounter trigger is already spent it does not trigger again",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [
+                tiefling_owner,
+                enemy_with_basic_attack("enemy_alpha", ENEMY_ALPHA_POSITION),
+                enemy_with_basic_attack("enemy_bravo", ENEMY_BRAVO_POSITION),
+            ],
+            steps: [
+                {step: "start_battle"},
+                {step: "set_turn", creature: "enemy_alpha"},
+                ...enemy_attacks_tiefling("enemy_alpha"),
+                {step: "select_option", creature: "tiefling", option: "Infernal Wrath"},
+                {step: "set_turn", creature: "enemy_bravo"},
+                ...enemy_attacks_tiefling("enemy_bravo"),
+            ],
+            assertions: [
+                {assert: "options_exclude", options: ["Infernal Wrath"]},
+            ],
+        },
+        {
+            name: "enemy attacks, infernal wrath is ignored, other enemy attacks, infernal wrath triggers again since it was not spent on the first attack",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [
+                tiefling_owner,
+                enemy_with_basic_attack("enemy_alpha", ENEMY_ALPHA_POSITION),
+                enemy_with_basic_attack("enemy_bravo", ENEMY_BRAVO_POSITION),
+            ],
+            steps: [
+                {step: "start_battle"},
+                {step: "set_turn", creature: "enemy_alpha"},
+                ...enemy_attacks_tiefling("enemy_alpha"),
+                {step: "select_option", creature: "tiefling", option: "Ignore"},
+                {step: "set_turn", creature: "enemy_bravo"},
+                ...enemy_attacks_tiefling("enemy_bravo"),
+            ],
+            assertions: [
+                {assert: "can_select_option", option: "Infernal Wrath"},
+            ],
         },
     ],
 }
