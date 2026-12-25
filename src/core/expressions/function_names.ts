@@ -25,6 +25,7 @@ export const FUNCTION_NAME = {
     ATTACK_ROLL_RESOLUTION_MODE_IS: "attack_roll_resolution_mode_is",
     ADJACENT_CREATURES: "adjacent_creatures",
     IS_RACE: "is_race",
+    IS_BLOODIED: "is_bloodied",
     COUNT: "count",
     GET_BY_INDEX: "get_by_index",
     FILTER_CREATURES: "filter_creatures",

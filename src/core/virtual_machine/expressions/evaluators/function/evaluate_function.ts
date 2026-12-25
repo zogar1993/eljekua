@@ -69,6 +69,9 @@ import {
 import {
     evaluate_function_is_race
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_is_race";
+import {
+    evaluate_function_is_bloodied
+} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_is_bloodied";
 import {evaluate_function_count} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_count";
 import {
     evaluate_function_get_by_index
@@ -182,6 +185,8 @@ export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstP
             return evaluate_function_adjacent_creatures({node, game_state, game_queries})
         case FUNCTION_NAME.IS_RACE:
             return evaluate_function_is_race({node, game_state, game_queries})
+        case FUNCTION_NAME.IS_BLOODIED:
+            return evaluate_function_is_bloodied({node, game_state, game_queries})
         case FUNCTION_NAME.COUNT:
             return evaluate_function_count({node, game_state, game_queries})
         case FUNCTION_NAME.GET_BY_INDEX:
