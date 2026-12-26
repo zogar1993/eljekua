@@ -51,7 +51,6 @@ export type CreatureRuleGainDamageRollBonus = CreatureRuleScope & {
     consume_on_trigger: boolean
 }
 
-//TODO may split this back into gain resistance and gain vulnerability
 export type CreatureRuleApplyDefenseModifier = CreatureRuleScope & {
     type: "apply_defense_modifier"
     value: ExprNumberResolved
