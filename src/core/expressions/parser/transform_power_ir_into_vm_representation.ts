@@ -573,7 +573,7 @@ const rename_apply_status_effect_ast_keywords = (
         case "gain_damage_roll_bonus":
         case "apply_defense_modifier":
             return {...status, value: rename_ast_keywords(status.value, rename)}
-        case "on_hit":
+        case "on_being_hit":
         case "on_attack":
             return {
                 ...status,
@@ -618,9 +618,9 @@ const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): 
                 defenses: status.defenses,
                 value: to_ast(status.value),
             }
-        case "on_hit":
+        case "on_being_hit":
             return {
-                type: "on_hit",
+                type: "on_being_hit",
                 consume_on_trigger: status.consume_on_trigger ?? false,
                 instructions: transform_status_trigger_instructions(status.instructions),
             }
@@ -679,8 +679,8 @@ const transform_attack_roll_consequences = ({
         ...create_if_block({
             condition: to_ast(`$is_greater_or_equal($get_by_index(${hit_status_values}, ${index_label}), ${HIT_STATUS.HIT})`),
             instructions_if_true: [
-                //TODO move this trigger on hit after the hit and miss happened
-                {type: INSTRUCTION_TYPE.TRIGGER_ON_HIT, defender_label},
+                //TODO move this trigger on being hit after the hit and miss happened
+                {type: INSTRUCTION_TYPE.TRIGGER_ON_BEING_HIT, defender_label},
                 ...hit,
             ],
             instructions_if_false: [

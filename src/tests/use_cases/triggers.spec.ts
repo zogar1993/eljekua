@@ -92,7 +92,7 @@ describe("trigger transform validation", () => {
 
         expect(loop_index).toBeGreaterThanOrEqual(0)
         expect(trigger_index).toBeGreaterThan(loop_index)
-        expect(attack.instructions.some(instruction => instruction.type === INSTRUCTION_TYPE.TRIGGER_ON_HIT)).toBe(true)
+        expect(attack.instructions.some(instruction => instruction.type === INSTRUCTION_TYPE.TRIGGER_ON_BEING_HIT)).toBe(true)
         expect(attack.instructions[trigger_index]).toEqual({
             type: INSTRUCTION_TYPE.TRIGGER_INTERVENTION,
             activator_label: "owner",

@@ -17,7 +17,7 @@ export const evaluate_creature_rule_conditions = ({
     vm_state: VMState
 }): boolean => {
 
-    //TODO This attacker can possibly be moved up. check callers if they really need this
+    //TODO P0 This attacker can possibly be moved up. check callers if they really need this
     vm_state.set_variables(rule.variables)
     vm_state.set_variable(SYSTEM_KEYWORD.ATTACKER, {type: "creatures", value: [attacker]})
     return rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))

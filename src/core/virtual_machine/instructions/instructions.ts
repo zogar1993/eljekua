@@ -14,8 +14,9 @@ export const INSTRUCTION_TYPE = {
     ASSESS_ATTACK_HIT_STATUS: "assess_attack_hit_status",
     SELECT_ATTACK_HIT_STATUS: "select_attack_hit_status",
     RAISE_ATTACK_MISS: "raise_attack_miss",
+    //TODO check if we can model triggers better, particularly those that are ad hoc, not the immediate or interrupts
     TRIGGER_ON_ATTACK_CONSEQUENCE: "trigger_on_attack_consequence",
-    TRIGGER_ON_HIT: "trigger_on_hit",
+    TRIGGER_ON_BEING_HIT: "trigger_on_being_hit",
     TRIGGER_INTERVENTION: "trigger_intervention",
     WALK_STEP: "walk_step",
     APPLY_DAMAGE: "apply_damage",
@@ -78,8 +79,8 @@ export type InstructionTriggerOnAttackConsequence = {
     type: typeof INSTRUCTION_TYPE.TRIGGER_ON_ATTACK_CONSEQUENCE
 }
 
-export type InstructionTriggerOnHit = {
-    type: typeof INSTRUCTION_TYPE.TRIGGER_ON_HIT
+export type InstructionTriggerOnBeingHit = {
+    type: typeof INSTRUCTION_TYPE.TRIGGER_ON_BEING_HIT
     defender_label: string
 }
 
@@ -216,7 +217,7 @@ export type InstructionApplyStatusEffect = {
     value: AstNode
     defenses: Array<DefenseCode>
 } | {
-    type: "on_hit"
+    type: "on_being_hit"
     consume_on_trigger: boolean
     instructions: Array<Instruction>
 } | {
@@ -270,7 +271,7 @@ export type Instruction =
     InstructionSelectAttackHitStatus |
     InstructionRaiseAttackMiss |
     InstructionTriggerOnAttackConsequence |
-    InstructionTriggerOnHit |
+    InstructionTriggerOnBeingHit |
     InstructionTriggerIntervention
 
 

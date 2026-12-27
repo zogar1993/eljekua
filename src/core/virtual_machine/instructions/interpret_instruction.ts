@@ -49,8 +49,8 @@ import {
     interpret_trigger_on_attack
 } from "core/virtual_machine/instructions/interpreters/interpret_trigger_on_attack";
 import {
-    interpret_trigger_on_hit
-} from "core/virtual_machine/instructions/interpreters/interpret_trigger_on_hit";
+    interpret_trigger_on_being_hit
+} from "core/virtual_machine/instructions/interpreters/interpret_trigger_on_being_hit";
 import {
     interpret_trigger_intervention
 } from "core/virtual_machine/instructions/interpreters/interpret_trigger_intervention";
@@ -73,8 +73,8 @@ export const interpret_instruction = (props: InterpretInstructionProps<Instructi
             return interpret_raise_attack_miss({...props, instruction})
         case INSTRUCTION_TYPE.TRIGGER_ON_ATTACK_CONSEQUENCE:
             return interpret_trigger_on_attack({...props, instruction})
-        case INSTRUCTION_TYPE.TRIGGER_ON_HIT:
-            return interpret_trigger_on_hit({...props, instruction})
+        case INSTRUCTION_TYPE.TRIGGER_ON_BEING_HIT:
+            return interpret_trigger_on_being_hit({...props, instruction})
         case INSTRUCTION_TYPE.TRIGGER_INTERVENTION:
             return interpret_trigger_intervention({...props, instruction})
         case INSTRUCTION_TYPE.APPLY_DAMAGE:

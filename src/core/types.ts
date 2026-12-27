@@ -197,7 +197,7 @@ export type IRApplyStatusEffect = {
     value: number | string
     defenses: Array<DefenseCode>
 } | {
-    type: "on_hit"
+    type: "on_being_hit"
     consume_on_trigger?: boolean
     instructions: Array<IRInstruction>
 } | {

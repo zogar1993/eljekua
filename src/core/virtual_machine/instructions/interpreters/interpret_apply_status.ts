@@ -83,7 +83,7 @@ const interpret_creature_rule = ({instruction, game_queries, variables}: {
     switch (status.type) {
         case "grant_combat_advantage":
         case "slowed":
-        case "on_hit":
+        case "on_being_hit":
         case "on_attack":
             //TODO sus, gain resistance and gain vulnerability are working differently here
         case "gain_resistance":
