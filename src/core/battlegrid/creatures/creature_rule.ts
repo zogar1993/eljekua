@@ -15,8 +15,7 @@ export type CreatureRule =
     CreatureRuleGainAttackBonus |
     CreatureRuleGainDamageRollBonus |
     CreatureRuleApplyDefenseModifier |
-    CreatureRuleOnBeingHit |
-    CreatureRuleOnAttack |
+    CreatureRuleTriggerInstructions |
     CreatureRuleSlowed |
     CreatureRuleRestrictTargeting
 
@@ -57,14 +56,16 @@ export type CreatureRuleApplyDefenseModifier = CreatureRuleScope & {
     defenses: Array<DefenseCode>
 }
 
-export type CreatureRuleOnBeingHit = CreatureRuleScope & {
-    type: "on_being_hit"
-    consume_on_trigger: boolean
-    instructions: Array<Instruction>
-}
+export const CREATURE_RULE_TRIGGER = {
+    ON_BEING_HIT: "on_being_hit",
+    ON_ATTACK: "on_attack",
+} as const
 
-export type CreatureRuleOnAttack = CreatureRuleScope & {
-    type: "on_attack"
+export type CreatureRuleTrigger = typeof CREATURE_RULE_TRIGGER[keyof typeof CREATURE_RULE_TRIGGER]
+
+export type CreatureRuleTriggerInstructions = CreatureRuleScope & {
+    type: "trigger_instructions"
+    trigger: CreatureRuleTrigger
     consume_on_trigger: boolean
     instructions: Array<Instruction>
 }

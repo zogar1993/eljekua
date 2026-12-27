@@ -3,7 +3,7 @@ import type {InterpretInstructionProps} from "core/virtual_machine/instructions/
 import type {InstructionTriggerOnAttackConsequence} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {evaluate_creature_rule_conditions} from "core/battlegrid/creatures/evaluate_creature_rule_conditions";
-import type {CreatureRuleOnAttack} from "core/battlegrid/creatures/creature_rule";
+import {CREATURE_RULE_TRIGGER, type CreatureRuleTriggerInstructions} from "core/battlegrid/creatures/creature_rule";
 import type {Expr} from "core/virtual_machine/expressions/types";
 
 export const interpret_trigger_on_attack = ({
@@ -19,7 +19,8 @@ export const interpret_trigger_on_attack = ({
 
     const on_attack_triggers: Array<OnAttackTrigger> = []
 
-    for (const status of attacker.statuses.get("on_attack")) {
+    for (const status of attacker.statuses.get("trigger_instructions")) {
+        if (status.rule.trigger !== CREATURE_RULE_TRIGGER.ON_ATTACK) continue
         const rule = status.rule
         if (!evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})) continue
 
@@ -40,5 +41,5 @@ export const interpret_trigger_on_attack = ({
 
 type OnAttackTrigger = {
     variables: Record<string, Expr>
-    instructions: CreatureRuleOnAttack["instructions"]
+    instructions: CreatureRuleTriggerInstructions["instructions"]
 }

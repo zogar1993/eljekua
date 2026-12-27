@@ -1,4 +1,5 @@
 import type {DefenseCode} from "core/character_sheet/get_creature_defense";
+import type {CreatureRuleTrigger} from "core/battlegrid/creatures/creature_rule";
 import type {StatusRuleType} from "core/battlegrid/creatures/StatusCollection";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import {MODIFIER_TYPE} from "core/battlegrid/creatures/Modifier";
@@ -82,7 +83,7 @@ export type IRPowerTestAssertion =
     | { assert: "hp_at_least", creature: string, hp_current: number }
     | { assert: "defense_against", defender: string, attacker: string, defense: DefenseCode, value: number }
     | { assert: "has_combat_advantage", attacker: string, defender: string, value: boolean }
-    | { assert: "status_count", creature: string, rule_type: StatusRuleType, count: number }
+    | { assert: "status_count", creature: string, rule_type: StatusRuleType, count: number, trigger?: CreatureRuleTrigger }
     | { assert: "options_include", options: Array<string> }
     | { assert: "options_exclude", options: Array<string> }
     | { assert: "interaction", type: InteractionType }
@@ -197,11 +198,8 @@ export type IRApplyStatusEffect = {
     value: number | string
     defenses: Array<DefenseCode>
 } | {
-    type: "on_being_hit"
-    consume_on_trigger?: boolean
-    instructions: Array<IRInstruction>
-} | {
-    type: "on_attack"
+    type: "trigger_instructions"
+    trigger: CreatureRuleTrigger
     consume_on_trigger?: boolean
     instructions: Array<IRInstruction>
 } | {

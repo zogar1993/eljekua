@@ -6,8 +6,7 @@ import type {
     CreatureRuleGainResistance,
     CreatureRuleGainVulnerability,
     CreatureRuleGrantCombatAdvantage,
-    CreatureRuleOnBeingHit,
-    CreatureRuleOnAttack,
+    CreatureRuleTriggerInstructions,
     CreatureRuleRestrictTargeting,
     CreatureRuleSlowed,
 } from "core/battlegrid/creatures/creature_rule";
@@ -23,8 +22,7 @@ type StatusByRuleType = {
     gain_attack_bonus: CreatureRuleGainAttackBonus
     gain_damage_roll_bonus: CreatureRuleGainDamageRollBonus
     apply_defense_modifier: CreatureRuleApplyDefenseModifier
-    on_being_hit: CreatureRuleOnBeingHit
-    on_attack: CreatureRuleOnAttack
+    trigger_instructions: CreatureRuleTriggerInstructions
     slowed: CreatureRuleSlowed
     restrict_targeting: CreatureRuleRestrictTargeting
 }

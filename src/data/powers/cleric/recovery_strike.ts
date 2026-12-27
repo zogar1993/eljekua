@@ -59,7 +59,8 @@ export const power: IRPower = {
                     "$is_ally(attacker, status_author)",
                 ],
                 status: {
-                    type: "on_being_hit",
+                    type: "trigger_instructions",
+                    trigger: "on_being_hit",
                     consume_on_trigger: true,
                     instructions: [
                         {
@@ -109,7 +110,7 @@ export const power: IRPower = {
                 {step: "select_option", creature: "ally", option: "End turn"},
             ],
             assertions: [
-                {assert: "status_count", creature: "enemy", rule_type: "on_being_hit", count: 0},
+                {assert: "status_count", creature: "enemy", rule_type: "trigger_instructions", trigger: "on_being_hit", count: 0},
             ],
         },
         {
@@ -133,7 +134,7 @@ export const power: IRPower = {
             ],
             assertions: [
                 {assert: "hp", creature: "cleric", hp_current: 10},
-                {assert: "status_count", creature: "enemy", rule_type: "on_being_hit", count: 1},
+                {assert: "status_count", creature: "enemy", rule_type: "trigger_instructions", trigger: "on_being_hit", count: 1},
                 {assert: "can_select_option", option: "End turn"},
             ],
         },

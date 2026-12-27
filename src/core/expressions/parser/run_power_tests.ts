@@ -23,6 +23,7 @@ import {ATTRIBUTES} from "core/character_sheet/attributes";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {get_creature_defense_for_attack} from "core/character_sheet/get_creature_defense";
 import {has_combat_advantage} from "core/battlegrid/queries/has_combat_advantage";
+import type {CreatureRuleTrigger} from "core/battlegrid/creatures/creature_rule";
 import type {StatusRuleType} from "core/battlegrid/creatures/StatusCollection";
 import {
     assert,
@@ -288,7 +289,7 @@ const run_assertion = ({
         }
         case "status_count": {
             const creature = get_creature(assertion.creature)
-            assert_are_equal(count_creature_statuses(creature, assertion.rule_type), assertion.count)
+            assert_are_equal(count_creature_statuses(creature, assertion.rule_type, assertion.trigger), assertion.count)
             break
         }
         case "options_include": {
@@ -335,10 +336,17 @@ const assert_position_equal = (actual: Position, expected: Position) => {
 
 const position_label = (position: Position) => `(${position.x}, ${position.y})`
 
-const count_creature_statuses = (creature: Creature, rule_type: StatusRuleType): number => {
+const count_creature_statuses = (
+    creature: Creature,
+    rule_type: StatusRuleType,
+    trigger?: CreatureRuleTrigger,
+): number => {
     let count = 0
-    for (const status of creature.statuses)
-        if (status.rule.type === rule_type)
-            count++
+    for (const status of creature.statuses) {
+        if (status.rule.type !== rule_type) continue
+        if (trigger !== undefined && status.rule.type === "trigger_instructions" && status.rule.trigger !== trigger)
+            continue
+        count++
+    }
     return count
 }

@@ -69,7 +69,8 @@ export const power: IRPower = {
                 '$is_greater($count($filter_creatures(targets, $is_ally(filter_creature, status_author))), 0)',
             ],
             status: {
-                type: "on_attack",
+                type: "trigger_instructions",
+                trigger: "on_attack",
                 consume_on_trigger: true,
                 instructions: [
                     {

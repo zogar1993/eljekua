@@ -573,8 +573,7 @@ const rename_apply_status_effect_ast_keywords = (
         case "gain_damage_roll_bonus":
         case "apply_defense_modifier":
             return {...status, value: rename_ast_keywords(status.value, rename)}
-        case "on_being_hit":
-        case "on_attack":
+        case "trigger_instructions":
             return {
                 ...status,
                 instructions: rename_instructions_ast_keywords(status.instructions, rename),
@@ -618,15 +617,10 @@ const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): 
                 defenses: status.defenses,
                 value: to_ast(status.value),
             }
-        case "on_being_hit":
+        case "trigger_instructions":
             return {
-                type: "on_being_hit",
-                consume_on_trigger: status.consume_on_trigger ?? false,
-                instructions: transform_status_trigger_instructions(status.instructions),
-            }
-        case "on_attack":
-            return {
-                type: "on_attack",
+                type: "trigger_instructions",
+                trigger: status.trigger,
                 consume_on_trigger: status.consume_on_trigger ?? false,
                 instructions: transform_status_trigger_instructions(status.instructions),
             }

@@ -4,6 +4,7 @@ import type {
     TriggerInterception,
     TriggerTiming,
 } from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import type {CreatureRuleTrigger} from "core/battlegrid/creatures/creature_rule";
 import type {DefenseCode} from "core/character_sheet/get_creature_defense";
 import type {StatusDurationValue} from "core/types";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
@@ -217,11 +218,8 @@ export type InstructionApplyStatusEffect = {
     value: AstNode
     defenses: Array<DefenseCode>
 } | {
-    type: "on_being_hit"
-    consume_on_trigger: boolean
-    instructions: Array<Instruction>
-} | {
-    type: "on_attack"
+    type: "trigger_instructions"
+    trigger: CreatureRuleTrigger
     consume_on_trigger: boolean
     instructions: Array<Instruction>
 } | {

@@ -2,7 +2,7 @@ import {cast_boolean, cast_creature, GameQueries} from "core/game_state/GameQuer
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionTriggerOnBeingHit} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
-import type {CreatureRuleOnBeingHit} from "core/battlegrid/creatures/creature_rule";
+import {CREATURE_RULE_TRIGGER, type CreatureRuleTriggerInstructions} from "core/battlegrid/creatures/creature_rule";
 import type {Expr} from "core/virtual_machine/expressions/types";
 import {Creature} from "core/battlegrid/creatures/Creature";
 import {VMState} from "core/virtual_machine/VMState";
@@ -35,7 +35,8 @@ const interpret_trigger = ({creature, variables, vm_state, game_queries}: {
     const on_being_hit_triggers: Array<OnBeingHitTrigger> = []
 
     //TODO statuses that run triggers are not the same to the rest, we could group the trigger ones
-    for (const status of creature.statuses.get("on_being_hit")) {
+    for (const status of creature.statuses.get("trigger_instructions")) {
+        if (status.rule.trigger !== CREATURE_RULE_TRIGGER.ON_BEING_HIT) continue
         const rule = status.rule
 
         vm_state.set_variables(rule.variables)
@@ -56,5 +57,5 @@ const interpret_trigger = ({creature, variables, vm_state, game_queries}: {
 
 type OnBeingHitTrigger = {
     variables: Record<string, Expr>
-    instructions: CreatureRuleOnBeingHit["instructions"]
+    instructions: CreatureRuleTriggerInstructions["instructions"]
 }
