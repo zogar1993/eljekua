@@ -17,6 +17,7 @@ export const interpret_trigger_on_being_hit = ({
 
     const on_being_hit_triggers: Array<OnBeingHitTrigger> = []
 
+    //TODO statuses that run triggers are not the same to the rest, we could group the trigger ones
     for (const status of defender.statuses.get("on_being_hit")) {
         const rule = status.rule
         if (!evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})) continue
