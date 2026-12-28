@@ -15,15 +15,13 @@ export const parse_function = (scanner: Scanner): AstNodeFunction => {
 
     const parameters = []
     const MAX_PARAMS_ALLOWED = 8
-    let current_params = 0
-    while (true) {
-        assert(current_params < MAX_PARAMS_ALLOWED, () => `maximum number of parameters exceeded`)
-        current_params++
-        const param = parse_any(scanner)
-        parameters.push(param)
+    while (parameters.length < MAX_PARAMS_ALLOWED) {
+        if (scanner.peek() === ")") break
+        parameters.push(parse_any(scanner))
         if (scanner.peek() === ")") break
         scanner.consume(",")
     }
+    assert(parameters.length < MAX_PARAMS_ALLOWED, () => `maximum number of parameters exceeded`)
 
     scanner.consume(")")
 
