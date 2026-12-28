@@ -9,6 +9,7 @@ import type {
     CreatureRuleTriggerInstructions,
     CreatureRuleRestrictTargeting,
     CreatureRuleSlowed,
+    CreatureRuleMarked,
 } from "core/battlegrid/creatures/creature_rule";
 import type {Status} from "core/battlegrid/creatures/Creature";
 import {remove_from_array_at_index} from "stdlib/array";
@@ -24,6 +25,7 @@ type StatusByRuleType = {
     apply_defense_modifier: CreatureRuleApplyDefenseModifier
     trigger_instructions: CreatureRuleTriggerInstructions
     slowed: CreatureRuleSlowed
+    marked: CreatureRuleMarked
     restrict_targeting: CreatureRuleRestrictTargeting
 }
 

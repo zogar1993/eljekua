@@ -624,6 +624,8 @@ const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): 
                 consume_on_trigger: status.consume_on_trigger ?? false,
                 instructions: transform_status_trigger_instructions(status.instructions),
             }
+        case "marked":
+            return {type: "marked"}
         case "slowed":
             return {type: "slowed"}
         default:

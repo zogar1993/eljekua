@@ -19,6 +19,9 @@ export const interpret_apply_status = ({
 
 
     for (const target of targets) {
+        if (instruction.status.type === "marked")
+            target.statuses.remove(status => status.rule.type === "marked")
+
         const variables = transform_record_values(instruction.variables, (key) => vm_state.get_variable(key))
         variables[SYSTEM_KEYWORD.STATUS_AUTHOR] = vm_state.get_variable(SYSTEM_KEYWORD.OWNER)
         variables[SYSTEM_KEYWORD.STATUS_BEARER] = {type: "creatures", value: [target]}
@@ -83,6 +86,7 @@ const interpret_creature_rule = ({instruction, game_queries, variables}: {
     switch (status.type) {
         case "grant_combat_advantage":
         case "slowed":
+        case "marked":
         case "trigger_instructions":
             //TODO sus, gain resistance and gain vulnerability are working differently here
         case "gain_resistance":

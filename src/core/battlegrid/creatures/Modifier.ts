@@ -3,6 +3,7 @@ import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 
+//TODO modifiers can be simply creature rules
 export const MODIFIER_TYPE = {
     ATTACK_ROLL: "attack_roll",
 } as const

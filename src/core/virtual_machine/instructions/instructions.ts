@@ -223,6 +223,8 @@ export type InstructionApplyStatusEffect = {
     consume_on_trigger: boolean
     instructions: Array<Instruction>
 } | {
+    type: "marked"
+} | {
     type: "slowed"
 }
 

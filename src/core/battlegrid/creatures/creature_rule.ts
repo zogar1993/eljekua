@@ -17,6 +17,7 @@ export type CreatureRule =
     CreatureRuleApplyDefenseModifier |
     CreatureRuleTriggerInstructions |
     CreatureRuleSlowed |
+    CreatureRuleMarked |
     CreatureRuleRestrictTargeting
 
 export type CreatureRuleSlowed = CreatureRuleScope & {
@@ -68,6 +69,10 @@ export type CreatureRuleTriggerInstructions = CreatureRuleScope & {
     trigger: CreatureRuleTrigger
     consume_on_trigger: boolean
     instructions: Array<Instruction>
+}
+
+export type CreatureRuleMarked = CreatureRuleScope & {
+    type: "marked"
 }
 
 export type CreatureRuleRestrictTargeting = CreatureRuleScope & {

@@ -2,7 +2,7 @@ import {cast_boolean, cast_creature, cast_creatures, cast_number_resolved_expr, 
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionAssessAttackHitStatus} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
-import {remove_creature_statuses} from "core/battlegrid/creatures/Creature";
+import {Creature, remove_creature_statuses} from "core/battlegrid/creatures/Creature";
 import {HIT_STATUS, HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {to_hit_status_number} from "core/virtual_machine/expressions/hit_status_utils";
@@ -11,6 +11,7 @@ import {add_numbers_resolved} from "core/virtual_machine/expressions/number_util
 import {get_creature_defense_for_attack} from "core/character_sheet/get_creature_defense";
 import {get_attack_roll_modifier_parts} from "core/battlegrid/creatures/Modifier";
 import {assert_is_not_undefined} from "stdlib/assert";
+import {VMState} from "core/virtual_machine/VMState";
 
 export const interpret_assess_attack_hit_status = (props: InterpretInstructionProps<InstructionAssessAttackHitStatus>) => {
     const {instruction, game_state, game_queries, game_events} = props
@@ -48,6 +49,8 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
 
         if (has_combat_advantage({attacker, defender, battle_grid, game_queries, vm_state}))
             attack_parts.push(COMBAT_ADVANTAGE)
+
+        attack_parts.push(...get_mark_attack_penalty_parts({attacker, attack_targets: defenders, vm_state}))
 
         attack_parts.push(...get_attack_roll_modifier_parts({creature: attacker, game_queries}))
 
@@ -95,4 +98,38 @@ const get_hit_status = ({
     return surpasses_defense
         ? is_critical_range ? HIT_STATUS.CRIT : HIT_STATUS.HIT
         : is_critical_range ? HIT_STATUS.HIT : HIT_STATUS.MISS
+}
+
+
+const MARK_PENALTY_PART: ExprNumberResolved = {
+    type: "number_resolved",
+    value: -2,
+    description: "Mark",
+}
+
+const get_mark_attack_penalty_parts = ({
+                                                  attacker,
+                                                  attack_targets,
+                                                  vm_state,
+                                              }: {
+    attacker: Creature
+    attack_targets: Array<Creature>
+    vm_state: VMState
+}): Array<ExprNumberResolved> => {
+    const parts: Array<ExprNumberResolved> = []
+
+    for (const {rule} of attacker.statuses.get("marked")) {
+        vm_state.set_variables(rule.variables)
+        const marking_creature = rule.variables.marking_creature
+        if (marking_creature === undefined) continue
+
+        const marking_creatures = cast_creatures(marking_creature)
+        const attack_includes_marker = attack_targets.some(target =>
+            marking_creatures.some(marker => marker.id === target.id))
+
+        if (!attack_includes_marker)
+            parts.push(MARK_PENALTY_PART)
+    }
+
+    return parts
 }
