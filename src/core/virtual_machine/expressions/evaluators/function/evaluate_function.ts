@@ -27,6 +27,7 @@ import {
     evaluate_function_can_expend_action_type
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_can_expend_action_type";
 import {evaluate_function_and} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_and";
+import {evaluate_function_any} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_any";
 import {
     evaluate_function_is_lower_or_equal
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_is_lower_or_equal";
@@ -66,6 +67,9 @@ import {
 import {
     evaluate_function_adjacent_creatures
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_adjacent_creatures";
+import {
+    evaluate_function_active_creatures
+} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_active_creatures";
 import {
     evaluate_function_is_race
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_is_race";
@@ -169,6 +173,8 @@ export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstP
             return evaluate_function_or({node, game_state, game_queries})
         case FUNCTION_NAME.AND:
             return evaluate_function_and({node, game_state, game_queries})
+        case FUNCTION_NAME.ANY:
+            return evaluate_function_any({node, game_state, game_queries})
         case FUNCTION_NAME.IS_GREATER_OR_EQUAL:
             return evaluate_function_is_greater_or_equal({node, game_state, game_queries})
         case FUNCTION_NAME.IS_LOWER_OR_EQUAL:
@@ -183,6 +189,8 @@ export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstP
             return evaluate_function_attack_roll_resolution_mode_is({node, game_state, game_queries})
         case FUNCTION_NAME.ADJACENT_CREATURES:
             return evaluate_function_adjacent_creatures({node, game_state, game_queries})
+        case FUNCTION_NAME.ACTIVE_CREATURES:
+            return evaluate_function_active_creatures({node, game_state, game_queries})
         case FUNCTION_NAME.IS_RACE:
             return evaluate_function_is_race({node, game_state, game_queries})
         case FUNCTION_NAME.IS_BLOODIED:
