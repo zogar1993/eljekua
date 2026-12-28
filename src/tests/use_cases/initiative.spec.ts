@@ -35,7 +35,6 @@ const create_creature_data = (name: string) => ({
     powers: [],
     archetypes: [],
     constant_rules: [],
-    modifiers: [],
     languages: [],
     initiative_modifier: null,
 })

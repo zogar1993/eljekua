@@ -57,7 +57,6 @@ export const create_expression_test_context = () => {
             powers: overrides.powers ?? [],
             archetypes: overrides.archetypes ?? [],
             constant_rules: overrides.constant_rules ?? [],
-            modifiers: overrides.modifiers ?? [],
             languages: overrides.languages ?? [],
             initiative_modifier: overrides.initiative_modifier ?? null,
         }

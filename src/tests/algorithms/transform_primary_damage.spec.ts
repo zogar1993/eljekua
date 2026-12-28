@@ -67,7 +67,6 @@ const create_scaled_attack_creature = ({name, level, position}: {
         powers: [power],
         archetypes: [],
         constant_rules: [],
-        modifiers: [],
         languages: [],
         initiative_modifier: null,
     }

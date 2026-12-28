@@ -2,7 +2,6 @@ import type {DefenseCode} from "core/character_sheet/get_creature_defense";
 import type {CreatureRuleTrigger} from "core/battlegrid/creatures/creature_rule";
 import type {StatusRuleType} from "core/battlegrid/creatures/StatusCollection";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
-import {MODIFIER_TYPE} from "core/battlegrid/creatures/Modifier";
 import type {Position, PositionFootprintOne} from "core/battlegrid/Position";
 import type {Size} from "core/battlegrid/creatures/SIZES";
 import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStatus";
@@ -311,19 +310,12 @@ export type IRCreatureRuleGainResistance = {
 
 export type IRCreatureRuleGainAttackBonus = {
     type: "gain_attack_bonus"
-    value: number
+    value: number | string
     conditions?: Array<string>
+    name?: string
 }
 
 export type IRCreatureRule =
     IRCreatureRuleGainResistance |
     IRCreatureRuleGainAttackBonus |
     IRCreatureRuleRestrictTargeting
-
-export type IRModifierAttackRoll = {
-    name: string
-    type: typeof MODIFIER_TYPE.ATTACK_ROLL
-    value: string
-}
-
-export type IRModifier = IRModifierAttackRoll

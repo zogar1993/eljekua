@@ -4,10 +4,7 @@ import {transform_ir_powers} from "core/expressions/parser/transform_ir_powers";
 import type {Monster} from "data/monsters/Monster";
 import {evil_ritualist} from "data/monsters/EvilRitualist";
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
-import {
-    transform_creature_rule,
-    transform_modifier,
-} from "core/expressions/parser/transform_creature_ir";
+import {transform_creature_rule} from "core/expressions/parser/transform_creature_ir";
 import {
     transform_power_ir_into_vm_representation
 } from "core/expressions/parser/transform_power_ir_into_vm_representation";
@@ -190,7 +187,6 @@ const build_character = (
         powers: data.powers ?? [],
         archetypes: [],
         constant_rules: data.constant_rules ?? [],
-        modifiers: data.modifiers ?? [],
         languages: data.languages ?? [],
         initiative_modifier: data.initiative_modifier ?? null,
     }
@@ -219,7 +215,6 @@ const build_monster = (
         skills: overrides.skills ?? monster.skills ?? {},
         archetypes: overrides.archetypes ?? monster.archetypes,
         constant_rules: overrides.constant_rules ?? monster.constant_rules.map(transform_creature_rule),
-        modifiers: overrides.modifiers ?? monster.modifiers?.map(transform_modifier) ?? [],
         languages: overrides.languages ?? monster.languages,
         powers: overrides.powers ?? monster.powers.map(transform_power_ir_into_vm_representation),
         initiative_modifier: overrides.initiative_modifier ?? monster.initiative,

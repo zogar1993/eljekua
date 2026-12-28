@@ -1,6 +1,5 @@
-import type {IRModifierAttackRoll, IRPower} from "core/types";
+import type {IRCreatureRuleGainAttackBonus, IRPower} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
-import {MODIFIER_TYPE} from "core/battlegrid/creatures/Modifier";
 import type {Monster} from "data/monsters/Monster";
 
 const spear: IRPower = {
@@ -50,9 +49,9 @@ const shifty: IRPower = {
     ],
 }
 
-const mob_attack: IRModifierAttackRoll = {
+const mob_attack: IRCreatureRuleGainAttackBonus = {
     name: "Mob Attack",
-    type: MODIFIER_TYPE.ATTACK_ROLL,
+    type: "gain_attack_bonus",
     value: "$count($filter_creatures($adjacent_creatures(owner), $and($is_ally(owner, filter_creature), $is_race(filter_creature, \"kobold\"))))",
 }
 
@@ -92,13 +91,12 @@ const kobold_skirmisher: Monster = {
         wis: 10,
         cha: 15,
     },
-    constant_rules: [],
+    constant_rules: [mob_attack],
     skills: {
         acrobatics: 7,
         stealth: 9,
         thievery: 9,
     },
-    modifiers: [mob_attack],
     // Combat Advantage: extra 1d6 damage on melee and ranged attacks — not implemented
     // Trap Sense: +2 bonus to all defenses against traps — not implemented
     // Equipment: hide armor, spear — not implemented

@@ -9,7 +9,6 @@ import {to_hit_status_number} from "core/virtual_machine/expressions/hit_status_
 import {has_combat_advantage} from "core/battlegrid/queries/has_combat_advantage";
 import {add_numbers_resolved} from "core/virtual_machine/expressions/number_utils";
 import {get_creature_defense_for_attack} from "core/character_sheet/get_creature_defense";
-import {get_attack_roll_modifier_parts} from "core/battlegrid/creatures/Modifier";
 import {assert_is_not_undefined} from "stdlib/assert";
 import {VMState} from "core/virtual_machine/VMState";
 
@@ -37,8 +36,14 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
         for (const {rule} of attacker.statuses.get("gain_attack_bonus")) {
             game_state.vm_state.set_variables(rule.variables)
 
-            if (rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition))))
-                attack_parts.push(rule.value)
+            if (rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))) {
+                const part = cast_number_resolved_expr(game_queries.evaluate(rule.value))
+                attack_parts.push({
+                    ...part,
+                    //TODO check these rule names, they don't seem appropriate
+                    description: rule.name ?? part.description,
+                })
+            }
         }
 
         remove_creature_statuses({
@@ -51,8 +56,6 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
             attack_parts.push(COMBAT_ADVANTAGE)
 
         attack_parts.push(...get_mark_attack_penalty_parts({attacker, attack_targets: defenders, vm_state}))
-
-        attack_parts.push(...get_attack_roll_modifier_parts({creature: attacker, game_queries}))
 
         const attack = add_numbers_resolved(attack_parts)
 

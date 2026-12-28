@@ -4,7 +4,6 @@ import type {AttributeCode} from "core/character_sheet/attributes";
 import type {SkillCode} from "core/character_sheet/skills";
 import type {Size} from "core/battlegrid/creatures/SIZES";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
-import type {Modifier} from "core/battlegrid/creatures/Modifier";
 import type {ClassCode} from "data/classes/class_codes";
 import type {RaceCode} from "data/races/race_codes";
 
@@ -27,7 +26,6 @@ export type CreatureData = {
     character_class: ClassCode | null
     archetypes: Array<string>
     constant_rules: Array<CreatureRule>
-    modifiers: Array<Modifier>
     languages: Array<string>
     powers: Array<Power>
     initiative_modifier: number | null

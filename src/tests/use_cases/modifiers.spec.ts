@@ -2,10 +2,10 @@ import {
     Power,
     transform_power_ir_into_vm_representation,
 } from "core/expressions/parser/transform_power_ir_into_vm_representation";
-import {MODIFIER_TYPE, type ModifierAttackRoll} from "core/battlegrid/creatures/Modifier";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {ATTRIBUTES} from "core/character_sheet/attributes";
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
+import type {CreatureRuleGainAttackBonus} from "core/battlegrid/creatures/creature_rule";
 import {to_ast} from "core/expressions/parser/to_ast";
 import {create_creature_test_helpers} from "tests/utils/creature_test_helpers";
 import {create_test_game} from "tests/utils/create_test_game";
@@ -42,7 +42,7 @@ describe("attack roll modifier", () => {
             team: 1,
             attributes: ZERO_ATTRIBUTES,
             powers: [MELEE_ATTACK],
-            modifiers: [ATTACK_ROLL_MODIFIER("2")],
+            constant_rules: [ATTACK_ROLL_BONUS("2")],
         })
         given_a_creature_is_created({
             name: "ragoz",
@@ -66,7 +66,7 @@ describe("attack roll modifier", () => {
             team: 1,
             attributes: ZERO_ATTRIBUTES,
             powers: [MELEE_ATTACK],
-            modifiers: [ATTACK_ROLL_MODIFIER("$add(2, 3)")],
+            constant_rules: [ATTACK_ROLL_BONUS("$add(2, 3)")],
         })
         given_a_creature_is_created({
             name: "ragoz",
@@ -84,10 +84,12 @@ describe("attack roll modifier", () => {
     })
 })
 
-const ATTACK_ROLL_MODIFIER = (value: string, name = "Attack Roll Modifier"): ModifierAttackRoll => ({
+const ATTACK_ROLL_BONUS = (value: string, name = "Attack Roll Modifier"): CreatureRuleGainAttackBonus => ({
     name,
-    type: MODIFIER_TYPE.ATTACK_ROLL,
+    type: "gain_attack_bonus",
     value: to_ast(value),
+    conditions: [],
+    variables: {},
 })
 
 const MELEE_ATTACK: Power = transform_power_ir_into_vm_representation({

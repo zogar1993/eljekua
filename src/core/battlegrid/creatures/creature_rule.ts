@@ -42,7 +42,8 @@ export type CreatureRuleGainVulnerability = CreatureRuleScope & {
 
 export type CreatureRuleGainAttackBonus = CreatureRuleScope & {
     type: "gain_attack_bonus"
-    value: ExprNumberResolved
+    value: AstNode
+    name?: string
 }
 
 export type CreatureRuleGainDamageRollBonus = CreatureRuleScope & {

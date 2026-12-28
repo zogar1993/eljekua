@@ -72,7 +72,7 @@ export const power: IRPower = {
                 conditions: ["$includes(afflicted_creature, defender)"],
                 status: {
                     type: "gain_attack_bonus",
-                    value: '$attr_mod(owner, "cha")',
+                    value: '$attr_mod(status_author, "cha")',
                 },
             },
             {

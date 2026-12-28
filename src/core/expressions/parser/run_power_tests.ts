@@ -136,7 +136,6 @@ const create_creature_data_from_ir = ({
     ],
     archetypes: [],
     constant_rules: [],
-    modifiers: [],
     languages: [],
     initiative_modifier: null,
 })

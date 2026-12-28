@@ -30,7 +30,7 @@ export const create_creature = ({id, data}: { id: number, data: CreatureData }) 
     const basic_powers = data.template === null
         ? [...BASIC_MOVEMENT_ACTIONS, ...BASIC_ATTACK_ACTIONS]
         : [...BASIC_MOVEMENT_ACTIONS]
-    const {constant_rules, modifiers, powers, ...creature_data} = data
+    const {constant_rules, powers, ...creature_data} = data
     const d = {...creature_data, powers: [...basic_powers, ...powers]}
     const playable_race_constant_rules = data.playable_race !== null
         ? resolve_playable_race_constant_rules(data.playable_race)
@@ -41,7 +41,6 @@ export const create_creature = ({id, data}: { id: number, data: CreatureData }) 
     return {
         id,
         data: d,
-        modifiers: [...modifiers],
         statuses,
         available_actions: [] as Array<ActionType>,
         temporary_hit_points: 0,

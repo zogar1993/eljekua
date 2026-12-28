@@ -54,7 +54,6 @@ export const create_creature_test_helpers = ({
             powers: c.powers ?? [],
             archetypes: c.archetypes ?? [],
             constant_rules: c.constant_rules ?? [],
-            modifiers: c.modifiers ?? [],
             languages: c.languages ?? [],
             initiative_modifier: c.initiative_modifier ?? null,
         }
