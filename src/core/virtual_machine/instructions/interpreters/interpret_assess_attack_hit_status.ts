@@ -120,10 +120,10 @@ const get_mark_attack_penalty_parts = ({
 
     for (const {rule} of attacker.statuses.get("marked")) {
         vm_state.set_variables(rule.variables)
-        const marking_creature = rule.variables.marking_creature
-        if (marking_creature === undefined) continue
+        const marker_creature = rule.variables.marker_creature
+        if (marker_creature === undefined) continue
 
-        const marking_creatures = cast_creatures(marking_creature)
+        const marking_creatures = cast_creatures(marker_creature)
         const attack_includes_marker = attack_targets.some(target =>
             marking_creatures.some(marker => marker.id === target.id))
 
