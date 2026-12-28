@@ -301,11 +301,15 @@ const transform_generic_instruction = (instruction: IRInstruction): Array<Instru
             ]
         }
         case INSTRUCTION_TYPE.APPLY_STATUS: {
+            const variables = {...(instruction.variables ?? {})}
+            if (instruction.status.type === "marked")
+                variables.marker_creature = instruction.status.marker_creature
+
             return [{
                 type: INSTRUCTION_TYPE.APPLY_STATUS,
                 target: to_ast(instruction.target_label),
                 duration: typeof instruction.duration === "string" ? [instruction.duration] : instruction.duration,
-                variables: transform_record_keys(instruction.variables ?? {}, (key) => `${STATUS_RULE_VARIABLE_PREFIX}${key}`),
+                variables: transform_record_keys(variables, (key) => `${STATUS_RULE_VARIABLE_PREFIX}${key}`),
                 conditions: transform_apply_status_conditions(instruction),
                 status: transform_apply_status_ir(instruction.status),
             }]

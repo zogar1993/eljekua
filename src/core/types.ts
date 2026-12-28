@@ -203,6 +203,7 @@ export type IRApplyStatusEffect = {
     instructions: Array<IRInstruction>
 } | {
     type: "marked"
+    marker_creature: string
 } | {
     type: "slowed"
 }

@@ -63,9 +63,7 @@ export const power: IRPower = {
                 type: INSTRUCTION_TYPE.APPLY_STATUS,
                 target_label: "primary_target",
                 duration: "until_end_of_your_next_turn",
-                //TODO this is technically good, but having to set a variable is bothersome. lets add a prop to the ir status, but then transform it into marker_creature
-                variables: {marker_creature: "marker_creature"},
-                status: {type: "marked"},
+                status: {type: "marked", marker_creature: "marker_creature"},
             },
         ],
     },
