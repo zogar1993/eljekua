@@ -1,10 +1,11 @@
-import type {IRPower} from "core/types";
+import {IR_INSTRUCTION_TYPE, type IRPower} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 
 const BARD_POSITION = {x: 0, y: 1, footprint: 1} as const
 const ALLY_POSITION = {x: 2, y: 1, footprint: 1} as const
+const FAR_ALLY_POSITION = {x: 0, y: 7, footprint: 1} as const
 const ENEMY_POSITION = {x: 5, y: 1, footprint: 1} as const
 
 const mark_hit_setup = [
@@ -52,33 +53,49 @@ export const power: IRPower = {
                 target_label: "primary_target",
             },
             {
-                type: INSTRUCTION_TYPE.SELECT_TARGET,
-                targeting_type: "ranged",
-                target_type: "ally",
-                amount: 1,
-                distance: 5,
-                target_label: "marker_creature",
-            },
-            {
-                type: INSTRUCTION_TYPE.APPLY_STATUS,
-                target_label: "primary_target",
-                duration: "until_end_of_your_next_turn",
-                status: {type: "marked", marker_creature: "marker_creature"},
+                type: IR_INSTRUCTION_TYPE.CONDITION,
+                condition: "$any($active_creatures(), $and($is_ally(owner, filter_creature), $is_lower_or_equal($distance(owner, filter_creature), 5)))",
+                instructions_true: [
+                    {
+                        type: INSTRUCTION_TYPE.SELECT_TARGET,
+                        targeting_type: "ranged",
+                        target_type: "ally",
+                        amount: 1,
+                        distance: 5,
+                        target_label: "marker_creature",
+                    },
+                    {
+                        type: INSTRUCTION_TYPE.APPLY_STATUS,
+                        target_label: "primary_target",
+                        duration: "until_end_of_your_next_turn",
+                        status: {type: "marked", marker_creature: "marker_creature"},
+                    },
+                ],
             },
         ],
     },
-    //TODO add tests misdirected mark
     tests: [
         {
-            name: "marks the target with a chosen ally until the end of the bard's next turn",
+            name: "resolves without marking when no ally is within 5 squares",
+            attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
+            creatures: [
+                {name: "bard", role: "owner", position: BARD_POSITION, team: 1},
+                {name: "ally", position: FAR_ALLY_POSITION, team: 1},
+                {name: "enemy", position: ENEMY_POSITION, team: 2},
+            ],
+            steps: [...mark_hit_setup],
+            assertions: [
+                {assert: "status_count", creature: "enemy", rule_type: "marked", count: 0},
+            ],
+        },
+        {
+            name: "marks the enemy with the chosen ally as the marking creature",
             attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS,
             creatures: [...THREE_CREATURE_SETUP],
-            steps: [
-                ...mark_hit_setup,
-                {step: "select_option", creature: "bard", option: "End turn"},
-            ],
+            steps: [...mark_hit_setup],
             assertions: [
                 {assert: "status_count", creature: "enemy", rule_type: "marked", count: 1},
+                {assert: "marked_by", creature: "enemy", marker_creature: "ally"},
             ],
         },
     ],

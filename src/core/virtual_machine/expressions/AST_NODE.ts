@@ -35,6 +35,7 @@ export const SYSTEM_KEYWORD = {
     ATTACKER: "attacker",
     STATUS_AUTHOR: "status_author",
     STATUS_BEARER: "status_bearer",
+    MARKER_CREATURE: "marker_creature",
     // Simply signals that the base frame has been reached
     BASE_FRAME: "base_frame",
 } as const

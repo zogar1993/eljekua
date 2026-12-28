@@ -7,6 +7,7 @@ import {INTERACTION_TYPE} from "core/interactions/Interactions";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {ATTRIBUTES} from "core/character_sheet/attributes";
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
+import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {create_creature_test_helpers} from "tests/utils/creature_test_helpers";
 import {create_test_game} from "tests/utils/create_test_game";
@@ -219,7 +220,9 @@ const apply_marked_status = ({
             rule: {
                 type: "marked",
                 conditions: [],
-                variables: {marker_creature: {type: "creatures", value: [marker_creature]}},
+                variables: {
+                    [SYSTEM_KEYWORD.MARKER_CREATURE]: {type: "creatures", value: [marker_creature]},
+                },
             },
         },
     })

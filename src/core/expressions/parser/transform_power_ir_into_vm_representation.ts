@@ -39,7 +39,6 @@ const PRIMARY_TARGET_LABEL = "primary_target"
 const PRIMARY_DAMAGE_LABEL = "primary_damage"
 const HIT_STATUS_INDEX_LABEL = "hit_status_index"
 const STATUS_RULE_VARIABLE_PREFIX = "#"
-
 export const transform_power_ir_into_vm_representation = (power: IRPower): Power => {
     const attack_roll_params = power.roll ? create_attack_roll_params(power.roll) : null
     const instructions: Array<Instruction> = [
@@ -303,13 +302,13 @@ const transform_generic_instruction = (instruction: IRInstruction): Array<Instru
         case INSTRUCTION_TYPE.APPLY_STATUS: {
             const variables = {...(instruction.variables ?? {})}
             if (instruction.status.type === "marked")
-                variables.marker_creature = instruction.status.marker_creature
+                variables[SYSTEM_KEYWORD.MARKER_CREATURE] = instruction.status.marker_creature
 
             return [{
                 type: INSTRUCTION_TYPE.APPLY_STATUS,
                 target: to_ast(instruction.target_label),
                 duration: typeof instruction.duration === "string" ? [instruction.duration] : instruction.duration,
-                variables: transform_record_keys(variables, (key) => `${STATUS_RULE_VARIABLE_PREFIX}${key}`),
+                variables: transform_record_keys(variables, status_rule_scope_key),
                 conditions: transform_apply_status_conditions(instruction),
                 status: transform_apply_status_ir(instruction.status),
             }]
@@ -508,8 +507,11 @@ const transform_select_target_ir = (
     assert_unreachable(`"${ir.targeting_type}" is not a valid "select_target" targeting_type`)
 }
 
-const status_rule_keyword_rename = (key: string): string =>
+//TODO we may not need this anymore
+const status_rule_scope_key = (key: string): string =>
     SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`
+
+const status_rule_keyword_rename = status_rule_scope_key
 
 const transform_apply_status_conditions = (ir: IRInstructionApplyStatus): InstructionApplyStatus["conditions"] => {
     const conditions = ir.conditions?.map(condition => to_ast(condition)) ?? []

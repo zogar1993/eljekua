@@ -83,6 +83,7 @@ export type IRPowerTestAssertion =
     | { assert: "defense_against", defender: string, attacker: string, defense: DefenseCode, value: number }
     | { assert: "has_combat_advantage", attacker: string, defender: string, value: boolean }
     | { assert: "status_count", creature: string, rule_type: StatusRuleType, count: number, trigger?: CreatureRuleTrigger }
+    | { assert: "marked_by", creature: string, marker_creature: string }
     | { assert: "options_include", options: Array<string> }
     | { assert: "options_exclude", options: Array<string> }
     | { assert: "interaction", type: InteractionType }

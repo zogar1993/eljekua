@@ -4,7 +4,7 @@ import type {Position} from "core/battlegrid/Position";
 import {positions_share_surface} from "core/battlegrid/Position";
 import {create_game_events} from "core/events/GameEvents";
 import {create_game_state} from "core/game_state/GameState";
-import {create_game_queries} from "core/game_state/GameQueries";
+import {cast_creatures, create_game_queries} from "core/game_state/GameQueries";
 import type {Power} from "core/expressions/parser/transform_power_ir_into_vm_representation";
 import {transform_power_ir_into_vm_representation} from "core/expressions/parser/transform_power_ir_into_vm_representation";
 import {power as melee_basic_attack_ir} from "data/basic_powers/melee_basic_attack";
@@ -25,6 +25,7 @@ import {get_creature_defense_for_attack} from "core/character_sheet/get_creature
 import {has_combat_advantage} from "core/battlegrid/queries/has_combat_advantage";
 import type {CreatureRuleTrigger} from "core/battlegrid/creatures/creature_rule";
 import type {StatusRuleType} from "core/battlegrid/creatures/StatusCollection";
+import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {
     assert,
     assert_are_equal,
@@ -289,6 +290,20 @@ const run_assertion = ({
         case "status_count": {
             const creature = get_creature(assertion.creature)
             assert_are_equal(count_creature_statuses(creature, assertion.rule_type, assertion.trigger), assertion.count)
+            break
+        }
+        case "marked_by": {
+            const creature = get_creature(assertion.creature)
+            const expected_marker = get_creature(assertion.marker_creature)
+            const marked_statuses = creature.statuses.get("marked")
+            assert_are_equal(marked_statuses.length, 1)
+            const rule = marked_statuses[0].rule
+            assert(rule.type === "marked", () => `expected marked rule on "${assertion.creature}"`)
+            const marker_creature = rule.variables[SYSTEM_KEYWORD.MARKER_CREATURE]
+            assert_is_not_undefined(marker_creature)
+            const marking_creatures = cast_creatures(marker_creature)
+            assert_are_equal(marking_creatures.length, 1)
+            assert_are_equal(marking_creatures[0].id, expected_marker.id)
             break
         }
         case "options_include": {
