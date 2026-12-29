@@ -41,22 +41,23 @@ export const power: IRPower = {
         defense: "ac",
         hit: [
             {
-                type: INSTRUCTION_TYPE.SELECT_TARGET,
-                targeting_type: "adjacent",
-                target_type: "enemy",
-                amount: 1,
-                conditions: ["$not($equals(filter_creature, primary_target))"],
-                target_label: "secondary_target"
-            },
-            {
                 type: INSTRUCTION_TYPE.APPLY_DAMAGE,
                 value: "primary_damage",
                 target_label: "primary_target"
             },
+            //TODO these instructions could be simplified to "attempt select target" or something that can be transformed at transform time
             {
                 type: IR_INSTRUCTION_TYPE.CONDITION,
-                condition: "$exists(secondary_target)",
+                condition: '$is_greater($count($filter_creatures($adjacent_creatures(owner), $and($are_enemies(owner, filter_creature), $not($equals(filter_creature, primary_target))))), 0)',
                 instructions_true: [
+                    {
+                        type: INSTRUCTION_TYPE.SELECT_TARGET,
+                        targeting_type: "adjacent",
+                        target_type: "enemy",
+                        amount: 1,
+                        conditions: ["$not($equals(filter_creature, primary_target))"],
+                        target_label: "secondary_target"
+                    },
                     {
                         type: INSTRUCTION_TYPE.APPLY_DAMAGE,
                         value: '$attr_mod(owner, "str")',
