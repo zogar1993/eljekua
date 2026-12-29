@@ -67,6 +67,7 @@ export const interpret_apply_damage = ({
         for (const status of damage_author.statuses.get("gain_damage_roll_bonus")) {
             const {rule} = status
 
+            vm_state.set_variables(rule.variables)
             if (!rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))) continue
 
             bonuses.push(rule.value)
