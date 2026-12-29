@@ -39,8 +39,10 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
 
         attack_parts.push({type: "number_resolved", value: d20_value, description: "d20"})
 
+        vm_state.add_scoped_instruction_frame({instructions: [], variables: {}})
+
         for (const {rule} of attacker.statuses.get("gain_attack_bonus")) {
-            vm_state.add_scoped_instruction_frame({instructions: [], variables: rule.variables})
+            vm_state.set_variables(rule.variables)
             if (rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))) {
                 const part = cast_number_resolved_expr(game_queries.evaluate(rule.value))
                 attack_parts.push({
@@ -49,8 +51,8 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
                     description: rule.name ?? part.description,
                 })
             }
-            vm_state.pop_instruction_frame()
         }
+        vm_state.pop_instruction_frame()
 
         remove_creature_statuses({
             creature: attacker,
