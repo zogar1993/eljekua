@@ -1,13 +1,13 @@
 import {create_action_log} from "web/core/action_log/ActionLog";
 import type {Creature} from "core/battlegrid/creatures/Creature";
-import {transform_ir_powers} from "core/expressions/parser/transform_ir_powers";
+import {compile_powers} from "core/expressions/parser/compile_powers";
 import type {Monster} from "data/monsters/Monster";
 import {evil_ritualist} from "data/monsters/EvilRitualist";
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
 import {transform_creature_rule} from "core/expressions/parser/transform_creature_ir";
 import {
-    transform_power_ir_into_vm_representation
-} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+    compile_power
+} from "core/expressions/parser/compile_power";
 import {create_hit_status_buttons_ui} from "web/core/hit_status_buttons/HitStatusButtonsUI";
 import {create_d20_roll_buttons_ui} from "web/core/d20_roll_buttons/D20RollButtonsUI";
 import {ATTRIBUTES} from "core/character_sheet/attributes";
@@ -76,7 +76,7 @@ const start_battle = create_start_battle({game_state, instruction_loop, game_eve
         hp_max: 10,
         level: 20,
         attributes: Object.fromEntries(Object.values(ATTRIBUTES).map(attr => [attr, 14])) as Creature["data"]["attributes"],
-        powers: transform_ir_powers([
+        powers: compile_powers([
             sure_strike,
             cleave,
             reaping_strike,
@@ -97,7 +97,7 @@ const start_battle = create_start_battle({game_state, instruction_loop, game_eve
         hp_max: 10,
         level: 1,
         attributes: Object.fromEntries(Object.values(ATTRIBUTES).map(attr => [attr, 14])) as Creature["data"]["attributes"],
-        powers: transform_ir_powers([astral_seal, blessing_of_battle, blessing_of_knowledge, blessing_of_law, blessing_of_light, blessing_of_the_wild, blessing_of_wrath, cause_fear, lance_of_faith, priests_shield, righteous_brand]),
+        powers: compile_powers([astral_seal, blessing_of_battle, blessing_of_knowledge, blessing_of_law, blessing_of_light, blessing_of_the_wild, blessing_of_wrath, cause_fear, lance_of_faith, priests_shield, righteous_brand]),
         team: 1
     })
 
@@ -110,7 +110,7 @@ const start_battle = create_start_battle({game_state, instruction_loop, game_eve
         hp_max: 8,
         level: 1,
         attributes: Object.fromEntries(Object.values(ATTRIBUTES).map(attr => [attr, 14])) as Creature["data"]["attributes"],
-        powers: transform_ir_powers([shadow_storm]),
+        powers: compile_powers([shadow_storm]),
         team: 1,
     })
 
@@ -216,7 +216,7 @@ const build_monster = (
         archetypes: overrides.archetypes ?? monster.archetypes,
         constant_rules: overrides.constant_rules ?? monster.constant_rules.map(transform_creature_rule),
         languages: overrides.languages ?? monster.languages,
-        powers: overrides.powers ?? monster.powers.map(transform_power_ir_into_vm_representation),
+        powers: overrides.powers ?? monster.powers.map(compile_power),
         initiative_modifier: overrides.initiative_modifier ?? monster.initiative,
     }
 }

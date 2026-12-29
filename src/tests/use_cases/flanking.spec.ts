@@ -1,7 +1,7 @@
 import {
     Power,
-    transform_power_ir_into_vm_representation,
-} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+    compile_power,
+} from "core/expressions/parser/compile_power";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {ATTRIBUTES} from "core/character_sheet/attributes";
@@ -266,7 +266,7 @@ const combat_advantage_bonus = (attack: ExprNumberResolved | undefined): number 
         .reduce((total, part) => total + part.value, 0)
 }
 
-const MELEE_ATTACK: Power = transform_power_ir_into_vm_representation({
+const MELEE_ATTACK: Power = compile_power({
     name: "Attack",
     type: {action: "standard", cooldown: "at-will", attack: true},
     targeting: {targeting_type: "melee_weapon", target_type: "enemy", amount: 1},
@@ -283,7 +283,7 @@ const MELEE_ATTACK: Power = transform_power_ir_into_vm_representation({
     },
 })
 
-const MELEE_ATTACK_ANY_CREATURE: Power = transform_power_ir_into_vm_representation({
+const MELEE_ATTACK_ANY_CREATURE: Power = compile_power({
     name: "Attack",
     type: {action: "standard", cooldown: "at-will", attack: true},
     targeting: {targeting_type: "melee_weapon", target_type: "creature", amount: 1},
@@ -300,7 +300,7 @@ const MELEE_ATTACK_ANY_CREATURE: Power = transform_power_ir_into_vm_representati
     },
 })
 
-const GRANT_COMBAT_ADVANTAGE_UNTIL_NEXT_TURN: Power = transform_power_ir_into_vm_representation({
+const GRANT_COMBAT_ADVANTAGE_UNTIL_NEXT_TURN: Power = compile_power({
     name: "Grant Combat Advantage",
     type: {action: "minor", cooldown: "at-will", attack: false},
     targeting: {targeting_type: "melee_weapon", target_type: "creature", amount: 1},

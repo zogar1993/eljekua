@@ -1,7 +1,7 @@
 import {
     Power,
-    transform_power_ir_into_vm_representation,
-} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+    compile_power,
+} from "core/expressions/parser/compile_power";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {ATTRIBUTES} from "core/character_sheet/attributes";
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
@@ -50,7 +50,7 @@ describe("rigged d20 attack roll resolution", () => {
     })
 })
 
-const ATTACK_WITH_ZERO_BONUS: Power = transform_power_ir_into_vm_representation({
+const ATTACK_WITH_ZERO_BONUS: Power = compile_power({
     name: "Attack",
     type: {action: "standard", cooldown: "at-will", attack: true},
     targeting: {targeting_type: "melee_weapon", target_type: "enemy", amount: 1},

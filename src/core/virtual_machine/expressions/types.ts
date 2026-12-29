@@ -1,6 +1,6 @@
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {Position} from "core/battlegrid/Position";
-import type {Power} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import type {Power} from "core/expressions/parser/compile_power";
 
 export type Expr =
     ExprNumber

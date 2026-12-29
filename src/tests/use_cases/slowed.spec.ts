@@ -2,8 +2,8 @@ import {add_creature_status, type Status} from "core/battlegrid/creatures/Creatu
 import type {PositionFootprintOne} from "core/battlegrid/Position";
 import {
     Power,
-    transform_power_ir_into_vm_representation,
-} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+    compile_power,
+} from "core/expressions/parser/compile_power";
 import {INTERACTION_TYPE} from "core/interactions/Interactions";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {create_creature_test_helpers} from "tests/utils/creature_test_helpers";
@@ -82,7 +82,7 @@ describe("movement while slowed", () => {
     })
 })
 
-const APPLY_SLOWED: Power = transform_power_ir_into_vm_representation({
+const APPLY_SLOWED: Power = compile_power({
     name: "Apply Slowed",
     type: {action: "standard", cooldown: "at-will", attack: false},
     targeting: {

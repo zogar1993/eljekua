@@ -1,8 +1,8 @@
 import {cast_boolean, cast_creature, cast_numbers_resolved, type GameQueries} from "core/game_state/GameQueries";
 import type {GameState} from "core/game_state/GameState";
 import {type Creature, has_creature_action_available} from "core/battlegrid/creatures/Creature";
-import type {Power, TriggerInterception, TriggerTiming} from "core/expressions/parser/transform_power_ir_into_vm_representation";
-import {TRIGGER_INTERCEPTION} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import type {Power, TriggerInterception, TriggerTiming} from "core/expressions/parser/compile_power";
+import {TRIGGER_INTERCEPTION} from "core/expressions/parser/compile_power";
 import type {Expr} from "core/virtual_machine/expressions/types";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {type Instruction, INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";

@@ -1,7 +1,7 @@
 import {
     Power,
-    transform_power_ir_into_vm_representation,
-} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+    compile_power,
+} from "core/expressions/parser/compile_power";
 import {add_creature_status, type Creature} from "core/battlegrid/creatures/Creature";
 import {INTERACTION_TYPE} from "core/interactions/Interactions";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -235,7 +235,7 @@ const mark_penalty = (attack: ExprNumberResolved | undefined): number => {
         .reduce((total, part) => total + part.value, 0)
 }
 
-const MELEE_ATTACK: Power = transform_power_ir_into_vm_representation({
+const MELEE_ATTACK: Power = compile_power({
     name: "Attack",
     type: {action: "standard", cooldown: "at-will", attack: true},
     targeting: {targeting_type: "melee_weapon", target_type: "enemy", amount: 1},
@@ -252,7 +252,7 @@ const MELEE_ATTACK: Power = transform_power_ir_into_vm_representation({
     },
 })
 
-const AREA_BURST_ATTACK: Power = transform_power_ir_into_vm_representation({
+const AREA_BURST_ATTACK: Power = compile_power({
     name: "Burst",
     type: {action: "standard", cooldown: "at-will", attack: true},
     targeting: {

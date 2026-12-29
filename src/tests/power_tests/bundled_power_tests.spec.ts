@@ -1,8 +1,8 @@
 import * as fs from "node:fs"
 import * as path from "node:path"
 import {
-    transform_power_ir_into_vm_representation,
-} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+    compile_power,
+} from "core/expressions/parser/compile_power";
 import {
     assert_ir_powers_have_unique_names,
     collect_ir_powers_from_exports,
@@ -67,7 +67,7 @@ describe("bundled power tests", () => {
     for (const power_ir of powers_with_tests) {
         describe(power_ir.name, () => {
             const bundled_tests = power_ir.tests!
-            const power = transform_power_ir_into_vm_representation(power_ir)
+            const power = compile_power(power_ir)
 
             for (const bundled_test of bundled_tests) {
                 test(bundled_test.name, () => {

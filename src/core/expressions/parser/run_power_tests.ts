@@ -5,8 +5,8 @@ import {positions_share_surface} from "core/battlegrid/Position";
 import {create_game_events} from "core/events/GameEvents";
 import {create_game_state} from "core/game_state/GameState";
 import {cast_creatures, create_game_queries} from "core/game_state/GameQueries";
-import type {Power} from "core/expressions/parser/transform_power_ir_into_vm_representation";
-import {transform_power_ir_into_vm_representation} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import type {Power} from "core/expressions/parser/compile_power";
+import {compile_power} from "core/expressions/parser/compile_power";
 import {power as melee_basic_attack_ir} from "data/basic_powers/melee_basic_attack";
 import {create_instruction_loop} from "core/instruction_loop";
 import {create_add_creature_to_game} from "core/use_cases/add_creature_to_game";
@@ -104,7 +104,7 @@ const setup_creatures = ({
     return result
 }
 
-const MELEE_BASIC_ATTACK_POWER = transform_power_ir_into_vm_representation(melee_basic_attack_ir)
+const MELEE_BASIC_ATTACK_POWER = compile_power(melee_basic_attack_ir)
 
 const create_creature_data_from_ir = ({
                                           creature_ir,

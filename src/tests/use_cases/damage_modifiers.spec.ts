@@ -1,7 +1,7 @@
 import {
     Power,
-    transform_power_ir_into_vm_representation
-} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+    compile_power
+} from "core/expressions/parser/compile_power";
 import {add_creature_status} from "core/battlegrid/creatures/Creature";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
@@ -399,7 +399,7 @@ const create_deal_damage_power = ({
     half_damage?: boolean
     hit_status?: HitStatus
     types: Array<string>
-}) => transform_power_ir_into_vm_representation({
+}) => compile_power({
     name,
     type: {action: "standard", cooldown: "at-will", attack: true},
     targeting: {targeting_type: "melee_weapon", target_type: "enemy", amount: 1},
@@ -431,7 +431,7 @@ const create_deal_damage_roll_power = ({
 }: {
     name: string
     hit_status?: HitStatus
-}): Power => transform_power_ir_into_vm_representation({
+}): Power => compile_power({
     name,
     type: {action: "standard", cooldown: "at-will", attack: true},
     targeting: {targeting_type: "melee_weapon", target_type: "enemy", amount: 1},

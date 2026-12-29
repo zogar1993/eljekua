@@ -6,7 +6,7 @@ import {create_html_element} from "web/core/utils/create_html_element";
 import {create_expression_html} from "web/core/expression/create_expression_html";
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {Creature} from "core/battlegrid/creatures/Creature";
-import type {Power} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import type {Power} from "core/expressions/parser/compile_power";
 import type {Position} from "core/battlegrid/Position";
 
 type FrameElements = {

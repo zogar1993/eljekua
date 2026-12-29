@@ -37,7 +37,7 @@ import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 const PRIMARY_TARGET_LABEL = "primary_target"
 const PRIMARY_DAMAGE_LABEL = "primary_damage"
 const HIT_STATUS_INDEX_LABEL = "hit_status_index"
-export const transform_power_ir_into_vm_representation = (power: PowerDefinition): Power => {
+export const compile_power = (power: PowerDefinition): Power => {
     const attack_roll_params = power.roll ? create_attack_roll_params(power.roll) : null
     const instructions: Array<Instruction> = [
         ...(power.targeting ? [transform_select_target_ir(power.targeting, attack_roll_params)] : []),
@@ -252,7 +252,7 @@ const transform_generic_instruction = (instruction: InstructionDefinition): Arra
                 return [{
                     type: INSTRUCTION_TYPE.SAVE_VARIABLE,
                     label: instruction.label,
-                    power: transform_power_ir_into_vm_representation(instruction.power),
+                    power: compile_power(instruction.power),
                 }]
             return [{
                 type: INSTRUCTION_TYPE.SAVE_VARIABLE,

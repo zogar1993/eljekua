@@ -1,7 +1,7 @@
 import {
     Power,
-    transform_power_ir_into_vm_representation,
-} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+    compile_power,
+} from "core/expressions/parser/compile_power";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {create_creature_test_helpers} from "tests/utils/creature_test_helpers";
@@ -157,7 +157,7 @@ const GRANT_TEMP_HP = (
     amount: number,
     name = "Grant Temp HP",
     action: "standard" | "minor" = "standard",
-): Power => transform_power_ir_into_vm_representation({
+): Power => compile_power({
     name,
     type: {action, cooldown: "at-will", attack: false},
     targeting: {targeting_type: "melee_weapon", target_type: "ally", amount: 1},
@@ -170,7 +170,7 @@ const GRANT_TEMP_HP = (
 
 const GRANT_TEMP_HP_AGAIN = (amount: number): Power => GRANT_TEMP_HP(amount, "Grant Temp HP Again", "minor")
 
-const DEAL_DAMAGE = (): Power => transform_power_ir_into_vm_representation({
+const DEAL_DAMAGE = (): Power => compile_power({
     name: "Deal Damage",
     type: {action: "standard", cooldown: "at-will", attack: true},
     targeting: {targeting_type: "melee_weapon", target_type: "enemy", amount: 1},

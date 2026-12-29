@@ -1,14 +1,14 @@
 import {
     Power,
-    transform_power_ir_into_vm_representation,
-} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+    compile_power,
+} from "core/expressions/parser/compile_power";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {INTERACTION_TYPE} from "core/interactions/Interactions";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {create_creature_test_helpers} from "tests/utils/creature_test_helpers";
 import {create_test_game} from "tests/utils/create_test_game";
 
-const ALLY_CRITICAL_HIT_REACTION: Power = transform_power_ir_into_vm_representation({
+const ALLY_CRITICAL_HIT_REACTION: Power = compile_power({
     name: "Critical Hit Reaction",
     type: {action: "free_attack", cooldown: "at-will", attack: true},
     trigger: {
@@ -24,7 +24,7 @@ const ALLY_CRITICAL_HIT_REACTION: Power = transform_power_ir_into_vm_representat
     }],
 })
 
-const MELEE_ATTACK: Power = transform_power_ir_into_vm_representation({
+const MELEE_ATTACK: Power = compile_power({
     name: "Attack",
     type: {action: "standard", cooldown: "at-will", attack: true},
     targeting: {targeting_type: "melee_weapon", target_type: "enemy", amount: 1},
@@ -41,7 +41,7 @@ const MELEE_ATTACK: Power = transform_power_ir_into_vm_representation({
 
 describe("trigger transform validation", () => {
     test("throws when a movement trigger uses reaction timing", () => {
-        expect(() => transform_power_ir_into_vm_representation({
+        expect(() => compile_power({
             name: "Invalid Movement Trigger",
             type: {action: "opportunity", cooldown: "at-will", attack: true},
             trigger: {
@@ -54,7 +54,7 @@ describe("trigger transform validation", () => {
     })
 
     test("throws when a critical hit trigger uses interruption timing", () => {
-        expect(() => transform_power_ir_into_vm_representation({
+        expect(() => compile_power({
             name: "Invalid Critical Hit Trigger",
             type: {action: "free_attack", cooldown: "at-will", attack: true},
             trigger: {
@@ -67,7 +67,7 @@ describe("trigger transform validation", () => {
     })
 
     test("places critical hit reaction triggers after attack roll consequences", () => {
-        const attack = transform_power_ir_into_vm_representation({
+        const attack = compile_power({
             name: "Attack",
             type: {action: "standard", cooldown: "at-will", attack: true},
             targeting: {targeting_type: "melee_weapon", target_type: "enemy", amount: 1},

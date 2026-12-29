@@ -11,7 +11,7 @@ import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {
     TriggerInterception,
     TriggerTiming
-} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+} from "core/expressions/parser/compile_power";
 
 export const INSTRUCTION_TYPE_DEFINITION = {
     CONDITION: "condition",

@@ -1,4 +1,4 @@
-import {transform_power_ir_into_vm_representation} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import {compile_power} from "core/expressions/parser/compile_power";
 import {create_game_events} from "core/events/GameEvents";
 import {create_game_state} from "core/game_state/GameState";
 import {create_game_queries} from "core/game_state/GameQueries";
@@ -45,7 +45,7 @@ const create_scaled_attack_creature = ({name, level, position}: {
     const add_creature_to_game = create_add_creature_to_game({game_state, game_events})
     const set_current_turn_to_creature = create_set_current_turn_to_creature({game_state, game_events})
     const start_battle = create_start_battle({game_state, instruction_loop, game_events})
-    const power = transform_power_ir_into_vm_representation(SCALED_ATTACK_IR)
+    const power = compile_power(SCALED_ATTACK_IR)
 
     const data: CreatureData = {
         name,

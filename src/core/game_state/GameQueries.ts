@@ -3,7 +3,7 @@ import type {Expr, ExprNumber, ExprNumberResolved} from "core/virtual_machine/ex
 import type {GameState} from "core/game_state/GameState";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {Position} from "core/battlegrid/Position";
-import type {Power} from "core/expressions/parser/transform_power_ir_into_vm_representation";
+import type {Power} from "core/expressions/parser/compile_power";
 import {evaluate_ast} from "core/virtual_machine/expressions/evaluators/evaluate_ast";
 import {assert_has_length_one, assert_unreachable} from "stdlib/assert";
 
