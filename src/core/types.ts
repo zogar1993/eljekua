@@ -64,6 +64,7 @@ export type IRPowerTestCreature = {
     hp_max?: number
     template?: string | null
     include_basic_attacks?: boolean
+    archetypes?: Array<string>
 }
 
 export type IRPowerTestStep =

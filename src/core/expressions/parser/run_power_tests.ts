@@ -135,7 +135,7 @@ const create_creature_data_from_ir = ({
         ...(creature_ir.role === "owner" ? [power] : []),
         ...(creature_ir.include_basic_attacks ? [MELEE_BASIC_ATTACK_POWER] : []),
     ],
-    archetypes: [],
+    archetypes: creature_ir.archetypes ?? [],
     constant_rules: [],
     languages: [],
     initiative_modifier: null,
