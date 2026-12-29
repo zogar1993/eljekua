@@ -31,14 +31,12 @@ import {
 } from "stdlib/assert";
 import {FUNCTION_NAME} from "core/expressions/function_names";
 import {ATTACK_ROLL_RESOLUTION_MODE, type AttackRollResolutionMode} from "core/settings/AttackRollResolutionMode"
-import {SYSTEM_KEYWORD, SYSTEM_KEYWORDS} from "core/virtual_machine/expressions/AST_NODE";
+import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
-import {transform_record_keys} from "stdlib/record";
 
 const PRIMARY_TARGET_LABEL = "primary_target"
 const PRIMARY_DAMAGE_LABEL = "primary_damage"
 const HIT_STATUS_INDEX_LABEL = "hit_status_index"
-const STATUS_RULE_VARIABLE_PREFIX = "#"
 export const transform_power_ir_into_vm_representation = (power: IRPower): Power => {
     const attack_roll_params = power.roll ? create_attack_roll_params(power.roll) : null
     const instructions: Array<Instruction> = [
@@ -308,8 +306,8 @@ const transform_generic_instruction = (instruction: IRInstruction): Array<Instru
                 type: INSTRUCTION_TYPE.APPLY_STATUS,
                 target: to_ast(instruction.target_label),
                 duration: typeof instruction.duration === "string" ? [instruction.duration] : instruction.duration,
-                variables: transform_record_keys(variables, status_rule_scope_key),
-                conditions: transform_apply_status_conditions(instruction),
+                variables,
+                conditions: instruction.conditions?.map(condition => to_ast(condition)) ?? [],
                 status: transform_apply_status_ir(instruction.status),
             }]
         }
@@ -507,88 +505,6 @@ const transform_select_target_ir = (
     assert_unreachable(`"${ir.targeting_type}" is not a valid "select_target" targeting_type`)
 }
 
-//TODO we may not need this anymore
-const status_rule_scope_key = (key: string): string =>
-    SYSTEM_KEYWORDS.has(key) ? key : `${STATUS_RULE_VARIABLE_PREFIX}${key}`
-
-const status_rule_keyword_rename = status_rule_scope_key
-
-const transform_apply_status_conditions = (ir: IRInstructionApplyStatus): InstructionApplyStatus["conditions"] => {
-    const conditions = ir.conditions?.map(condition => to_ast(condition)) ?? []
-    return conditions.map(condition => rename_ast_keywords(condition, status_rule_keyword_rename))
-}
-
-const transform_status_trigger_instructions = (instructions: Array<IRInstruction>): Array<Instruction> =>
-    rename_instructions_ast_keywords(transform_instructions(instructions), status_rule_keyword_rename)
-
-const rename_instructions_ast_keywords = (
-    instructions: Array<Instruction>,
-    rename: (keyword: string) => string,
-): Array<Instruction> =>
-    instructions.map(instruction => rename_instruction_ast_keywords(instruction, rename))
-
-const rename_instruction_ast_keywords = (
-    instruction: Instruction,
-    rename: (keyword: string) => string,
-): Instruction => {
-    switch (instruction.type) {
-        case INSTRUCTION_TYPE.APPLY_DAMAGE:
-        case INSTRUCTION_TYPE.ADD_TEMPORARY_HIT_POINTS:
-        case INSTRUCTION_TYPE.RESTORE_HIT_POINTS:
-            return {...instruction, value: rename_ast_keywords(instruction.value, rename)}
-        case INSTRUCTION_TYPE.SAVE_VARIABLE:
-            return "value" in instruction
-                ? {...instruction, value: rename_ast_keywords(instruction.value, rename)}
-                : instruction
-        case INSTRUCTION_TYPE.SAVE_NUMBER_AS_RESOLVED:
-            return {...instruction, value: rename_ast_keywords(instruction.value, rename)}
-        case INSTRUCTION_TYPE.JUMP_IF:
-        case INSTRUCTION_TYPE.ASSERT:
-            return {...instruction, condition: rename_ast_keywords(instruction.condition, rename)}
-        case INSTRUCTION_TYPE.OPTIONS:
-            return {
-                ...instruction,
-                options: instruction.options.map(option => ({
-                    ...option,
-                    condition: option.condition === undefined
-                        ? undefined
-                        : rename_ast_keywords(option.condition, rename),
-                    instructions: rename_instructions_ast_keywords(option.instructions, rename),
-                })),
-            }
-        case INSTRUCTION_TYPE.APPLY_STATUS:
-            return {
-                ...instruction,
-                target: rename_ast_keywords(instruction.target, rename),
-                conditions: instruction.conditions.map(condition => rename_ast_keywords(condition, rename)),
-                status: rename_apply_status_effect_ast_keywords(instruction.status, rename),
-            }
-        default:
-            return instruction
-    }
-}
-
-const rename_apply_status_effect_ast_keywords = (
-    status: InstructionApplyStatus["status"],
-    rename: (keyword: string) => string,
-): InstructionApplyStatus["status"] => {
-    switch (status.type) {
-        case "gain_resistance":
-        case "gain_vulnerability":
-        case "gain_attack_bonus":
-        case "gain_damage_roll_bonus":
-        case "apply_defense_modifier":
-            return {...status, value: rename_ast_keywords(status.value, rename)}
-        case "trigger_instructions":
-            return {
-                ...status,
-                instructions: rename_instructions_ast_keywords(status.instructions, rename),
-            }
-        default:
-            return status
-    }
-}
-
 const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): InstructionApplyStatus["status"] => {
     switch (status.type) {
         case "grant_combat_advantage":
@@ -628,7 +544,7 @@ const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): 
                 type: "trigger_instructions",
                 trigger: status.trigger,
                 consume_on_trigger: status.consume_on_trigger ?? false,
-                instructions: transform_status_trigger_instructions(status.instructions),
+                instructions: transform_instructions(status.instructions),
             }
         case "marked":
             return {type: "marked"}
@@ -832,19 +748,4 @@ const ast_references_keyword = (node: AstNode, keyword: string): boolean => {
         return node.parameters.some(parameter => ast_references_keyword(parameter, keyword))
 
     return false
-}
-
-const rename_ast_keywords = (node: AstNode, rename: (keyword: string) => string): AstNode => {
-    switch (node.type) {
-        case "keyword":
-            return {type: "keyword", value: rename(node.value)}
-        case "function":
-            return {
-                type: "function",
-                name: node.name,
-                parameters: node.parameters.map(parameter => rename_ast_keywords(parameter, rename)),
-            }
-        default:
-            return node
-    }
 }
