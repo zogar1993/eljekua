@@ -11,7 +11,7 @@ const INCLUDES_AFFLICTED_CREATURE_ATTACKER = {
     type: "function",
     name: "includes",
     parameters: [
-        {type: "keyword", value: "#afflicted_creature"},
+        {type: "keyword", value: "afflicted_creature"},
         {type: "keyword", value: "attacker"},
     ],
 } as const satisfies AstNodeFunction
@@ -57,7 +57,7 @@ describe("$has_combat_advantage", () => {
                 rule: {
                     type: "grant_combat_advantage",
                     conditions: [INCLUDES_AFFLICTED_CREATURE_ATTACKER],
-                    variables: {"#afflicted_creature": {type: "creatures", value: [attacker]}},
+                    variables: {afflicted_creature: {type: "creatures", value: [attacker]}},
                 },
             },
         })
@@ -92,7 +92,7 @@ describe("$has_combat_advantage", () => {
                 rule: {
                     type: "grant_combat_advantage",
                     conditions: [INCLUDES_AFFLICTED_CREATURE_ATTACKER],
-                    variables: {"#afflicted_creature": {type: "creatures", value: [other_attacker]}},
+                    variables: {afflicted_creature: {type: "creatures", value: [other_attacker]}},
                 },
             },
         })
