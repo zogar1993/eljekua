@@ -1,12 +1,12 @@
 import type {Creature} from "core/battlegrid/creatures/Creature";
-import {evaluate_creature_rule_conditions} from "core/battlegrid/creatures/evaluate_creature_rule_conditions";
-import type {GameQueries} from "core/game_state/GameQueries";
+import {cast_boolean, GameQueries} from "core/game_state/GameQueries";
 import type {VMState} from "core/virtual_machine/VMState";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {add_numbers_resolved} from "core/virtual_machine/expressions/number_utils";
 import {get_creature_half_level} from "core/character_sheet/get_creature_half_level";
 import {get_creature_attribute_mod} from "core/character_sheet/get_creature_attribute_mod";
 import {assert_is_included, assert_unreachable} from "stdlib/assert";
+import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 
 export const get_creature_defense = ({creature, defense_code}: {
     creature: Creature,
@@ -41,11 +41,17 @@ export const get_creature_defense_for_attack = ({
 }): ExprNumberResolved => {
     const parts: Array<ExprNumberResolved> = [get_creature_defense({creature: defender, defense_code})]
 
+    vm_state.add_scoped_instruction_frame({instructions: [], variables: {}})
+    vm_state.set_variable(SYSTEM_KEYWORD.ATTACKER, {type: "creatures", value: [attacker]})
+
     for (const {rule} of defender.statuses.get("apply_defense_modifier")) {
         if (!rule.defenses.includes(defense_code)) continue
-        if (!evaluate_creature_rule_conditions({rule, attacker, game_queries, vm_state})) continue
+        vm_state.set_variables(rule.variables)
+        if (!rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))) continue
         parts.push(rule.value)
     }
+
+    vm_state.pop_instruction_frame()
 
     return add_numbers_resolved(parts)
 }
