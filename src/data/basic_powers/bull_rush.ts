@@ -1,4 +1,4 @@
-import {IR_INSTRUCTION_TYPE, type PowerDefinition} from "core/types";
+import {INSTRUCTION_TYPE_DEFINITION, type PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 
 export const power: PowerDefinition = {
@@ -31,7 +31,7 @@ export const power: PowerDefinition = {
                 target_label: "primary_target",
             },
             {
-                type: IR_INSTRUCTION_TYPE.CONDITION,
+                type: INSTRUCTION_TYPE_DEFINITION.CONDITION,
                 condition: "$not_equals($position(primary_target),primary_target_original_position)",
                 instructions_true: [
                     {

@@ -1,4 +1,4 @@
-import {IR_INSTRUCTION_TYPE, type PowerDefinition} from "core/types";
+import {INSTRUCTION_TYPE_DEFINITION, type PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 
 export const power: PowerDefinition = {
@@ -20,7 +20,7 @@ export const power: PowerDefinition = {
         defense: "ac",
         hit: [
             {
-                type: IR_INSTRUCTION_TYPE.CONDITION,
+                type: INSTRUCTION_TYPE_DEFINITION.CONDITION,
                 condition: `$or($equipped(owner, "hammer"), $equipped(owner, "axe"), $equipped(owner, "mace"))`,
                 instructions_true: [
                     {

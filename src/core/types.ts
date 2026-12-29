@@ -13,7 +13,7 @@ import {
     TriggerTiming
 } from "core/expressions/parser/transform_power_ir_into_vm_representation";
 
-export const IR_INSTRUCTION_TYPE = {
+export const INSTRUCTION_TYPE_DEFINITION = {
     CONDITION: "condition",
 } as const
 
@@ -44,15 +44,15 @@ export type PowerDefinition = {
     roll?: {
         attack: string
         defense: DefenseCode
-        before_consequences?: Array<IRInstruction>
-        hit: Array<IRInstruction>
-        miss?: Array<IRInstruction>
+        before_consequences?: Array<InstructionDefinition>
+        hit: Array<InstructionDefinition>
+        miss?: Array<InstructionDefinition>
     }
-    effect?: Array<IRInstruction>
-    tests?: Array<PowerDefinitionTest>
+    effect?: Array<InstructionDefinition>
+    tests?: Array<PowerTestDefinition>
 }
 
-export type PowerDefinitionTestCreature = {
+export type PowerTestCreatureDefinition = {
     name: string
     role?: "owner"
     position: Position
@@ -67,7 +67,7 @@ export type PowerDefinitionTestCreature = {
     archetypes?: Array<string>
 }
 
-export type PowerDefinitionTestStep =
+export type PowerTestStepDefinition =
     | { step: "start_battle" }
     | { step: "set_turn", creature: string }
     | { step: "select_option", creature: string, option: string }
@@ -77,7 +77,7 @@ export type PowerDefinitionTestStep =
     | { step: "select_area", creature: string, center: PositionFootprintOne }
     | { step: "grant_actions", creature: string, actions: Array<ActionType> }
 
-export type PowerDefinitionTestAssertion =
+export type PowerTestAssertionDefinition =
     | { assert: "position", creature: string, at: Position }
     | { assert: "hp", creature: string, hp_current: number }
     | { assert: "hp_at_least", creature: string, hp_current: number }
@@ -92,25 +92,25 @@ export type PowerDefinitionTestAssertion =
     | { assert: "interaction", type: InteractionType }
     | { assert: "can_select_option", option: string }
 
-export type PowerDefinitionTest = {
+export type PowerTestDefinition = {
     name: string
     battle_grid_size?: { x: number, y: number }
     attack_roll_resolution?: AttackRollResolutionMode
-    creatures: Array<PowerDefinitionTestCreature>
-    steps: Array<PowerDefinitionTestStep>
-    assertions: Array<PowerDefinitionTestAssertion>
+    creatures: Array<PowerTestCreatureDefinition>
+    steps: Array<PowerTestStepDefinition>
+    assertions: Array<PowerTestAssertionDefinition>
 }
 
 type Targeting =
-    Omit<IRInstructionSelectTargetMelee, "type" | "target_label"> |
-    Omit<IRInstructionSelectTargetMovement, "type" | "target_label"> |
-    Omit<IRInstructionSelectTargetAreaBurst, "type" | "target_label"> |
-    Omit<IRInstructionSelectTargetCloseBlast, "type" | "target_label"> |
-    Omit<IRInstructionSelectTargetRanged, "type" | "target_label"> |
-    Omit<IRInstructionSelectTargetLineOfSight, "type" | "target_label"> |
-    Omit<IRInstructionSelectTargetCustom, "type" | "target_label">
+    Omit<InstructionSelectTargetMeleeDefinition, "type" | "target_label"> |
+    Omit<InstructionSelectTargetMovementDefinition, "type" | "target_label"> |
+    Omit<InstructionSelectTargetAreaBurstDefinition, "type" | "target_label"> |
+    Omit<InstructionSelectTargetCloseBlastDefinition, "type" | "target_label"> |
+    Omit<InstructionSelectTargetRangedDefinition, "type" | "target_label"> |
+    Omit<InstructionSelectTargetLineOfSightDefinition, "type" | "target_label"> |
+    Omit<InstructionSelectTargetCustomDefinition, "type" | "target_label">
 
-export type IRInstruction =
+export type InstructionDefinition =
     {
         type: typeof INSTRUCTION_TYPE.APPLY_DAMAGE
         value: string
@@ -129,7 +129,7 @@ export type IRInstruction =
         value: string
         target_label: string
     } |
-    IRInstructionSelectTarget |
+    InstructionSelectTargetDefinition |
     {
         type: typeof INSTRUCTION_TYPE.WALK | typeof INSTRUCTION_TYPE.SHIFT,
         target_label: "owner",
@@ -139,13 +139,13 @@ export type IRInstruction =
         creature_a_label: string,
         creature_b_label: string,
     } | {
-    type: typeof IR_INSTRUCTION_TYPE.CONDITION,
+    type: typeof INSTRUCTION_TYPE_DEFINITION.CONDITION,
     condition: string,
-    instructions_true: Array<IRInstruction>
-    instructions_false?: Array<IRInstruction>
+    instructions_true: Array<InstructionDefinition>
+    instructions_false?: Array<InstructionDefinition>
 } | {
     type: typeof INSTRUCTION_TYPE.OPTIONS,
-    options: Array<{ text: string, instructions: Array<IRInstruction> }>
+    options: Array<{ text: string, instructions: Array<InstructionDefinition> }>
 } | ({
     type: typeof INSTRUCTION_TYPE.SAVE_VARIABLE,
     label: string,
@@ -171,7 +171,7 @@ export type IRInstruction =
     type: typeof INSTRUCTION_TYPE.SET_HIT_STATUS
     target_label: string
     status: HitStatus
-} | IRInstructionApplyStatus
+} | InstructionApplyStatusDefinition
  | {
     type: typeof INSTRUCTION_TYPE.ADD_POWERS_AS_OPTIONS
     creature: string,
@@ -204,7 +204,7 @@ export type IRApplyStatusEffect = {
     type: "trigger_instructions"
     trigger: CreatureRuleTrigger
     consume_on_trigger?: boolean
-    instructions: Array<IRInstruction>
+    instructions: Array<InstructionDefinition>
 } | {
     type: "marked"
     marker_creature: string
@@ -212,7 +212,7 @@ export type IRApplyStatusEffect = {
     type: "slowed"
 }
 
-export type IRInstructionApplyStatus = {
+export type InstructionApplyStatusDefinition = {
     type: typeof INSTRUCTION_TYPE.APPLY_STATUS,
     target_label: string,
     duration: IRStatusDuration
@@ -236,30 +236,30 @@ type IRStatusDuration = StatusDurationValue | Array<StatusDurationValue>
 export type IRCreatureTargetFilter = "enemy" | "creature" | "ally" | "self"
 export type IRCreatureTargetType = IRCreatureTargetFilter | Array<"enemy" | "ally" | "self">
 
-export type IRInstructionSelectTarget =
+export type InstructionSelectTargetDefinition =
     { type: typeof INSTRUCTION_TYPE.SELECT_TARGET, target_label: string } &
-    (IRInstructionSelectTargetMelee |
-        IRInstructionSelectTargetMovement |
-        IRInstructionSelectTargetRanged |
-        IRInstructionSelectTargetLineOfSight |
-        IRInstructionSelectTargetAreaBurst |
-        IRInstructionSelectTargetCloseBlast |
-        IRInstructionSelectTargetCustom)
+    (InstructionSelectTargetMeleeDefinition |
+        InstructionSelectTargetMovementDefinition |
+        InstructionSelectTargetRangedDefinition |
+        InstructionSelectTargetLineOfSightDefinition |
+        InstructionSelectTargetAreaBurstDefinition |
+        InstructionSelectTargetCloseBlastDefinition |
+        InstructionSelectTargetCustomDefinition)
 
-type IRInstructionSelectTargetMelee = {
+type InstructionSelectTargetMeleeDefinition = {
     targeting_type: "adjacent" | "melee_weapon"
     target_type: IRCreatureTargetType
     amount: 1,
     conditions?: Array<string>
 }
 
-type IRInstructionSelectTargetMovement = {
+type InstructionSelectTargetMovementDefinition = {
     targeting_type: "movement"
     distance: string | number
     destination_requirement?: string
 }
 
-type IRInstructionSelectTargetRanged = {
+type InstructionSelectTargetRangedDefinition = {
     targeting_type: "ranged"
     target_type: "terrain" | IRCreatureTargetType
     terrain_prerequisite?: "unoccupied"
@@ -268,14 +268,14 @@ type IRInstructionSelectTargetRanged = {
     conditions?: Array<string>
 }
 
-type IRInstructionSelectTargetLineOfSight = {
+type InstructionSelectTargetLineOfSightDefinition = {
     targeting_type: "line_of_sight"
     target_type: "terrain" | IRCreatureTargetType
     amount: 1
     conditions?: Array<string>
 }
 
-type IRInstructionSelectTargetAreaBurst = {
+type InstructionSelectTargetAreaBurstDefinition = {
     targeting_type: "area_burst"
     target_type: "creature"
     amount: "all"
@@ -283,14 +283,14 @@ type IRInstructionSelectTargetAreaBurst = {
     radius: number
 }
 
-type IRInstructionSelectTargetCloseBlast = {
+type InstructionSelectTargetCloseBlastDefinition = {
     targeting_type: "close_blast"
     target_type: "creature"
     amount: "all"
     size: number
 }
 
-type IRInstructionSelectTargetCustom = {
+type InstructionSelectTargetCustomDefinition = {
     targeting_type: "custom"
     targets: string
     target_type: IRCreatureTargetType

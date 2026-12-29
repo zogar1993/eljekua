@@ -1,4 +1,4 @@
-import {IR_INSTRUCTION_TYPE, type PowerDefinition} from "core/types";
+import {INSTRUCTION_TYPE_DEFINITION, type PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -53,7 +53,7 @@ export const power: PowerDefinition = {
                 target_label: "primary_target",
             },
             {
-                type: IR_INSTRUCTION_TYPE.CONDITION,
+                type: INSTRUCTION_TYPE_DEFINITION.CONDITION,
                 condition: "$any($active_creatures(), $and($is_ally(owner, filter_creature), $is_lower_or_equal($distance(owner, filter_creature), 5)))",
                 instructions_true: [
                     {

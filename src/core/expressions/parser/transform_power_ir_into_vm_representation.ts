@@ -1,10 +1,10 @@
 import {assert_ast_does_not_contain_keywords} from "core/expressions/parser/assert_ast_does_not_contain_keywords";
 import {to_ast} from "core/expressions/parser/to_ast";
 import {
-    IR_INSTRUCTION_TYPE,
-    type IRInstruction,
-    type IRInstructionApplyStatus,
-    type IRInstructionSelectTarget,
+    INSTRUCTION_TYPE_DEFINITION,
+    type InstructionDefinition,
+    type InstructionApplyStatusDefinition,
+    type InstructionSelectTargetDefinition,
     type IRCreatureTargetType,
     type PowerDefinition
 } from "core/types";
@@ -182,12 +182,12 @@ const is_attack_roll_resolution_mode = (resolution: AttackRollResolutionMode): A
 const standardize_attack = (text: string) =>
     ATTRIBUTE_CODES.reduce((text, attribute) => text.replaceAll(attribute, `$attr_mod_lvl(owner, "${attribute}")`), text)
 
-const transform_instructions = (instructions: Array<IRInstruction> | undefined): Array<Instruction> => {
+const transform_instructions = (instructions: Array<InstructionDefinition> | undefined): Array<Instruction> => {
     if (instructions === undefined) return []
     return instructions.flatMap(transform_generic_instruction)
 }
 
-const transform_generic_instruction = (instruction: IRInstruction): Array<Instruction> => {
+const transform_generic_instruction = (instruction: InstructionDefinition): Array<Instruction> => {
     switch (instruction.type) {
         case INSTRUCTION_TYPE.APPLY_DAMAGE: {
             const value = to_ast(instruction.value)
@@ -233,7 +233,7 @@ const transform_generic_instruction = (instruction: IRInstruction): Array<Instru
                 creature_a_label: instruction.creature_a_label,
                 creature_b_label: instruction.creature_b_label,
             }]
-        case IR_INSTRUCTION_TYPE.CONDITION:
+        case INSTRUCTION_TYPE_DEFINITION.CONDITION:
             return create_if_block({
                 condition: to_ast(instruction.condition),
                 instructions_if_true: transform_instructions(instruction.instructions_true),
@@ -409,14 +409,14 @@ const parse_target = (target_type: IRCreatureTargetType | "terrain") =>
         : parse_creature_target(target_type)
 
 const transform_select_target_ir = (
-    props: Omit<IRInstructionSelectTarget, "type" | "target_label">,
+    props: Omit<InstructionSelectTargetDefinition, "type" | "target_label">,
     attack_roll: InstructionAttackRollParams | null = null,
 ): InstructionSelectTarget => {
     const ir = {
         type: INSTRUCTION_TYPE.SELECT_TARGET,
         target_label: PRIMARY_TARGET_LABEL,
         ...props
-    } as IRInstructionSelectTarget
+    } as InstructionSelectTargetDefinition
 
     if (ir.targeting_type === "area_burst")
         return {
@@ -505,7 +505,7 @@ const transform_select_target_ir = (
     assert_unreachable(`"${ir.targeting_type}" is not a valid "select_target" targeting_type`)
 }
 
-const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): InstructionApplyStatus["status"] => {
+const transform_apply_status_ir = (status: InstructionApplyStatusDefinition["status"]): InstructionApplyStatus["status"] => {
     switch (status.type) {
         case "grant_combat_advantage":
             return {type: "grant_combat_advantage"}

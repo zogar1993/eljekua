@@ -1,4 +1,4 @@
-import {IR_INSTRUCTION_TYPE, type PowerDefinition} from "core/types";
+import {INSTRUCTION_TYPE_DEFINITION, type PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -47,7 +47,7 @@ export const power: PowerDefinition = {
             },
             //TODO these instructions could be simplified to "attempt select target" or something that can be transformed at transform time
             {
-                type: IR_INSTRUCTION_TYPE.CONDITION,
+                type: INSTRUCTION_TYPE_DEFINITION.CONDITION,
                 condition: '$is_greater($count($filter_creatures($adjacent_creatures(owner), $and($are_enemies(owner, filter_creature), $not($equals(filter_creature, primary_target))))), 0)',
                 instructions_true: [
                     {
