@@ -1,4 +1,11 @@
-import {cast_boolean, cast_creature, cast_creatures, cast_number_resolved_expr, cast_power, cast_attack_d20_rolls} from "core/game_state/GameQueries";
+import {
+    cast_boolean,
+    cast_creature,
+    cast_creatures,
+    cast_number_resolved_expr,
+    cast_power,
+    cast_attack_d20_rolls
+} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionAssessAttackHitStatus} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
@@ -9,8 +16,7 @@ import {to_hit_status_number} from "core/virtual_machine/expressions/hit_status_
 import {has_combat_advantage} from "core/battlegrid/queries/has_combat_advantage";
 import {add_numbers_resolved} from "core/virtual_machine/expressions/number_utils";
 import {get_creature_defense_for_attack} from "core/character_sheet/get_creature_defense";
-import {assert_is_not_undefined} from "stdlib/assert";
-import {VMState} from "core/virtual_machine/VMState";
+import {assert_has_length_one, assert_is_not_undefined} from "stdlib/assert";
 
 export const interpret_assess_attack_hit_status = (props: InterpretInstructionProps<InstructionAssessAttackHitStatus>) => {
     const {instruction, game_state, game_queries, game_events} = props
@@ -34,8 +40,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
         attack_parts.push({type: "number_resolved", value: d20_value, description: "d20"})
 
         for (const {rule} of attacker.statuses.get("gain_attack_bonus")) {
-            game_state.vm_state.set_variables(rule.variables)
-
+            vm_state.add_scoped_instruction_frame({instructions: [], variables: rule.variables})
             if (rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))) {
                 const part = cast_number_resolved_expr(game_queries.evaluate(rule.value))
                 attack_parts.push({
@@ -44,6 +49,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
                     description: rule.name ?? part.description,
                 })
             }
+            vm_state.pop_instruction_frame()
         }
 
         remove_creature_statuses({
@@ -55,7 +61,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
         if (has_combat_advantage({attacker, defender, battle_grid, game_queries, vm_state}))
             attack_parts.push(COMBAT_ADVANTAGE)
 
-        attack_parts.push(...get_mark_attack_penalty_parts({attacker, attack_targets: defenders, vm_state}))
+        attack_parts.push(...get_mark_attack_penalty_parts({creature: attacker, targets: defenders}))
 
         const attack = add_numbers_resolved(attack_parts)
 
@@ -103,36 +109,22 @@ const get_hit_status = ({
         : is_critical_range ? HIT_STATUS.HIT : HIT_STATUS.MISS
 }
 
-
-const MARK_PENALTY_PART: ExprNumberResolved = {
-    type: "number_resolved",
-    value: -2,
-    description: "Mark",
-}
-
-const get_mark_attack_penalty_parts = ({
-                                                  attacker,
-                                                  attack_targets,
-                                                  vm_state,
-                                              }: {
-    attacker: Creature
-    attack_targets: Array<Creature>
-    vm_state: VMState
+const get_mark_attack_penalty_parts = ({creature, targets}: {
+    creature: Creature
+    targets: Array<Creature>
 }): Array<ExprNumberResolved> => {
-    const parts: Array<ExprNumberResolved> = []
+    const marked_statuses = creature.statuses.get("marked")
 
-    for (const {rule} of attacker.statuses.get("marked")) {
-        vm_state.set_variables(rule.variables)
-        const marker_creature = rule.variables[SYSTEM_KEYWORD.MARKER_CREATURE]
-        if (marker_creature === undefined) continue
+    if (marked_statuses.length === 0) return []
 
-        const marking_creatures = cast_creatures(marker_creature)
-        const attack_includes_marker = attack_targets.some(target =>
-            marking_creatures.some(marker => marker.id === target.id))
+    assert_has_length_one(marked_statuses)
+    const marker = cast_creature(marked_statuses[0].rule.variables[SYSTEM_KEYWORD.MARKER_CREATURE])
 
-        if (!attack_includes_marker)
-            parts.push(MARK_PENALTY_PART)
-    }
+    if (targets.some(target => target.id === marker.id)) return []
 
-    return parts
+    return [{
+        type: "number_resolved",
+        value: -2,
+        description: "Mark",
+    }]
 }
