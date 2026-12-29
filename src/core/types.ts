@@ -81,6 +81,8 @@ export type IRPowerTestAssertion =
     | { assert: "position", creature: string, at: Position }
     | { assert: "hp", creature: string, hp_current: number }
     | { assert: "hp_at_least", creature: string, hp_current: number }
+    | { assert: "temporary_hit_points", creature: string, value: number }
+    | { assert: "creature_can_be_targeted", creature: string, value: boolean }
     | { assert: "defense_against", defender: string, attacker: string, defense: DefenseCode, value: number }
     | { assert: "has_combat_advantage", attacker: string, defender: string, value: boolean }
     | { assert: "status_count", creature: string, rule_type: StatusRuleType, count: number, trigger?: CreatureRuleTrigger }

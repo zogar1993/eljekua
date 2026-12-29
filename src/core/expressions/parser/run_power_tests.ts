@@ -251,6 +251,19 @@ const run_assertion = ({
         case "hp":
             assert_are_equal(get_creature(assertion.creature).data.hp_current, assertion.hp_current)
             break
+        case "temporary_hit_points":
+            assert_are_equal(get_creature(assertion.creature).temporary_hit_points, assertion.value)
+            break
+        case "creature_can_be_targeted": {
+            const interaction = context.game_state.available_interaction.get_current()
+            assert_is_type(interaction, INTERACTION_TYPE.SELECT_CREATURE)
+            const creature = get_creature(assertion.creature)
+            const is_targetable = interaction.clickable.some(position =>
+                positions_share_surface(position, creature.data.position),
+            )
+            assert_are_equal(is_targetable, assertion.value)
+            break
+        }
         case "hp_at_least": {
             const hp_current = get_creature(assertion.creature).data.hp_current
             assert(
