@@ -32,7 +32,7 @@ export function assert_is_not_empty<T>(array: Array<T>) {
     if (array.length === 0) throw new AssertionError(`Expected array to not be empty.`)
 }
 
-export function assert_has_length_one<T>(array: Array<T>): asserts array is [T] {
+export function assert_has_length_one<T>(array: ReadonlyArray<T>): asserts array is [T] {
     if (array.length !== 1) throw new AssertionError(`Expected array to have length 1, got ${array.length}`)
 }
 
