@@ -15,7 +15,7 @@ export const interpret_apply_status = ({
                                        }: InterpretInstructionProps<InstructionApplyStatus>) => {
     const {vm_state} = game_state
     const targets = cast_creatures(game_queries.evaluate(instruction.target))
-    const power_owner = vm_state.get_acting_creature()
+    const power_owner = cast_creature(vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
 
 
     for (const target of targets) {
@@ -24,12 +24,12 @@ export const interpret_apply_status = ({
             target.statuses.remove(status => status.rule.type === "marked")
 
         const variables = transform_record_values(instruction.variables, (label) => vm_state.get_variable(label))
-        vm_state.add_scoped_instruction_frame({instructions: [], variables})
-        variables[SYSTEM_KEYWORD.STATUS_AUTHOR] = vm_state.get_variable(SYSTEM_KEYWORD.OWNER)
+        variables[SYSTEM_KEYWORD.STATUS_AUTHOR] = {type: "creatures", value: [power_owner]}
         variables[SYSTEM_KEYWORD.STATUS_BEARER] = {type: "creatures", value: [target]}
+        vm_state.add_scoped_instruction_frame({instructions: [], variables})
 
         const rule = interpret_creature_rule({instruction, game_queries, variables})
-        const durations = interpret_duration({duration: instruction.duration, power_owner, variables})
+        const durations = interpret_duration({duration: instruction.duration, variables})
 
         vm_state.pop_instruction_frame()
 
@@ -37,9 +37,8 @@ export const interpret_apply_status = ({
     }
 }
 
-const interpret_duration = ({duration, power_owner, variables}: {
+const interpret_duration = ({duration, variables}: {
     duration: InstructionApplyStatus["duration"],
-    power_owner: Creature,
     variables: Record<string, Expr>,
 }): Array<StatusDuration> => {
     return duration.map(duration => {
@@ -47,7 +46,7 @@ const interpret_duration = ({duration, power_owner, variables}: {
             case "until_start_of_your_next_turn":
                 return {
                     until: "turn_start",
-                    creature: power_owner
+                    creature: cast_creature(variables[SYSTEM_KEYWORD.STATUS_AUTHOR])
                 }
             case "until_start_of_next_turn":
                 return {
@@ -56,7 +55,7 @@ const interpret_duration = ({duration, power_owner, variables}: {
             case "until_end_of_your_next_turn":
                 return {
                     until: "next_turn_end",
-                    creature: power_owner
+                    creature: cast_creature(variables[SYSTEM_KEYWORD.STATUS_AUTHOR])
                 }
             case "until_your_next_attack_roll_against_target":
                 return {
@@ -89,7 +88,7 @@ const interpret_creature_rule = ({instruction, game_queries, variables}: {
         case "slowed":
         case "marked":
         case "trigger_instructions":
-            //TODO sus, gain resistance and gain vulnerability are working differently here
+        //TODO sus, gain resistance and gain vulnerability are working differently here
         case "gain_resistance":
         case "gain_vulnerability":
         case "gain_attack_bonus":
