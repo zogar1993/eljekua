@@ -63,8 +63,8 @@ export const power: IRPower = {
                 target_label: "blessed_creature",
                 duration: "until_end_of_your_next_turn",
                 status: {
-                    type: "gain_resistance" as const,
-                    value: '$attr_mod(owner, "con")',
+                    type: "gain_resistance",
+                    value: '$attr_mod(status_author, "con")',
                 },
             },
         ],
