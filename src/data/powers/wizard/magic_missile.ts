@@ -1,8 +1,8 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 
-export const power: IRPower = {
+export const power: PowerDefinition = {
     name: "Magic Missile",
     type: {
         action: "standard",

@@ -12,9 +12,9 @@ import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {INTERACTION_NONE, INTERACTION_TYPE} from "core/interactions/Interactions";
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 
-const SCALED_ATTACK_IR: IRPower = {
+const SCALED_ATTACK_IR: PowerDefinition = {
     name: "Scaled Attack",
     type: {action: "standard", cooldown: "at-will", attack: true},
     targeting: {targeting_type: "melee_weapon", target_type: "enemy", amount: 1},

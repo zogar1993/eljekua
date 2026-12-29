@@ -1,8 +1,8 @@
-import type {IRCreatureRuleGainAttackBonus, IRPower} from "core/types";
+import type {IRCreatureRuleGainAttackBonus, PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {Monster} from "data/monsters/Monster";
 
-const spear: IRPower = {
+const spear: PowerDefinition = {
     name: "Spear",
     type: {
         action: "standard",
@@ -29,7 +29,7 @@ const spear: IRPower = {
     },
 }
 
-const shifty: IRPower = {
+const shifty: PowerDefinition = {
     name: "Shifty",
     type: {
         action: "minor",

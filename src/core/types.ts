@@ -17,7 +17,7 @@ export const IR_INSTRUCTION_TYPE = {
     CONDITION: "condition",
 } as const
 
-export type IRPowerDamage =
+export type PowerDamageDefinition =
     | string
     | {
         lvl_1: string,
@@ -25,7 +25,7 @@ export type IRPowerDamage =
         lvl_21?: string
     }
 
-export type IRPower = {
+export type PowerDefinition = {
     name: string
     class?: string
     level?: number
@@ -38,7 +38,7 @@ export type IRPower = {
         traits?: Array<"melee_basic_attack">
     }
     prerequisites?: Array<string>,
-    damage?: IRPowerDamage
+    damage?: PowerDamageDefinition
     targeting?: Targeting,
     trigger?: IRTrigger,
     roll?: {
@@ -49,10 +49,10 @@ export type IRPower = {
         miss?: Array<IRInstruction>
     }
     effect?: Array<IRInstruction>
-    tests?: Array<IRPowerTest>
+    tests?: Array<PowerDefinitionTest>
 }
 
-export type IRPowerTestCreature = {
+export type PowerDefinitionTestCreature = {
     name: string
     role?: "owner"
     position: Position
@@ -67,7 +67,7 @@ export type IRPowerTestCreature = {
     archetypes?: Array<string>
 }
 
-export type IRPowerTestStep =
+export type PowerDefinitionTestStep =
     | { step: "start_battle" }
     | { step: "set_turn", creature: string }
     | { step: "select_option", creature: string, option: string }
@@ -77,7 +77,7 @@ export type IRPowerTestStep =
     | { step: "select_area", creature: string, center: PositionFootprintOne }
     | { step: "grant_actions", creature: string, actions: Array<ActionType> }
 
-export type IRPowerTestAssertion =
+export type PowerDefinitionTestAssertion =
     | { assert: "position", creature: string, at: Position }
     | { assert: "hp", creature: string, hp_current: number }
     | { assert: "hp_at_least", creature: string, hp_current: number }
@@ -92,13 +92,13 @@ export type IRPowerTestAssertion =
     | { assert: "interaction", type: InteractionType }
     | { assert: "can_select_option", option: string }
 
-export type IRPowerTest = {
+export type PowerDefinitionTest = {
     name: string
     battle_grid_size?: { x: number, y: number }
     attack_roll_resolution?: AttackRollResolutionMode
-    creatures: Array<IRPowerTestCreature>
-    steps: Array<IRPowerTestStep>
-    assertions: Array<IRPowerTestAssertion>
+    creatures: Array<PowerDefinitionTestCreature>
+    steps: Array<PowerDefinitionTestStep>
+    assertions: Array<PowerDefinitionTestAssertion>
 }
 
 type Targeting =
@@ -150,7 +150,7 @@ export type IRInstruction =
     type: typeof INSTRUCTION_TYPE.SAVE_VARIABLE,
     label: string,
 } & (
-    { value: string } | { power: IRPower }
+    { value: string } | { power: PowerDefinition }
 )) | {
     type: "push",
     amount: number | string,

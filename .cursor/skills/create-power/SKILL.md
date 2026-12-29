@@ -13,9 +13,9 @@ Powers are IR data modules under `src/data/powers/`. A power file alone is not e
 ## @workflow
 
 1. **Find a template** — locate the closest existing power in `src/data/powers/<class>/` (same class, similar mechanics). Copy its structure.
-2. **Create the file** — `src/data/powers/<class>/<snake_case_name>.ts`, export `export const power: IRPower`. Map card text to IR fields (`type`, `targeting`, `roll`, `damage`, `effect`, `keywords`). Read `specs/` when the mechanic touches damage, triggers, or combat advantage.
+2. **Create the file** — `src/data/powers/<class>/<snake_case_name>.ts`, export `export const power: PowerDefinition`. Map card text to IR fields (`type`, `targeting`, `roll`, `damage`, `effect`, `keywords`). Read `specs/` when the mechanic touches damage, triggers, or combat advantage.
 3. **Wire `src/main.ts`** — import the power and add it to the matching demo character's `transform_ir_powers([...])` array (cleric powers → `maik`, fighter → `bob`). **Skipping this step leaves the power invisible in the running app.**
-4. **Bundled tests** — when behavior is non-trivial, add a `tests` array on the `IRPower` (see `blessing_of_law.ts`). Tests auto-run via `bundled_power_tests.spec.ts`; no separate test file.
+4. **Bundled tests** — when behavior is non-trivial, add a `tests` array on the `PowerDefinition` (see `blessing_of_law.ts`). Tests auto-run via `bundled_power_tests.spec.ts`; no separate test file.
 5. Run `npm test -- --testPathPatterns=bundled_power_tests`.
 6. Run `@checklist` from `eljekua-conventions` (includes mandatory `git add` for new files).
 

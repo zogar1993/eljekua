@@ -1,7 +1,7 @@
-import {IR_INSTRUCTION_TYPE, type IRPower} from "core/types";
+import {IR_INSTRUCTION_TYPE, type PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 
-export const power: IRPower = {
+export const power: PowerDefinition = {
     name: "Reaping Strike",
     description: "You punctuate your scything attacks with wicked jabs and small cutting blows that slip through your enemy's defenses.",
     type: {

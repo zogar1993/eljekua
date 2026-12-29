@@ -1,4 +1,4 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 
 const ARDENT_POSITION = {x: 0, y: 1, footprint: 1} as const
@@ -13,7 +13,7 @@ const close_wounds_setup = [
     {step: "select_option" as const, creature: "ardent", option: "Close Wounds"},
 ]
 
-export const power: IRPower = {
+export const power: PowerDefinition = {
     name: "Close Wounds",
     class: "Ardent",
     level: 2,

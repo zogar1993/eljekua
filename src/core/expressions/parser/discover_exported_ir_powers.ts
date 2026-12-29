@@ -1,7 +1,7 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {AssertionError} from "stdlib/AssertionError";
 
-export const is_ir_power = (value: unknown): value is IRPower => {
+export const is_ir_power = (value: unknown): value is PowerDefinition => {
     if (typeof value !== "object" || value === null) return false
 
     const candidate = value as Record<string, unknown>
@@ -18,7 +18,7 @@ export const is_ir_power = (value: unknown): value is IRPower => {
     return true
 }
 
-export const is_monster = (value: unknown): value is { powers: Array<IRPower> } => {
+export const is_monster = (value: unknown): value is { powers: Array<PowerDefinition> } => {
     if (typeof value !== "object" || value === null) return false
 
     const candidate = value as Record<string, unknown>
@@ -29,8 +29,8 @@ export const is_monster = (value: unknown): value is { powers: Array<IRPower> } 
     return candidate.powers.every(power => is_ir_power(power))
 }
 
-export const collect_ir_powers_from_exports = (module_exports: Record<string, unknown>): Array<IRPower> => {
-    const powers: Array<IRPower> = []
+export const collect_ir_powers_from_exports = (module_exports: Record<string, unknown>): Array<PowerDefinition> => {
+    const powers: Array<PowerDefinition> = []
 
     for (const value of Object.values(module_exports)) {
         if (is_ir_power(value))
@@ -40,8 +40,8 @@ export const collect_ir_powers_from_exports = (module_exports: Record<string, un
     return powers
 }
 
-export const collect_ir_powers_from_monster_module_exports = (module_exports: Record<string, unknown>): Array<IRPower> => {
-    const powers: Array<IRPower> = []
+export const collect_ir_powers_from_monster_module_exports = (module_exports: Record<string, unknown>): Array<PowerDefinition> => {
+    const powers: Array<PowerDefinition> = []
 
     for (const value of Object.values(module_exports)) {
         if (!is_monster(value)) continue
@@ -53,7 +53,7 @@ export const collect_ir_powers_from_monster_module_exports = (module_exports: Re
     return powers
 }
 
-export const assert_ir_powers_have_unique_names = (powers: Array<IRPower>): void => {
+export const assert_ir_powers_have_unique_names = (powers: Array<PowerDefinition>): void => {
     const seen = new Set<string>()
 
     for (const power of powers) {
@@ -64,5 +64,5 @@ export const assert_ir_powers_have_unique_names = (powers: Array<IRPower>): void
     }
 }
 
-export const collect_ir_powers_with_bundled_tests = (powers: Array<IRPower>): Array<IRPower> =>
+export const collect_ir_powers_with_bundled_tests = (powers: Array<PowerDefinition>): Array<PowerDefinition> =>
     powers.filter(power => power.tests !== undefined && power.tests.length > 0)

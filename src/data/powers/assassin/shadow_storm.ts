@@ -1,4 +1,4 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -22,7 +22,7 @@ const hit_enemy_setup = [
     {step: "select_hit" as const, creature: "assassin", target: "enemy", hit_status: HIT_STATUS.HIT},
 ]
 
-export const power: IRPower = {
+export const power: PowerDefinition = {
     name: "Shadow Storm",
     class: "Assassin",
     level: 1,

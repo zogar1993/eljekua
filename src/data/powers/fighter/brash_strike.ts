@@ -1,7 +1,7 @@
-import {IR_INSTRUCTION_TYPE, type IRPower} from "core/types";
+import {IR_INSTRUCTION_TYPE, type PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 
-export const power: IRPower = {
+export const power: PowerDefinition = {
     name: "Brash Strike",
     description: "With a battle cry, you throw your whole body behind your attack.",
     type: {

@@ -1,7 +1,7 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 
-export const power: IRPower = {
+export const power: PowerDefinition = {
     name: "Shift",
     type: {
         action: "movement",

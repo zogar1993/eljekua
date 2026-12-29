@@ -6,7 +6,7 @@ import {
     type IRInstructionApplyStatus,
     type IRInstructionSelectTarget,
     type IRCreatureTargetType,
-    type IRPower
+    type PowerDefinition
 } from "core/types";
 import {ATTRIBUTE_CODES} from "core/character_sheet/attributes";
 import type {
@@ -37,7 +37,7 @@ import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 const PRIMARY_TARGET_LABEL = "primary_target"
 const PRIMARY_DAMAGE_LABEL = "primary_damage"
 const HIT_STATUS_INDEX_LABEL = "hit_status_index"
-export const transform_power_ir_into_vm_representation = (power: IRPower): Power => {
+export const transform_power_ir_into_vm_representation = (power: PowerDefinition): Power => {
     const attack_roll_params = power.roll ? create_attack_roll_params(power.roll) : null
     const instructions: Array<Instruction> = [
         ...(power.targeting ? [transform_select_target_ir(power.targeting, attack_roll_params)] : []),
@@ -106,13 +106,13 @@ export const TRIGGER_INTERCEPTION = {
 
 export type TriggerInterception = typeof TRIGGER_INTERCEPTION[keyof typeof TRIGGER_INTERCEPTION]
 
-const create_attack_roll_params = (roll: Required<IRPower>["roll"]): InstructionAttackRollParams => ({
+const create_attack_roll_params = (roll: Required<PowerDefinition>["roll"]): InstructionAttackRollParams => ({
     attack: to_ast(standardize_attack(roll.attack)),
     defense: roll.defense,
     defender_label: PRIMARY_TARGET_LABEL,
 })
 
-const transform_primary_roll = (roll: Required<IRPower>["roll"]): Array<Instruction> => {
+const transform_primary_roll = (roll: Required<PowerDefinition>["roll"]): Array<Instruction> => {
     const attack_roll_params = create_attack_roll_params(roll)
     const before_attack_roll_consequences = transform_instructions(roll.before_consequences)
     const attack_roll_consequences = transform_attack_roll_consequences({
@@ -323,7 +323,7 @@ const transform_generic_instruction = (instruction: IRInstruction): Array<Instru
     }
 }
 
-const transform_primary_damage = (damage: NonNullable<IRPower["damage"]>): Array<Instruction> => {
+const transform_primary_damage = (damage: NonNullable<PowerDefinition["damage"]>): Array<Instruction> => {
     if (typeof damage === "string") {
         return [{
             type: INSTRUCTION_TYPE.SAVE_VARIABLE,
@@ -363,7 +363,7 @@ const transform_primary_damage = (damage: NonNullable<IRPower["damage"]>): Array
     }) : below_lvl_21_block
 }
 
-const transform_trigger = (trigger: NonNullable<IRPower["trigger"]>): Trigger => {
+const transform_trigger = (trigger: NonNullable<PowerDefinition["trigger"]>): Trigger => {
     const conditions = trigger.conditions.map(x => to_ast(x))
 
     for (const condition of conditions)
@@ -557,7 +557,7 @@ const transform_apply_status_ir = (status: IRInstructionApplyStatus["status"]): 
 
 const TRIGGER_ACTION_TYPES = [ACTION_TYPE.IMMEDIATE, ACTION_TYPE.OPPORTUNITY, ACTION_TYPE.FREE_ATTACK] as Array<ActionType>
 
-const validate_trigger_ir = (power: IRPower) => {
+const validate_trigger_ir = (power: PowerDefinition) => {
     const trigger = power.trigger
     if (trigger === undefined) return
 

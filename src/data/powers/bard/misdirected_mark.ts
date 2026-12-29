@@ -1,4 +1,4 @@
-import {IR_INSTRUCTION_TYPE, type IRPower} from "core/types";
+import {IR_INSTRUCTION_TYPE, type PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -22,7 +22,7 @@ const THREE_CREATURE_SETUP = [
     {name: "enemy", position: ENEMY_POSITION, team: 2},
 ] as const
 
-export const power: IRPower = {
+export const power: PowerDefinition = {
     name: "Misdirected Mark",
     class: "Bard",
     level: 1,

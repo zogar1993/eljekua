@@ -13,10 +13,10 @@ import {create_add_creature_to_game} from "core/use_cases/add_creature_to_game";
 import {create_start_battle} from "core/use_cases/start_battle";
 import {create_set_current_turn_to_creature} from "core/use_cases/gameplay/set_current_turn_to_creature";
 import type {
-    IRPowerTest,
-    IRPowerTestAssertion,
-    IRPowerTestCreature,
-    IRPowerTestStep,
+    PowerDefinitionTest,
+    PowerDefinitionTestAssertion,
+    PowerDefinitionTestCreature,
+    PowerDefinitionTestStep,
 } from "core/types";
 import {INTERACTION_NONE, INTERACTION_TYPE} from "core/interactions/Interactions";
 import {ATTRIBUTES} from "core/character_sheet/attributes";
@@ -37,7 +37,7 @@ import {AssertionError} from "stdlib/AssertionError";
 export const run_power_test = ({power_name, power, test}: {
     power_name: string,
     power: Power,
-    test: IRPowerTest,
+    test: PowerDefinitionTest,
 }) => {
     try {
         const context = create_power_test_context(test)
@@ -57,7 +57,7 @@ export const run_power_test = ({power_name, power, test}: {
 
 type PowerTestContext = ReturnType<typeof create_power_test_context>
 
-const create_power_test_context = (test: IRPowerTest) => {
+const create_power_test_context = (test: PowerDefinitionTest) => {
     const game_events = create_game_events()
     const game_state = create_game_state({
         game_events,
@@ -88,7 +88,7 @@ const setup_creatures = ({
                              power,
                          }: {
     context: PowerTestContext,
-    test: IRPowerTest,
+    test: PowerDefinitionTest,
     power: Power,
 }) => {
     const result = new Map<string, Creature>()
@@ -110,7 +110,7 @@ const create_creature_data_from_ir = ({
                                           creature_ir,
                                           power,
                                       }: {
-    creature_ir: IRPowerTestCreature,
+    creature_ir: PowerDefinitionTestCreature,
     power: Power,
 }): CreatureData => ({
     name: creature_ir.name,
@@ -148,7 +148,7 @@ const execute_steps = ({
                        }: {
     context: PowerTestContext,
     creatures: Map<string, Creature>,
-    steps: Array<IRPowerTestStep>,
+    steps: Array<PowerDefinitionTestStep>,
 }) => {
     for (const step of steps)
         execute_step({context, creatures, step})
@@ -161,7 +161,7 @@ const execute_step = ({
                       }: {
     context: PowerTestContext,
     creatures: Map<string, Creature>,
-    step: IRPowerTestStep,
+    step: PowerDefinitionTestStep,
 }) => {
     const get_creature = (name: string): Creature => {
         const creature = creatures.get(name)
@@ -220,7 +220,7 @@ const run_assertions = ({
                         }: {
     context: PowerTestContext,
     creatures: Map<string, Creature>,
-    assertions: Array<IRPowerTestAssertion>,
+    assertions: Array<PowerDefinitionTestAssertion>,
 }) => {
     for (const assertion of assertions)
         run_assertion({context, creatures, assertion})
@@ -233,7 +233,7 @@ const run_assertion = ({
                        }: {
     context: PowerTestContext,
     creatures: Map<string, Creature>,
-    assertion: IRPowerTestAssertion,
+    assertion: PowerDefinitionTestAssertion,
 }) => {
     const get_creature = (name: string): Creature => {
         const creature = creatures.get(name)

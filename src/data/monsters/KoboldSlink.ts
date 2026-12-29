@@ -1,4 +1,4 @@
-import type {IRCreatureRuleRestrictTargeting, IRPower} from "core/types";
+import type {IRCreatureRuleRestrictTargeting, PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {Monster} from "data/monsters/Monster";
 
@@ -7,7 +7,7 @@ const SLINKS_BOON: IRCreatureRuleRestrictTargeting = {
     targetable_when: "$is_lower_or_equal($distance(trigger_activator, trigger_owner), $min($map(targets, x, $distance(x, trigger_activator))))",
 }
 
-const spear: IRPower = {
+const spear: PowerDefinition = {
     name: "Spear",
     type: {
         action: "standard",
@@ -34,7 +34,7 @@ const spear: IRPower = {
     },
 }
 
-const shift_and_slide: IRPower = {
+const shift_and_slide: PowerDefinition = {
     name: "Shift and Slide",
     type: {
         action: "minor",

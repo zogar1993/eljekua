@@ -1,4 +1,4 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -27,7 +27,7 @@ const crit_with_melee_basic_attack = (
     {step: "select_hit" as const, creature: attacker, target, hit_status: HIT_STATUS.CRIT},
 ]
 
-const sacrificial_dagger: IRPower = {
+const sacrificial_dagger: PowerDefinition = {
     name: "Sacrificial Dagger",
     type: {
         action: "standard",
@@ -54,7 +54,7 @@ const sacrificial_dagger: IRPower = {
     },
 }
 
-const unholy_vigor: IRPower = {
+const unholy_vigor: PowerDefinition = {
     name: "Unholy Vigor",
     type: {
         action: "free_attack",

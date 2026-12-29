@@ -1,8 +1,8 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {Monster} from "data/monsters/Monster";
 
-const dagger: IRPower = {
+const dagger: PowerDefinition = {
     name: "Dagger",
     type: {
         action: "standard",
@@ -30,7 +30,7 @@ const dagger: IRPower = {
 }
 
 // Sling range not listed on the stat block; using short range only.
-const sling: IRPower = {
+const sling: PowerDefinition = {
     name: "Sling",
     type: {
         action: "standard",
@@ -57,7 +57,7 @@ const sling: IRPower = {
     },
 }
 
-const shifty: IRPower = {
+const shifty: PowerDefinition = {
     name: "Shifty",
     type: {
         action: "minor",
@@ -77,7 +77,7 @@ const shifty: IRPower = {
     ],
 }
 
-// const special_shot: IRPower = {
+// const special_shot: PowerDefinition = {
 //     name: "Special Shot",
 //     type: {
 //         action: "standard",

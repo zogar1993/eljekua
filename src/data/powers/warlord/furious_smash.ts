@@ -1,4 +1,4 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -31,7 +31,7 @@ const ally_attacks_enemy_miss = [
 /** After warlord smash (2 damage), ally melee 1W+STR (22) without CHA damage bonus */
 const ENEMY_HP_AFTER_MISS_THEN_ALLY_HIT_WITHOUT_DAMAGE_BONUS = -14
 
-export const power: IRPower = {
+export const power: PowerDefinition = {
     name: "Furious Smash",
     class: "Warlord",
     level: 1,

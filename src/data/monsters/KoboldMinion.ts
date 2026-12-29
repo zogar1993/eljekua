@@ -1,8 +1,8 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {Monster} from "data/monsters/Monster";
 
-const javelin_melee: IRPower = {
+const javelin_melee: PowerDefinition = {
     name: "Javelin",
     type: {
         action: "standard",
@@ -30,7 +30,7 @@ const javelin_melee: IRPower = {
 }
 
 // Ranged 10/20 — long range (20) not implemented; using short range only.
-const javelin_ranged: IRPower = {
+const javelin_ranged: PowerDefinition = {
     name: "Javelin (Ranged)",
     type: {
         action: "standard",
@@ -57,7 +57,7 @@ const javelin_ranged: IRPower = {
     },
 }
 
-const shifty: IRPower = {
+const shifty: PowerDefinition = {
     name: "Shifty",
     type: {
         action: "minor",

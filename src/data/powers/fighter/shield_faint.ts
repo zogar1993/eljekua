@@ -1,7 +1,7 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 
-export const power: IRPower = {
+export const power: PowerDefinition = {
     name: "Shield Feint",
     description: "With subtle movements and misdirection, you use your shield to keep your opponent unsure about your next attack.",
     keywords: ["Martial", "Weapon"],

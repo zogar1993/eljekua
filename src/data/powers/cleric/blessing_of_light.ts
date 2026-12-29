@@ -1,4 +1,4 @@
-import type {IRPower} from "core/types";
+import type {PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -35,7 +35,7 @@ const enemy_attack_cleric = [
 
 const CONSTITUTION_MODIFIER = 2
 
-export const power: IRPower = {
+export const power: PowerDefinition = {
     name: "Blessing of Light",
     class: "Cleric",
     level: 1,

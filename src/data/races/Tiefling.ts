@@ -1,6 +1,6 @@
 import {SKILLS} from "core/character_sheet/skills";
 import type {Position} from "core/battlegrid/Position";
-import type {IRCreatureRuleGainAttackBonus, IRCreatureRuleGainResistance, IRPower} from "core/types";
+import type {IRCreatureRuleGainAttackBonus, IRCreatureRuleGainResistance, PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -45,7 +45,7 @@ const tiefling_bloodhunt: IRCreatureRuleGainAttackBonus = {
     conditions: ["$is_bloodied(defender)"],
 }
 
-export const infernal_wrath: IRPower = {
+export const infernal_wrath: PowerDefinition = {
     name: "Infernal Wrath",
     description: "You call upon the hellfire burning in your soul to punish your enemy.",
     type: {
