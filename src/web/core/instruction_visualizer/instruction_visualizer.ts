@@ -61,7 +61,7 @@ export const create_instruction_visualizer = ({game_events}: { game_events: Game
             html_content.append(frame.separator)
         }
 
-        if (!core_frame.is_child && variables.size > 0) {
+        if (!core_frame.shares_variables_scope_with_parent && variables.size > 0) {
             ensure_variables_section(frame, html_content)
 
             for (const [name, value] of variables) {
@@ -119,7 +119,7 @@ export type InstructionVisualizer = ReturnType<typeof create_instruction_visuali
 
 const get_variables_frame = (frame_elements: Array<FrameElements>) => {
     for (let i = frame_elements.length - 1; i >= 0; i--) {
-        if (!frame_elements[i].core_frame.is_child)
+        if (!frame_elements[i].core_frame.shares_variables_scope_with_parent)
             return frame_elements[i]
     }
     return null

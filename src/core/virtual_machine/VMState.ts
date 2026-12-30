@@ -3,10 +3,9 @@ import type {Instruction} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import type {GameEvents} from "core/events/GameEvents";
 import {
-    assert_are_equal,
     assert_has_length_one,
     assert_is_not_empty,
-    assert_is_not_null,
+    assert_is_not_null, assert_is_not_undefined,
     assert_is_type,
     assert_unreachable,
 } from "stdlib/assert";
@@ -52,8 +51,7 @@ export const create_vm_state = ({game_events}: { game_events: GameEvents }) => {
         const frame = {
             instructions,
             current_instruction: 0,
-            variable_scope_index: variable_scopes.length,
-            is_child: false
+            shares_variables_scope_with_parent: false,
         }
         push_variable_scope(variables)
         instruction_frames.push(frame)
@@ -67,11 +65,8 @@ export const create_vm_state = ({game_events}: { game_events: GameEvents }) => {
         const frame = {
             instructions,
             current_instruction: 0,
-            variable_scope_index: variable_scopes.length - 1,
-            is_child: true
+            shares_variables_scope_with_parent: true,
         }
-
-        assert_are_equal(frame.variable_scope_index, get_current_frame().variable_scope_index)
 
         instruction_frames.push(frame)
 
@@ -84,10 +79,10 @@ export const create_vm_state = ({game_events}: { game_events: GameEvents }) => {
     }
 
     const pop_instruction_frame = () => {
-        assert_is_not_empty(instruction_frames)
         const frame = instruction_frames.pop()
+        assert_is_not_undefined(frame)
 
-        if (!frame!.is_child) {
+        if (!frame.shares_variables_scope_with_parent) {
             assert_is_not_empty(variable_scopes)
             variable_scopes.pop()
         }
@@ -153,6 +148,5 @@ export type VMState = ReturnType<typeof create_vm_state>
 export type InstructionFrame = {
     current_instruction: number
     instructions: ReadonlyArray<Instruction>
-    variable_scope_index: number
-    is_child: boolean
+    shares_variables_scope_with_parent: boolean
 }
