@@ -60,6 +60,11 @@ export const INSTRUCTION_TYPE = {
 - Absolute imports from `src` root (`core/...`, `stdlib/...`, `web/...`). No `../` paths.
 - Use `import type { ... }` for type-only imports.
 
+## @module-local
+
+- If a function is only used in **one** module, keep it **in that file** (module-private, not exported). Do not add a shared file for a single consumer.
+- Extract a shared helper module only when **two or more** modules need the same function.
+
 ## @formatting
 
 - **4-space** indentation, **double quotes**, `Array<T>` (not `T[]`), `as const` on const objects.
@@ -126,7 +131,7 @@ Full policy: `.cursor/rules/git-workflow.mdc` (always applies).
 **Run every item. Skipping a step means the task is not done.**
 
 - [ ] Naming: SCREAMING_SNAKE constants, PascalCase types, snake_case values
-- [ ] Imports: `core/` / `stdlib/` paths, `import type` where appropriate
+- [ ] Imports: `core/` / `stdlib/` paths, `import type` where appropriate; single-use helpers live in their only consumer (`@module-local`)
 - [ ] `Array<T>`, `as const`, layout matches neighbors; files end without a trailing newline
 - [ ] Specs: if `specs/` changed, implementation verified and use case tests added/updated in `src/tests/use_cases/` per `create-spec` skill
 - [ ] Git: new files staged (`git status` — none of your new files under Untracked). Agent did not commit or push
