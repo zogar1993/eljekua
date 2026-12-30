@@ -196,7 +196,7 @@ export type InstructionForceMovement = {
     destination: AstNode
 }
 
-export type InstructionApplyStatusEffect = {
+type InstructionApplyStatusEffect = {
     type: "grant_combat_advantage",
 } | {
     type: "gain_resistance"
@@ -291,11 +291,11 @@ export type InstructionSelectTargetCreature = {
     target_conditions: Array<AstNode>
 }
 
-export type InstructionSelectTargetTerrain = {
+type InstructionSelectTargetTerrain = {
     target_type: "terrain"
 }
 
-export type InstructionSelectTargetRanged = {
+type InstructionSelectTargetRanged = {
     type: typeof INSTRUCTION_TYPE.SELECT_TARGET,
     targeting_type: "ranged"
     terrain_prerequisite?: "unoccupied"
@@ -305,7 +305,7 @@ export type InstructionSelectTargetRanged = {
     attack_roll: InstructionAttackRollParams | null
 } & (InstructionSelectTargetCreature | InstructionSelectTargetTerrain)
 
-export type InstructionSelectTargetLineOfSight = {
+type InstructionSelectTargetLineOfSight = {
     type: typeof INSTRUCTION_TYPE.SELECT_TARGET,
     targeting_type: "line_of_sight"
     amount: 1
@@ -313,7 +313,7 @@ export type InstructionSelectTargetLineOfSight = {
     attack_roll: InstructionAttackRollParams | null
 } & (InstructionSelectTargetCreature | InstructionSelectTargetTerrain)
 
-export type InstructionSelectTargetMelee = {
+type InstructionSelectTargetMelee = {
     type: typeof INSTRUCTION_TYPE.SELECT_TARGET
     targeting_type: "adjacent" | "melee_weapon"
     amount: 1,
@@ -321,7 +321,7 @@ export type InstructionSelectTargetMelee = {
     attack_roll: InstructionAttackRollParams | null
 } & InstructionSelectTargetCreature
 
-export type InstructionSelectTargetAreaBurst = {
+type InstructionSelectTargetAreaBurst = {
     type: typeof INSTRUCTION_TYPE.SELECT_TARGET,
     targeting_type: "area_burst"
     amount: "all"
@@ -331,7 +331,7 @@ export type InstructionSelectTargetAreaBurst = {
     attack_roll: InstructionAttackRollParams | null
 } & InstructionSelectTargetCreature
 
-export type InstructionSelectTargetCloseBlast = {
+type InstructionSelectTargetCloseBlast = {
     type: typeof INSTRUCTION_TYPE.SELECT_TARGET,
     targeting_type: "close_blast"
     amount: "all"
@@ -366,7 +366,7 @@ export type InstructionSelectTargetPull = {
     target_label: string
 }
 
-export type InstructionSelectTargetCustom = {
+type InstructionSelectTargetCustom = {
     type: typeof INSTRUCTION_TYPE.SELECT_TARGET
     targeting_type: "custom"
     targets: AstNode

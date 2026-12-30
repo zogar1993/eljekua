@@ -1,7 +1,7 @@
 import type {PowerDefinition} from "core/types";
 import {AssertionError} from "stdlib/AssertionError";
 
-export const is_ir_power = (value: unknown): value is PowerDefinition => {
+const is_ir_power = (value: unknown): value is PowerDefinition => {
     if (typeof value !== "object" || value === null) return false
 
     const candidate = value as Record<string, unknown>
@@ -18,7 +18,7 @@ export const is_ir_power = (value: unknown): value is PowerDefinition => {
     return true
 }
 
-export const is_monster = (value: unknown): value is { powers: Array<PowerDefinition> } => {
+const is_monster = (value: unknown): value is { powers: Array<PowerDefinition> } => {
     if (typeof value !== "object" || value === null) return false
 
     const candidate = value as Record<string, unknown>

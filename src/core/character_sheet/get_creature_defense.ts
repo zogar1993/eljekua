@@ -8,7 +8,7 @@ import {get_creature_attribute_mod} from "core/character_sheet/get_creature_attr
 import {assert_is_included, assert_unreachable} from "stdlib/assert";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 
-export const get_creature_defense = ({creature, defense_code}: {
+const get_creature_defense = ({creature, defense_code}: {
     creature: Creature,
     defense_code: DefenseCode
 }): ExprNumberResolved => {

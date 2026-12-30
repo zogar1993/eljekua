@@ -17,7 +17,7 @@ export const INSTRUCTION_TYPE_DEFINITION = {
     CONDITION: "condition",
 } as const
 
-export type PowerDamageDefinition =
+type PowerDamageDefinition =
     | string
     | {
         lvl_1: string,
@@ -179,7 +179,7 @@ export type InstructionDefinition =
     filter: "turn" | "melee_basic_attack"
  }
 
-export type IRApplyStatusEffect = {
+type IRApplyStatusEffect = {
     type: "grant_combat_advantage",
 } | {
     type: "gain_resistance"
@@ -233,7 +233,7 @@ export type StatusDurationValue = keyof typeof StatusDurationEnum
 
 type IRStatusDuration = StatusDurationValue | Array<StatusDurationValue>
 
-export type IRCreatureTargetFilter = "enemy" | "creature" | "ally" | "self"
+type IRCreatureTargetFilter = "enemy" | "creature" | "ally" | "self"
 export type IRCreatureTargetType = IRCreatureTargetFilter | Array<"enemy" | "ally" | "self">
 
 export type InstructionSelectTargetDefinition =
@@ -302,7 +302,7 @@ type IRTrigger = {
     conditions: Array<string>
 }
 
-export type CreatureRuleRestrictTargetingDefinition = {
+type CreatureRuleRestrictTargetingDefinition = {
     type: "restrict_targeting"
     targetable_when: string
 }

@@ -3,7 +3,7 @@ import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {Expr} from "core/virtual_machine/expressions/types";
 import type {Instruction} from "core/virtual_machine/instructions/instructions";
 
-export type CreatureRuleScope = {
+type CreatureRuleScope = {
     conditions: Array<AstNode>
     variables: Record<string, Expr>
 }

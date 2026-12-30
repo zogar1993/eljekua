@@ -144,7 +144,7 @@ const get_damage_modifier = ({creature, damage_types, game_queries, vm_state}: {
     return max_number_resolved(modifiers)
 }
 
-export const BASE_RESISTANCE: ExprNumberResolved = {type: "number_resolved", description: "base resistance", value: 0}
+const BASE_RESISTANCE: ExprNumberResolved = {type: "number_resolved", description: "base resistance", value: 0}
 
 const get_creature_resistances = ({creature, damage_type, game_queries, vm_state}: {
     creature: Creature

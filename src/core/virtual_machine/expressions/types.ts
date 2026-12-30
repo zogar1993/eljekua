@@ -57,12 +57,12 @@ export type ExprNumbers = {
     value: Array<ExprNumberResolved>
 }
 
-export type ExprPower = {
+type ExprPower = {
     type: "power"
     value: Power
 }
 
-export type ExprAttackD20Rolls = {
+type ExprAttackD20Rolls = {
     type: "attack_d20_rolls"
     value: Map<Creature, number>
 }

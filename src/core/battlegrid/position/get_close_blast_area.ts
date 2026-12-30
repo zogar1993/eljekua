@@ -5,12 +5,12 @@ import type {Position, PositionFootprintOne} from "core/battlegrid/Position";
 import {positions_equal_footprint_one, transform_position_to_f1} from "core/battlegrid/Position";
 
 //TODO check if we can do close blast better
-export type CloseBlastPlacement = {
+type CloseBlastPlacement = {
     origin: PositionFootprintOne
     area: Array<PositionFootprintOne>
 }
 
-export const get_close_blast_top_left = ({
+const get_close_blast_top_left = ({
                                              origin,
                                              target_hint,
                                              size,
@@ -43,7 +43,7 @@ export const get_close_blast_top_left = ({
     return {bx, by}
 }
 
-export const collect_close_blast_squares = ({
+const collect_close_blast_squares = ({
                                                 bx,
                                                 by,
                                                 size,
@@ -64,7 +64,7 @@ export const collect_close_blast_squares = ({
     return squares
 }
 
-export const is_valid_close_blast_placement = ({
+const is_valid_close_blast_placement = ({
                                                    origin,
                                                    bx,
                                                    by,
@@ -92,7 +92,7 @@ export const is_valid_close_blast_placement = ({
     return collect_close_blast_squares({bx, by, size, battle_grid}).length === size * size
 }
 
-export const get_close_blast_area = ({
+const get_close_blast_area = ({
                                          origin,
                                          target_hint,
                                          size,
@@ -111,7 +111,7 @@ export const get_close_blast_area = ({
     return collect_close_blast_squares({bx, by, size, battle_grid})
 }
 
-export const resolve_close_blast_from_target_hint = ({
+const resolve_close_blast_from_target_hint = ({
                                                            owner_positions,
                                                            target_hint,
                                                            size,
