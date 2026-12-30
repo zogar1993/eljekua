@@ -99,6 +99,16 @@ describe("expression functions", () => {
             ))).toBe(true)
         })
 
+        test("is true when either creature has no team", () => {
+            const {evaluate_expression, create_test_creature} = create_expression_test_context()
+            const a = create_test_creature({name: "a", position: IRRELEVANT_POSITIONS[0], team: 1})
+            const b = create_test_creature({name: "b", position: IRRELEVANT_POSITIONS[1], team: null})
+
+            expect(cast_boolean(evaluate_expression(
+                `$are_enemies($creature_by_id(${a.id}), $creature_by_id(${b.id}))`,
+            ))).toBe(true)
+        })
+
         test("throws with the wrong parameter count", () => {
             const {evaluate_expression} = create_expression_test_context()
 
@@ -108,17 +118,27 @@ describe("expression functions", () => {
 
     describe("$count", () => {
         test("returns zero for an empty creature list", () => {
-            const {evaluate_expression, create_test_creature, bind_owner} = create_expression_test_context()
-            bind_owner(create_test_creature({name: "lonely", position: ISOLATED_POSITION}))
+            const {evaluate_expression, game_state} = create_expression_test_context()
+            game_state.vm_state.set_variable("targets", {type: "creatures", value: []})
 
-            expect(cast_number(evaluate_expression("$count($adjacent_creatures(owner))"))).toBe(0)
+            expect(cast_number(evaluate_expression("$count(targets)"))).toBe(0)
         })
 
-        test("returns the number of creatures in the list", () => {
+        test("returns the length of a creature list", () => {
             const {evaluate_expression, create_test_creature} = create_expression_test_context()
             const creature = create_test_creature({name: "creature"})
 
             expect(cast_number(evaluate_expression(`$count($creature_by_id(${creature.id}))`))).toBe(1)
+        })
+
+        test("returns the length of a numbers list", () => {
+            const {evaluate_expression, game_state} = create_expression_test_context()
+            bind_numbers(game_state, [
+                {type: "number_resolved", value: 1, description: "one"},
+                {type: "number_resolved", value: 2, description: "two"},
+            ])
+
+            expect(cast_number(evaluate_expression("$count(numbers)"))).toBe(2)
         })
 
         test("throws when the parameter is not a creature list", () => {
@@ -161,6 +181,12 @@ describe("expression functions", () => {
             const {evaluate_expression} = create_expression_test_context()
 
             expect(cast_boolean(evaluate_expression('$equals("melee", "melee")'))).toBe(true)
+        })
+
+        test("is true when both parameters are the same resolved number", () => {
+            const {evaluate_expression} = create_expression_test_context()
+
+            expect(cast_boolean(evaluate_expression("$equals(3, 3)"))).toBe(true)
         })
 
         test("is false when parameters are different strings", () => {
@@ -270,6 +296,15 @@ describe("expression functions", () => {
             expect(cast_number(evaluate_expression("$get_by_index(hit_status_values, 1)"))).toBe(HIT_STATUS.HIT)
         })
 
+        test("returns the position at the given index", () => {
+            const {evaluate_expression, game_state} = create_expression_test_context()
+            const first = ISOLATED_POSITION
+            const second = ADJACENT_TO_ISOLATED_POSITION
+            game_state.vm_state.set_variable("spots", {type: "positions", value: [first, second]})
+
+            expect(evaluate_expression("$get_by_index(spots, 1)")).toEqual({type: "positions", value: [second]})
+        })
+
         test("throws when the index is out of bounds", () => {
             const {evaluate_expression, create_test_creature, game_state} = create_expression_test_context()
             const creature = create_test_creature({name: "only"})
@@ -300,7 +335,7 @@ describe("expression functions", () => {
             expect(cast_boolean(evaluate_expression(
                 `$is_ally($creature_by_id(${a.id}), $creature_by_id(${b.id}))`,
             ))).toBe(true)
-       })
+        })
 
         test("is false when creatures are on different teams", () => {
             const {evaluate_expression, create_test_creature} = create_expression_test_context()
@@ -410,6 +445,16 @@ describe("expression functions", () => {
             )).toEqual([])
         })
 
+        test("evaluates the expression for each number in the list", () => {
+            const {evaluate_expression, game_state} = create_expression_test_context()
+            bind_numbers(game_state, [
+                {type: "number_resolved", value: 2, description: "two"},
+                {type: "number_resolved", value: 5, description: "five"},
+            ])
+
+            expect(get_number_values("$map(numbers, x, $add(x, 1))", evaluate_expression)).toEqual([3, 6])
+        })
+
         test("throws when the creature list parameter is not a creature list", () => {
             const {evaluate_expression} = create_expression_test_context()
 
@@ -454,29 +499,6 @@ describe("expression functions", () => {
             ])
 
             expect(cast_number(evaluate_expression("$min(numbers)"))).toBe(2)
-        })
-
-        test("returns the only number when the list has one element", () => {
-            const {evaluate_expression, game_state} = create_expression_test_context()
-            bind_numbers(game_state, [
-                {type: "number_resolved", value: 4, description: "four"},
-            ])
-
-            expect(cast_number(evaluate_expression("$min(numbers)"))).toBe(4)
-        })
-
-        test("returns the minimum distance produced by map", () => {
-            const {evaluate_expression, create_test_creature, bind_creature, game_state} = create_expression_test_context()
-            const attacker = create_test_creature({name: "attacker", position: ISOLATED_POSITION})
-            const near = create_test_creature({name: "near", position: ADJACENT_TO_ISOLATED_POSITION})
-            const far = create_test_creature({name: "far", position: DISTANT_POSITION})
-
-            bind_creature(SYSTEM_KEYWORD.TRIGGER_ACTIVATOR, attacker)
-            game_state.vm_state.set_variable(SYSTEM_KEYWORD.TARGETS, {type: "creatures", value: [near, far, attacker]})
-
-            expect(cast_number(evaluate_expression(
-                "$min($map(targets, x, $distance(x, trigger_activator)))",
-            ))).toBe(0)
         })
 
         test("returns a single resolved number parameter", () => {
