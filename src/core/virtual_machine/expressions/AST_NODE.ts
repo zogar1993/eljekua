@@ -40,8 +40,6 @@ export const SYSTEM_KEYWORD = {
     BASE_FRAME: "base_frame",
 } as const
 
-export const SYSTEM_KEYWORDS = new Set<string>(Object.values(SYSTEM_KEYWORD))
-
 export const AST = {
     OWNER: to_ast(SYSTEM_KEYWORD.OWNER)
 } as const

@@ -115,8 +115,6 @@ export const create_instruction_visualizer = ({game_events}: { game_events: Game
     })
 }
 
-export type InstructionVisualizer = ReturnType<typeof create_instruction_visualizer>
-
 const get_variables_frame = (frame_elements: Array<FrameElements>) => {
     for (let i = frame_elements.length - 1; i >= 0; i--) {
         if (!frame_elements[i].core_frame.shares_variables_scope_with_parent)
