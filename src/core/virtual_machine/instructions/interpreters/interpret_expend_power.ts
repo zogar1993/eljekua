@@ -16,6 +16,6 @@ export const interpret_expend_power = ({
 
     const creature = cast_creature(game_queries.evaluate(AST.OWNER))
 
-    assert_is_not_included(power.name, creature.expended_power_names)
-    creature.expended_power_names.push(power.name)
+    assert_is_not_included(power.name, creature.used_power_labels)
+    creature.used_power_labels.push(power.name)
 }

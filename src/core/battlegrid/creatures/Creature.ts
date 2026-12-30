@@ -44,13 +44,16 @@ export const create_creature = ({id, data}: { id: number, data: CreatureData }) 
         data: d,
         statuses,
         available_actions: [] as Array<ActionType>,
-        expended_power_names: [] as Array<string>,
+        used_power_labels: [] as Array<string>,
         temporary_hit_points: 0,
     }
 }
 
+export const has_creature_used_power = ({creature, power}: { creature: Creature, power: Power }) =>
+    creature.used_power_labels.includes(power.label)
+
 export const can_creature_expend_power = ({creature, power}: { creature: Creature, power: Power }) =>
-    power.type.cooldown === "at-will" || !creature.expended_power_names.includes(power.name)
+    power.type.cooldown === "at-will" || !has_creature_used_power({creature, power})
 
 export type Creature = ReturnType<typeof create_creature>
 

@@ -4,6 +4,7 @@ import type {Instruction, InstructionSelectTarget} from "core/virtual_machine/in
 
 export type Power = {
     name: string
+    label: string
     description?: string
     type: {
         action: ActionType

@@ -42,7 +42,7 @@ const HIT_STATUS_INDEX_LABEL = "hit_status_index"
 export const compile_power = (power: PowerDefinition): Power => {
     const attack_roll_params = power.roll ? create_attack_roll_params(power.roll) : null
     const cooldown = power.type.cooldown ?? "at-will"
-    const {label, expenditure_condition, expenditure_instructions} = create_power_expenditure({name: power.name, cooldown})
+    const {label, expenditure_instructions} = create_power_expenditure({name: power.name, cooldown})
     const body_instructions: Array<Instruction> = [
         ...(power.targeting ? [transform_select_target_ir(power.targeting, attack_roll_params)] : []),
         ...(power.type.attack && power.targeting ? [INSTRUCTION_TRIGGER_ON_ATTACK_CONSEQUENCE] : []),
@@ -67,7 +67,6 @@ export const compile_power = (power: PowerDefinition): Power => {
         description: power.description,
         targeting: power.targeting ? transform_select_target_ir(power.targeting, attack_roll_params) : null,
         trigger: power.trigger ? transform_trigger(power.trigger) : null,
-        expenditure_condition,
         type: {
             ...power.type,
             cooldown,
@@ -92,15 +91,10 @@ const create_power_expenditure = ({
 }) => {
     const label = create_power_label(name)
     if (cooldown === "at-will")
-        return {label, expenditure_condition: null, expenditure_instructions: [] as Array<Instruction>}
+        return {label, expenditure_instructions: [] as Array<Instruction>}
 
     return {
         label,
-        expenditure_condition: {
-            type: "function",
-            name: FUNCTION_NAME.CAN_EXPEND_POWER,
-            parameters: [{type: "keyword", value: label}],
-        } satisfies AstNode,
         expenditure_instructions: [{
             type: INSTRUCTION_TYPE.EXPEND_POWER,
             power_label: label,
