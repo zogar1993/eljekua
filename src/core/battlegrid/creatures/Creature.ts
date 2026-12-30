@@ -55,13 +55,6 @@ export const has_creature_used_power = ({creature, power}: { creature: Creature,
 export const can_creature_expend_power = ({creature, power}: { creature: Creature, power: Power }) =>
     power.type.cooldown === "at-will" || !has_creature_used_power({creature, power})
 
-//TODO P0 we shouldnt need this, as it removes assert and concentrates power logic where it is not needed
-export const mark_creature_power_used = ({creature, power}: { creature: Creature, power: Power }) => {
-    if (power.type.cooldown === "at-will") return
-    if (!has_creature_used_power({creature, power}))
-        creature.used_power_ids.push(power.id)
-}
-
 export type Creature = ReturnType<typeof create_creature>
 
 //TODO P1 add weapon types
