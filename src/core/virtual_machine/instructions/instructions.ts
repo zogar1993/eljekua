@@ -36,6 +36,7 @@ export const INSTRUCTION_TYPE = {
     APPLY_STATUS: "apply_status",
     SELECT_TARGET: "select_target",
     EXPEND_ACTION: "expend_action",
+    EXPEND_POWER: "expend_power",
     END_TURN: "end_turn",
     ADD_CURRENT_TURN_BASE_OPTIONS: "add_current_turn_base_options",
     JUMP: "jump",
@@ -250,6 +251,7 @@ export type Instruction =
     InstructionApplyStatus |
     InstructionForceMovement |
     InstructionExpendAction |
+    InstructionExpendPower |
     // Input
     InstructionSelectTarget |
     InstructionAddCurrentTurnBaseOptions |
@@ -376,6 +378,11 @@ type InstructionSelectTargetCustom = {
 export type InstructionExpendAction = {
     type: typeof INSTRUCTION_TYPE.EXPEND_ACTION
     action_type: ActionType
+}
+
+export type InstructionExpendPower = {
+    type: typeof INSTRUCTION_TYPE.EXPEND_POWER
+    power_label: string
 }
 
 export type InstructionEndTurn = {

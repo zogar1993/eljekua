@@ -41,13 +41,16 @@ const PRIMARY_DAMAGE_LABEL = "primary_damage"
 const HIT_STATUS_INDEX_LABEL = "hit_status_index"
 export const compile_power = (power: PowerDefinition): Power => {
     const attack_roll_params = power.roll ? create_attack_roll_params(power.roll) : null
-    const instructions: Array<Instruction> = [
+    const cooldown = power.type.cooldown ?? "at-will"
+    const {label, expenditure_condition, expenditure_instructions} = create_power_expenditure({name: power.name, cooldown})
+    const body_instructions: Array<Instruction> = [
         ...(power.targeting ? [transform_select_target_ir(power.targeting, attack_roll_params)] : []),
         ...(power.type.attack && power.targeting ? [INSTRUCTION_TRIGGER_ON_ATTACK_CONSEQUENCE] : []),
         ...(power.damage ? transform_primary_damage(power.damage) : []),
         ...(power.roll ? transform_primary_roll(power.roll) : []),
         ...transform_instructions(power.effect)
     ]
+    const instructions = [...expenditure_instructions, ...body_instructions]
 
     assert(!(TURN_ACTION_TYPES.includes(power.type.action) && power.targeting === undefined), () => `Power '${power.name}' does not have a targeting defined despite being a turn action`)
 
@@ -60,19 +63,49 @@ export const compile_power = (power: PowerDefinition): Power => {
 
     const result: Power = {
         name: power.name,
+        label,
         description: power.description,
         targeting: power.targeting ? transform_select_target_ir(power.targeting, attack_roll_params) : null,
         trigger: power.trigger ? transform_trigger(power.trigger) : null,
+        expenditure_condition,
         type: {
             ...power.type,
-            cooldown: power.type.cooldown ?? "at-will",
+            cooldown,
             attack: power.type.attack ?? false,
             traits: power.type.traits || []
         },
-        instructions: instructions
+        instructions,
     }
 
     return result
+}
+
+const create_power_label = (power_name: string) =>
+    `power_${power_name.replaceAll(" ", "_").toLowerCase()}`
+
+const create_power_expenditure = ({
+                                      name,
+                                      cooldown,
+                                  }: {
+    name: string
+    cooldown: Power["type"]["cooldown"]
+}) => {
+    const label = create_power_label(name)
+    if (cooldown === "at-will")
+        return {label, expenditure_condition: null, expenditure_instructions: [] as Array<Instruction>}
+
+    return {
+        label,
+        expenditure_condition: {
+            type: "function",
+            name: FUNCTION_NAME.CAN_EXPEND_POWER,
+            parameters: [{type: "keyword", value: label}],
+        } satisfies AstNode,
+        expenditure_instructions: [{
+            type: INSTRUCTION_TYPE.EXPEND_POWER,
+            power_label: label,
+        }],
+    }
 }
 
 const create_attack_roll_params = (roll: Required<PowerDefinition>["roll"]): InstructionAttackRollParams => ({

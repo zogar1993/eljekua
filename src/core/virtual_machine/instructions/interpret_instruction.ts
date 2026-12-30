@@ -34,6 +34,7 @@ import {
 } from "core/virtual_machine/instructions/interpreters/interpret_add_powers_as_options";
 import {interpret_apply_status} from "core/virtual_machine/instructions/interpreters/interpret_apply_status";
 import {interpret_expend_action} from "core/virtual_machine/instructions/interpreters/interpret_expend_action";
+import {interpret_expend_power} from "core/virtual_machine/instructions/interpreters/interpret_expend_power";
 import type {Instruction} from "core/virtual_machine/instructions/instructions";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {assert_unreachable} from "stdlib/assert";
@@ -113,6 +114,8 @@ export const interpret_instruction = (props: InterpretInstructionProps<Instructi
             return interpret_apply_status({...props, instruction})
         case INSTRUCTION_TYPE.EXPEND_ACTION:
             return interpret_expend_action({...props, instruction})
+        case INSTRUCTION_TYPE.EXPEND_POWER:
+            return interpret_expend_power({...props, instruction})
         case INSTRUCTION_TYPE.END_TURN:
             return interpret_end_turn({...props, instruction})
         case INSTRUCTION_TYPE.ADD_CURRENT_TURN_BASE_OPTIONS:
