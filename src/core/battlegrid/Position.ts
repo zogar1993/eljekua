@@ -53,14 +53,6 @@ export const transform_position_to_f1 = (position: Position): Array<PositionFoot
     return positions
 }
 
-export const transform_positions_to_f1 = (positions: Array<Position>): Array<PositionFootprintOne> => {
-    const map: Map<string, PositionFootprintOne> = new Map()
-    for (const position of positions)
-        for (const p of transform_position_to_f1(position))
-            map.set(`x${p.x}y${p.y}`, p)
-    return [...map.values()]
-}
-
 export const distance_between_positions = (a: Position, b: Position) => {
     if (position_is_footprint_one(a) && position_is_footprint_one(b))
         return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y))
