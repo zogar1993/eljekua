@@ -35,6 +35,7 @@ import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import type {Power, Trigger} from "core/virtual_machine/Power";
 import {TRIGGER_INTERCEPTION, TRIGGER_TIMING} from "core/virtual_machine/Power";
+import {power_registry} from "core/compiler/power_registry";
 
 const PRIMARY_TARGET_LABEL = "primary_target"
 const PRIMARY_DAMAGE_LABEL = "primary_damage"
@@ -42,7 +43,6 @@ const HIT_STATUS_INDEX_LABEL = "hit_status_index"
 export const compile_power = (power: PowerDefinition): Power => {
     const attack_roll_params = power.roll ? create_attack_roll_params(power.roll) : null
     const cooldown = power.type.cooldown ?? "at-will"
-    const {label, expenditure_instructions} = create_power_expenditure({name: power.name, cooldown})
     const body_instructions: Array<Instruction> = [
         ...(power.targeting ? [transform_select_target_ir(power.targeting, attack_roll_params)] : []),
         ...(power.type.attack && power.targeting ? [INSTRUCTION_TRIGGER_ON_ATTACK_CONSEQUENCE] : []),
@@ -50,7 +50,6 @@ export const compile_power = (power: PowerDefinition): Power => {
         ...(power.roll ? transform_primary_roll(power.roll) : []),
         ...transform_instructions(power.effect)
     ]
-    const instructions = [...expenditure_instructions, ...body_instructions]
 
     assert(!(TURN_ACTION_TYPES.includes(power.type.action) && power.targeting === undefined), () => `Power '${power.name}' does not have a targeting defined despite being a turn action`)
 
@@ -61,9 +60,8 @@ export const compile_power = (power: PowerDefinition): Power => {
         validate_trigger_ir(power)
     }
 
-    const result: Power = {
+    const registered = power_registry.register({
         name: power.name,
-        label,
         description: power.description,
         targeting: power.targeting ? transform_select_target_ir(power.targeting, attack_roll_params) : null,
         trigger: power.trigger ? transform_trigger(power.trigger) : null,
@@ -73,33 +71,13 @@ export const compile_power = (power: PowerDefinition): Power => {
             attack: power.type.attack ?? false,
             traits: power.type.traits || []
         },
-        instructions,
-    }
+        instructions: body_instructions,
+    })
 
-    return result
-}
+    if (cooldown !== "at-will")
+        registered.instructions.unshift({type: INSTRUCTION_TYPE.EXPEND_POWER, power_id: registered.id})
 
-const create_power_label = (power_name: string) =>
-    `power_${power_name.replaceAll(" ", "_").toLowerCase()}`
-
-const create_power_expenditure = ({
-                                      name,
-                                      cooldown,
-                                  }: {
-    name: string
-    cooldown: Power["type"]["cooldown"]
-}) => {
-    const label = create_power_label(name)
-    if (cooldown === "at-will")
-        return {label, expenditure_instructions: [] as Array<Instruction>}
-
-    return {
-        label,
-        expenditure_instructions: [{
-            type: INSTRUCTION_TYPE.EXPEND_POWER,
-            power_label: label,
-        }],
-    }
+    return registered
 }
 
 const create_attack_roll_params = (roll: Required<PowerDefinition>["roll"]): InstructionAttackRollParams => ({
@@ -248,7 +226,7 @@ const transform_generic_instruction = (instruction: InstructionDefinition): Arra
                 return [{
                     type: INSTRUCTION_TYPE.SAVE_VARIABLE,
                     label: instruction.label,
-                    power: compile_power(instruction.power),
+                    power_id: compile_power(instruction.power).id,
                 }]
             return [{
                 type: INSTRUCTION_TYPE.SAVE_VARIABLE,
@@ -270,7 +248,8 @@ const transform_generic_instruction = (instruction: InstructionDefinition): Arra
         case INSTRUCTION_TYPE.EXECUTE_POWER:
             return [{
                 type: INSTRUCTION_TYPE.EXECUTE_POWER,
-                power_label: instruction.power_label,
+                power_id: null,
+                power_variable_label: instruction.power_label,
                 initialization: instruction.initialization,
             }]
         case "push":

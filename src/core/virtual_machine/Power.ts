@@ -3,8 +3,9 @@ import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {Instruction, InstructionSelectTarget} from "core/virtual_machine/instructions/instructions";
 
 export type Power = {
+    //TODO P0 Probably able to remove the id from the power as it is redundant with the index
+    id: number
     name: string
-    label: string
     description?: string
     type: {
         action: ActionType

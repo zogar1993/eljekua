@@ -1,7 +1,5 @@
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {Position} from "core/battlegrid/Position";
-import type {Power} from "core/virtual_machine/Power";
-
 export type Expr =
     ExprNumber
     | ExprString
@@ -9,7 +7,7 @@ export type Expr =
     | ExprCreatures
     | ExprPositions
     | ExprNumbers
-    | ExprPower
+    | ExprPowerId
     | ExprAttackD20Rolls
 
 export type ExprNumber = ExprNumberUnresolved | ExprNumberResolved
@@ -57,9 +55,9 @@ export type ExprNumbers = {
     value: Array<ExprNumberResolved>
 }
 
-type ExprPower = {
-    type: "power"
-    value: Power
+export type ExprPowerId = {
+    type: "power_id"
+    value: number
 }
 
 type ExprAttackD20Rolls = {

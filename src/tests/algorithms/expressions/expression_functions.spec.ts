@@ -243,9 +243,7 @@ describe("$has_valid_targeting", () => {
         const {evaluate_expression, create_test_creature, bind_owner, game_state} = create_expression_test_context()
         bind_owner(create_test_creature({name: "owner", position: ISOLATED_POSITION, team: 1}))
         create_test_creature({name: "enemy", position: ADJACENT_TO_ISOLATED_POSITION, team: 2})
-        game_state.vm_state.set_variable(SYSTEM_KEYWORD.CURRENT_POWER, {type: "power", value: MELEE_POWER})
-
-        expect(cast_boolean(evaluate_expression("$has_valid_targeting(current_power)"))).toBe(true)
+        expect(cast_boolean(evaluate_expression(`$has_valid_targeting(${MELEE_POWER.id})`))).toBe(true)
     })
 })
 
@@ -472,9 +470,7 @@ describe("$speed", () => {
 describe("$targeting_type", () => {
     test("returns the power targeting category", () => {
         const {evaluate_expression, game_state} = create_expression_test_context()
-        game_state.vm_state.set_variable(SYSTEM_KEYWORD.CURRENT_POWER, {type: "power", value: MELEE_POWER})
-
-        expect(cast_string(evaluate_expression("$targeting_type(current_power)"))).toBe("melee")
+        expect(cast_string(evaluate_expression(`$targeting_type(${MELEE_POWER.id})`))).toBe("melee")
     })
 })
 

@@ -1,6 +1,5 @@
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {
-    Power,
     TriggerInterception,
     TriggerTiming,
 } from "core/virtual_machine/Power";
@@ -161,7 +160,7 @@ export type InstructionSaveVariable = {
     type: typeof INSTRUCTION_TYPE.SAVE_VARIABLE,
     label: string,
 } & (
-    { value: AstNode } | { power: Power }
+    { value: AstNode } | { power_id: number }
 )
 
 export type InstructionSaveResolvedNumber = {
@@ -186,7 +185,8 @@ export type InstructionAddPowers = {
 
 export type InstructionExecutePower = {
     type: typeof INSTRUCTION_TYPE.EXECUTE_POWER,
-    power_label: string,
+    power_id: number | null
+    power_variable_label: string | null
     initialization?: Array<{ from_label: string, to_label: string }>,
 }
 
@@ -382,7 +382,7 @@ export type InstructionExpendAction = {
 
 export type InstructionExpendPower = {
     type: typeof INSTRUCTION_TYPE.EXPEND_POWER
-    power_label: string
+    power_id: number
 }
 
 export type InstructionEndTurn = {

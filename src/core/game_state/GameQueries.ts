@@ -3,7 +3,6 @@ import type {Expr, ExprNumber, ExprNumberResolved} from "core/virtual_machine/ex
 import type {GameState} from "core/game_state/GameState";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {Position} from "core/battlegrid/Position";
-import type {Power} from "core/virtual_machine/Power";
 import {evaluate_ast} from "core/virtual_machine/expressions/evaluators/evaluate_ast";
 import {assert_has_length_one, assert_unreachable} from "stdlib/assert";
 
@@ -92,9 +91,9 @@ export const cast_string = (expr: Expr): string => {
     return throw_could_not_cast({expr, to: "string"})
 }
 
-export const cast_power = (expr: Expr): Power => {
-    if (expr.type === "power") return expr.value
-    return throw_could_not_cast({expr, to: "power"})
+export const cast_power_id = (expr: Expr): number => {
+    if (expr.type === "power_id") return expr.value
+    return throw_could_not_cast({expr, to: "power_id"})
 }
 
 export const cast_number_resolved_expr = (expr: Expr): ExprNumberResolved => {

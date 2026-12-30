@@ -7,6 +7,7 @@ import {create_expression_html} from "web/core/expression/create_expression_html
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {Power} from "core/virtual_machine/Power";
+import {power_registry} from "core/compiler/power_registry";
 import type {Position} from "core/battlegrid/Position";
 
 type FrameElements = {
@@ -177,11 +178,13 @@ const create_variable_value_element = (expr: Expr): HTMLElement => {
                 `${expr.value.size} d20 roll(s)`,
                 () => create_attack_d20_rolls_details(expr.value),
             )
-        case "power":
+        case "power_id": {
+            const power = power_registry.get(expr.value)
             return create_expandable_variable_value(
-                expr.value.name,
-                () => create_power_details(expr.value),
+                power.name,
+                () => create_power_details(power),
             )
+        }
         case "positions":
             return create_expandable_variable_value(
                 format_positions_summary(expr.value),

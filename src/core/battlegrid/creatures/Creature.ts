@@ -44,16 +44,23 @@ export const create_creature = ({id, data}: { id: number, data: CreatureData }) 
         data: d,
         statuses,
         available_actions: [] as Array<ActionType>,
-        used_power_labels: [] as Array<string>,
+        used_power_ids: [] as Array<Power["id"]>,
         temporary_hit_points: 0,
     }
 }
 
 export const has_creature_used_power = ({creature, power}: { creature: Creature, power: Power }) =>
-    creature.used_power_labels.includes(power.label)
+    creature.used_power_ids.includes(power.id)
 
 export const can_creature_expend_power = ({creature, power}: { creature: Creature, power: Power }) =>
     power.type.cooldown === "at-will" || !has_creature_used_power({creature, power})
+
+//TODO P0 we shouldnt need this, as it removes assert and concentrates power logic where it is not needed
+export const mark_creature_power_used = ({creature, power}: { creature: Creature, power: Power }) => {
+    if (power.type.cooldown === "at-will") return
+    if (!has_creature_used_power({creature, power}))
+        creature.used_power_ids.push(power.id)
+}
 
 export type Creature = ReturnType<typeof create_creature>
 

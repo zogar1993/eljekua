@@ -5,6 +5,7 @@ import {create_vm_state} from "core/virtual_machine/VMState";
 import type {GameEvents} from "core/events/GameEvents";
 import {create_creatures} from "core/creatures/Creatures";
 import {create_available_interaction} from "core/game_state/available_interaction";
+import type {Power} from "core/virtual_machine/Power";
 
 export const create_game_state = ({
                                       game_events,
@@ -27,6 +28,8 @@ export const create_game_state = ({
         settings,
         vm_state,
         available_interaction,
+        //TODO overrides is a bad idea, solve some other way
+        power_runtime_overrides: new Map<number, Power>(),
     }
 }
 

@@ -6,13 +6,13 @@ import type {
     InstructionOptionsItem
 } from "core/virtual_machine/instructions/instructions";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
-import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import {TURN_ACTION_TYPES} from "core/battlegrid/creatures/ActionType";
 import type {Power} from "core/virtual_machine/Power";
+import {can_creature_expend_power} from "core/battlegrid/creatures/Creature";
 import {new_array_removing_index} from "stdlib/array";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
-import {FUNCTION_NAME} from "core/expressions/function_names";
 import {assert_unreachable} from "stdlib/assert";
+import {create_power_option} from "core/virtual_machine/power_option_helpers";
 
 export const interpret_add_powers_as_options = ({
                                                     instruction,
@@ -22,46 +22,31 @@ export const interpret_add_powers_as_options = ({
     const {vm_state} = game_state
     const creature = cast_creature(game_queries.evaluate(instruction.creature))
     const filtered_powers = filter_powers({powers: creature.data.powers, filter: instruction.filter})
+        .filter(power => can_creature_expend_power({creature, power}))
 
     const options: Array<InstructionOptionsItem> = []
 
     for (const power of filtered_powers) {
-        const power_label = `power_${power.name.replaceAll(" ", "_").toLowerCase()}`
         const is_opportunity_attack = instruction.cost === "opportunity"
         const action_type_cost = instruction.cost === "normal" ? power.type.action : instruction.cost
         const initialization = is_opportunity_attack ? [{
             from_label: SYSTEM_KEYWORD.TRIGGER_ACTIVATOR,
             to_label: SYSTEM_KEYWORD.PRIMARY_TARGET
         }] : []
-        const instructions: Array<Instruction> = [
-            {type: INSTRUCTION_TYPE.EXPEND_ACTION, action_type: action_type_cost},
-            {type: INSTRUCTION_TYPE.EXECUTE_POWER, power_label, initialization}
-        ]
-        const condition: AstNode = {
-            type: "function",
-            name: "and",
-            parameters: [
-                {
-                    type: "function",
-                    name: FUNCTION_NAME.HAS_VALID_TARGETING,
-                    parameters: [{type: "keyword", value: power_label}]
-                },
-                {
-                    type: "function",
-                    name: FUNCTION_NAME.CAN_EXPEND_ACTION_TYPE,
-                    parameters: [instruction.creature, {type: "string", value: action_type_cost}]
-                }
-            ]
-        }
-
+//TODO P0 these changes seem ugly on oportunity attack
         if (is_opportunity_attack) {
-            const modified_power = {...power, instructions: remove_default_targeting_instruction(power.instructions)}
-            vm_state.set_variable(power_label, {type: "power", value: modified_power})
-        } else {
-            vm_state.set_variable(power_label, {type: "power", value: power})
+            game_state.power_runtime_overrides.set(power.id, {
+                ...power,
+                instructions: remove_default_targeting_instruction(power.instructions),
+            })
         }
 
-        options.push({text: power.name, instructions, condition})
+        options.push(create_power_option({
+            power,
+            creature: instruction.creature,
+            action_type_cost,
+            initialization,
+        }))
     }
 
     vm_state.add_child_instruction_frame({

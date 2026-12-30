@@ -1,4 +1,5 @@
-import {cast_creature, cast_power} from "core/game_state/GameQueries";
+import {cast_creature, cast_power_id} from "core/game_state/GameQueries";
+import {resolve_power} from "core/virtual_machine/resolve_power";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import type {AttackLogEntry} from "tests/utils/creature_test_helpers";
 import {create_creature_test_helpers} from "tests/utils/creature_test_helpers";
@@ -6,13 +7,16 @@ import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMod
 import {create_test_game} from "tests/utils/create_test_game";
 
 const test_game = create_test_game({attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS})
-const {vm_state, game_events} = test_game
+const {vm_state, game_events, game_state} = test_game
 
 const attack_log: Array<AttackLogEntry> = []
 
 game_events.on_creature_missed.add_handler((creature) => {
     const attacker = cast_creature(vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
-    const power_name = cast_power(vm_state.get_variable(SYSTEM_KEYWORD.CURRENT_POWER)).name
+    const power_name = resolve_power({
+        game_state,
+        power_id: cast_power_id(vm_state.get_variable(SYSTEM_KEYWORD.CURRENT_POWER)),
+    }).name
     attack_log.push({attacker: attacker.data.name, target: creature.data.name, power_name})
 })
 
