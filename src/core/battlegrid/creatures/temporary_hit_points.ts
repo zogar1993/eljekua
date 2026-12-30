@@ -10,10 +10,6 @@ export const grant_creature_temporary_hit_points = ({creature, amount}: {
     creature.temporary_hit_points = Math.max(creature.temporary_hit_points, amount)
 }
 
-export const clear_creature_temporary_hit_points = ({creature}: { creature: Creature }) => {
-    creature.temporary_hit_points = 0
-}
-
 export const subtract_damage_from_creature = ({creature, damage}: {
     creature: Creature
     damage: number
