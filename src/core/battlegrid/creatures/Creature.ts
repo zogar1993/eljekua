@@ -2,6 +2,7 @@ import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import {ACTION_TYPE_EXPENDITURE_ORDER} from "core/battlegrid/creatures/ActionType";
+import type {Power} from "core/virtual_machine/Power";
 import {StatusCollection} from "core/battlegrid/creatures/StatusCollection";
 import {remove_from_array_at_index} from "stdlib/array";
 import {assert_unreachable} from "stdlib/assert";
@@ -43,9 +44,13 @@ export const create_creature = ({id, data}: { id: number, data: CreatureData }) 
         data: d,
         statuses,
         available_actions: [] as Array<ActionType>,
+        expended_power_names: [] as Array<string>,
         temporary_hit_points: 0,
     }
 }
+
+export const can_creature_expend_power = ({creature, power}: { creature: Creature, power: Power }) =>
+    power.type.cooldown === "at-will" || !creature.expended_power_names.includes(power.name)
 
 export type Creature = ReturnType<typeof create_creature>
 

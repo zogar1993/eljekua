@@ -23,6 +23,7 @@ export const FUNCTION_NAME = {
     OPPORTUNITY_ATTACK_RANGE: "opportunity_attack_range",
     CREATURE_BY_ID: "creature_by_id",
     CAN_EXPEND_ACTION_TYPE: "can_expend_action_type",
+    CAN_EXPEND_POWER: "can_expend_power",
     ATTACK_ROLL_RESOLUTION_MODE_IS: "attack_roll_resolution_mode_is",
     ADJACENT_CREATURES: "adjacent_creatures",
     ACTIVE_CREATURES: "active_creatures",

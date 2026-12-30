@@ -26,6 +26,9 @@ import {
 import {
     evaluate_function_can_expend_action_type
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_can_expend_action_type";
+import {
+    evaluate_function_can_expend_power
+} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_can_expend_power";
 import {evaluate_function_and} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_and";
 import {evaluate_function_any} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_any";
 import {
@@ -168,6 +171,8 @@ export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstP
             return evaluate_function_is_monster_template({node, game_state, game_queries})
         case FUNCTION_NAME.CAN_EXPEND_ACTION_TYPE:
             return evaluate_function_can_expend_action_type({node, game_state, game_queries})
+        case FUNCTION_NAME.CAN_EXPEND_POWER:
+            return evaluate_function_can_expend_power({node, game_state, game_queries})
         case FUNCTION_NAME.DISTANCE:
             return evaluate_function_distance({node, game_state, game_queries})
         case FUNCTION_NAME.OPPORTUNITY_ATTACK_RANGE:
