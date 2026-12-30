@@ -40,7 +40,6 @@ const create_power_use_instructions = ({
     {
         type: INSTRUCTION_TYPE.EXECUTE_POWER,
         power_id: power.id,
-        power_variable_label: null,
         initialization,
     },
 ]

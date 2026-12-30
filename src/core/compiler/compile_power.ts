@@ -25,7 +25,7 @@ import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunctio
 import {
     assert,
     assert_is_included,
-    assert_is_not_empty,
+    assert_is_not_empty, assert_is_not_undefined,
     assert_is_true, assert_is_type,
     assert_unreachable, to_json
 } from "stdlib/assert";
@@ -158,10 +158,23 @@ const standardize_attack = (text: string) =>
 
 const transform_instructions = (instructions: Array<InstructionDefinition> | undefined): Array<Instruction> => {
     if (instructions === undefined) return []
-    return instructions.flatMap(transform_generic_instruction)
+    const sub_power_ids_by_label = collect_sub_power_ids_by_label(instructions)
+    return instructions.flatMap(instruction => transform_generic_instruction(instruction, sub_power_ids_by_label))
 }
 
-const transform_generic_instruction = (instruction: InstructionDefinition): Array<Instruction> => {
+const collect_sub_power_ids_by_label = (instructions: Array<InstructionDefinition>): Map<string, number> => {
+    const sub_power_ids_by_label = new Map<string, number>()
+    for (const instruction of instructions) {
+        if (instruction.type === INSTRUCTION_TYPE.SAVE_VARIABLE && "power" in instruction)
+            sub_power_ids_by_label.set(instruction.label, compile_power(instruction.power).id)
+    }
+    return sub_power_ids_by_label
+}
+
+const transform_generic_instruction = (
+    instruction: InstructionDefinition,
+    sub_power_ids_by_label: Map<string, number>,
+): Array<Instruction> => {
     switch (instruction.type) {
         case INSTRUCTION_TYPE.APPLY_DAMAGE: {
             const value = to_ast(instruction.value)
@@ -222,12 +235,15 @@ const transform_generic_instruction = (instruction: InstructionDefinition): Arra
                 }))
             }]
         case INSTRUCTION_TYPE.SAVE_VARIABLE:
-            if ("power" in instruction)
+            if ("power" in instruction) {
+                const power_id = sub_power_ids_by_label.get(instruction.label)
+                assert_is_not_undefined(power_id)
                 return [{
                     type: INSTRUCTION_TYPE.SAVE_VARIABLE,
                     label: instruction.label,
-                    power_id: compile_power(instruction.power).id,
+                    power_id,
                 }]
+            }
             return [{
                 type: INSTRUCTION_TYPE.SAVE_VARIABLE,
                 label: instruction.label,
@@ -245,13 +261,15 @@ const transform_generic_instruction = (instruction: InstructionDefinition): Arra
                 target_label: instruction.target_label,
                 status: instruction.status,
             }]
-        case INSTRUCTION_TYPE.EXECUTE_POWER:
+        case INSTRUCTION_TYPE.EXECUTE_POWER: {
+            const power_id = sub_power_ids_by_label.get(instruction.power_label)
+            assert_is_not_undefined(power_id)
             return [{
                 type: INSTRUCTION_TYPE.EXECUTE_POWER,
-                power_id: null,
-                power_variable_label: instruction.power_label,
+                power_id,
                 initialization: instruction.initialization,
             }]
+        }
         case "push":
         case "pull": {
             const position_label = `${instruction.type}_position`

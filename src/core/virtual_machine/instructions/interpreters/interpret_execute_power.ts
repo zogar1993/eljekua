@@ -2,17 +2,14 @@ import type {InterpretInstructionProps} from "core/virtual_machine/instructions/
 import type {InstructionExecutePower} from "core/virtual_machine/instructions/instructions";
 import type {Expr} from "core/virtual_machine/expressions/types";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
-import {VMState} from "core/virtual_machine/VMState";
 import {power_registry} from "core/compiler/power_registry";
-import {Power} from "core/virtual_machine/Power";
-import {cast_power_id} from "core/game_state/GameQueries";
 
 export const interpret_execute_power = ({
                                             instruction,
                                             game_state,
                                         }: InterpretInstructionProps<InstructionExecutePower>) => {
     const {vm_state} = game_state
-    const power = resolve_power_for_execute_instruction({instruction, vm_state})
+    const power = power_registry.get(instruction.power_id)
 
     const initialization = instruction.initialization ?? []
     const variables: Record<string, Expr> = {}
@@ -28,22 +25,4 @@ export const interpret_execute_power = ({
     variables[SYSTEM_KEYWORD.CURRENT_POWER] = {type: "power_id", value: power.id}
 
     vm_state.add_scoped_instruction_frame({instructions: power.instructions, variables})
-}
-
-//TODO P0 this is probably wrong too
-const resolve_power_for_execute_instruction = ({
-                                                   instruction,
-                                                   vm_state,
-                                               }: {
-    instruction: InstructionExecutePower
-    vm_state: VMState
-}): Power => {
-    if (instruction.power_id !== null)
-        return power_registry.get(instruction.power_id)
-
-    const variable_label = instruction.power_variable_label
-    if (variable_label === null)
-        throw new Error("execute_power requires power_id or power_variable_label")
-
-    return power_registry.get(cast_power_id(vm_state.get_variable(variable_label)))
 }

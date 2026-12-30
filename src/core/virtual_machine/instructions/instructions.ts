@@ -160,6 +160,7 @@ export type InstructionSaveVariable = {
     type: typeof INSTRUCTION_TYPE.SAVE_VARIABLE,
     label: string,
 } & (
+    //TODO this is very cringe
     { value: AstNode } | { power_id: number }
 )
 
@@ -185,8 +186,7 @@ export type InstructionAddPowers = {
 
 export type InstructionExecutePower = {
     type: typeof INSTRUCTION_TYPE.EXECUTE_POWER,
-    power_id: number | null
-    power_variable_label: string | null
+    power_id: number
     initialization?: Array<{ from_label: string, to_label: string }>,
 }
 
