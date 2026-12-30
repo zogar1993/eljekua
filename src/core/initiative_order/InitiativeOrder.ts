@@ -75,5 +75,3 @@ export const create_initiative_order = ({game_events}: { game_events: GameEvents
         start,
     }
 }
-
-export type InitiativeOrder = ReturnType<typeof create_initiative_order>
