@@ -1,5 +1,5 @@
 import type {Creature} from "core/battlegrid/creatures/Creature";
-import {cast_boolean, GameQueries} from "core/game_state/GameQueries";
+import {cast_boolean, cast_number_resolved_expr, GameQueries} from "core/game_state/GameQueries";
 import type {VMState} from "core/virtual_machine/VMState";
 import type {ExprNumberResolved} from "core/virtual_machine/expressions/types";
 import {add_numbers_resolved} from "core/virtual_machine/expressions/number_utils";
@@ -48,7 +48,7 @@ export const get_creature_defense_for_attack = ({
         if (!rule.defenses.includes(defense_code)) continue
         vm_state.set_variables(rule.variables)
         if (!rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))) continue
-        parts.push(rule.value)
+        parts.push(cast_number_resolved_expr(game_queries.evaluate(rule.value)))
     }
 
     vm_state.pop_instruction_frame()

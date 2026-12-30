@@ -1,6 +1,6 @@
 import type {DefenseCode} from "core/character_sheet/get_creature_defense";
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
-import type {Expr, ExprNumberResolved} from "core/virtual_machine/expressions/types";
+import type {Expr} from "core/virtual_machine/expressions/types";
 import type {Instruction} from "core/virtual_machine/instructions/instructions";
 
 export type CreatureRuleScope = {
@@ -54,7 +54,7 @@ export type CreatureRuleGainDamageRollBonus = CreatureRuleScope & {
 
 export type CreatureRuleApplyDefenseModifier = CreatureRuleScope & {
     type: "apply_defense_modifier"
-    value: ExprNumberResolved
+    value: AstNode
     defenses: Array<DefenseCode>
 }
 

@@ -1,7 +1,6 @@
-import {cast_creature, cast_creatures, cast_number_resolved_expr, type GameQueries} from "core/game_state/GameQueries";
+import {cast_creature, cast_creatures} from "core/game_state/GameQueries";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
-import {add_creature_status, type Creature, type StatusDuration} from "core/battlegrid/creatures/Creature";
-import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
+import {add_creature_status, type StatusDuration} from "core/battlegrid/creatures/Creature";
 import type {InstructionApplyStatus} from "core/virtual_machine/instructions/instructions";
 import {assert_unreachable} from "stdlib/assert";
 import {transform_record_values} from "stdlib/record";
@@ -28,7 +27,7 @@ export const interpret_apply_status = ({
         variables[SYSTEM_KEYWORD.STATUS_BEARER] = {type: "creatures", value: [target]}
         vm_state.add_scoped_instruction_frame({instructions: [], variables})
 
-        const rule = interpret_creature_rule({instruction, game_queries, variables})
+        const rule = {...instruction.status, conditions: instruction.conditions, variables}
         const durations = interpret_duration({duration: instruction.duration, variables})
 
         vm_state.pop_instruction_frame()
@@ -70,37 +69,4 @@ const interpret_duration = ({duration, variables}: {
                 assert_unreachable(`duration '${duration}' not supported`)
         }
     })
-}
-
-const interpret_creature_rule = ({instruction, game_queries, variables}: {
-    instruction: InstructionApplyStatus,
-    game_queries: GameQueries,
-    variables: Record<string, Expr>,
-}): CreatureRule => {
-    const scope = {
-        conditions: instruction.conditions,
-        variables,
-    }
-    const {status} = instruction
-
-    switch (status.type) {
-        case "grant_combat_advantage":
-        case "slowed":
-        case "marked":
-        case "trigger_instructions":
-        //TODO sus, gain resistance and gain vulnerability are working differently here
-        case "gain_resistance":
-        case "gain_vulnerability":
-        case "gain_attack_bonus":
-        case "gain_damage_roll_bonus":
-            return {...status, ...scope}
-        case "apply_defense_modifier":
-            return {
-                ...status,
-                value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
-                ...scope,
-            }
-        default:
-            assert_unreachable(`could not interpret status '${JSON.stringify(status)}'`)
-    }
 }
