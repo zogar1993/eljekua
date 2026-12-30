@@ -1,5 +1,7 @@
-const CLASSES = {
+export const CLASSES = {
     WARLOCK: "warlock",
 } as const
 
-export type ClassCode = typeof CLASSES[keyof typeof CLASSES]
+export const CLASS_CODES = Object.values(CLASSES)
+
+export type ClassCode = typeof CLASS_CODES[number]

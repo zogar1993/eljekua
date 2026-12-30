@@ -36,7 +36,7 @@ export type ExprString = {
 
 export type ExprCreatures = {
     type: "creatures"
-    value: Array<Creature>
+    value: ReadonlyArray<Creature>
 }
 
 export type ExprBoolean = {

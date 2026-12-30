@@ -5,6 +5,7 @@ module.exports = {
     },
     moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
     testMatch: ["**/src/**/?(*.)+(spec|test).ts"],
+    testPathIgnorePatterns: ["/node_modules/", "/.stryker-tmp/"],
     moduleNameMapper: {
         "^core/(.+)$": "<rootDir>/src/core/$1",
         "^data/(.+)$": "<rootDir>/src/data/$1",

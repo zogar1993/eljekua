@@ -302,7 +302,7 @@ type IRTrigger = {
     conditions: Array<string>
 }
 
-type CreatureRuleRestrictTargetingDefinition = {
+export type CreatureRuleRestrictTargetingDefinition = {
     type: "restrict_targeting"
     targetable_when: string
 }
