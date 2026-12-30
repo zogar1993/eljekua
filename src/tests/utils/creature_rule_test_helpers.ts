@@ -23,7 +23,7 @@ export const create_gain_vulnerability_rule = (value: number, ...against_damage_
 
 export const create_gain_damage_roll_bonus_rule = (value: number): CreatureRuleGainDamageRollBonus => ({
     type: "gain_damage_roll_bonus",
-    value: {type: "number_resolved", value, description: "gain damage roll bonus"},
+    value: to_ast(value),
     conditions: [],
     variables: {},
     consume_on_trigger: false,

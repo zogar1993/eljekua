@@ -70,7 +70,7 @@ export const interpret_apply_damage = ({
             vm_state.set_variables(rule.variables)
             if (!rule.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))) continue
 
-            bonuses.push(rule.value)
+            bonuses.push(cast_number_resolved_expr(game_queries.evaluate(rule.value)))
 
             if (rule.consume_on_trigger)
                 damage_author.statuses.remove(s => s === status)

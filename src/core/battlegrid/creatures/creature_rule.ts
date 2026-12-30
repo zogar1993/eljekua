@@ -48,7 +48,7 @@ export type CreatureRuleGainAttackBonus = CreatureRuleScope & {
 
 export type CreatureRuleGainDamageRollBonus = CreatureRuleScope & {
     type: "gain_damage_roll_bonus"
-    value: ExprNumberResolved
+    value: AstNode
     consume_on_trigger: boolean
 }
 

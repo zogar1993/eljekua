@@ -92,18 +92,12 @@ const interpret_creature_rule = ({instruction, game_queries, variables}: {
         case "gain_resistance":
         case "gain_vulnerability":
         case "gain_attack_bonus":
+        case "gain_damage_roll_bonus":
             return {...status, ...scope}
         case "apply_defense_modifier":
             return {
                 ...status,
                 value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
-                ...scope,
-            }
-        case "gain_damage_roll_bonus":
-            return {
-                ...status,
-                value: cast_number_resolved_expr(game_queries.evaluate(status.value)),
-                consume_on_trigger: status.consume_on_trigger,
                 ...scope,
             }
         default:
