@@ -3,7 +3,7 @@ import type {
     Power,
     TriggerInterception,
     TriggerTiming,
-} from "core/expressions/parser/compile_power";
+} from "core/virtual_machine/Power";
 import type {CreatureRuleTrigger} from "core/battlegrid/creatures/creature_rule";
 import type {DefenseCode} from "core/character_sheet/get_creature_defense";
 import type {StatusDurationValue} from "core/types";

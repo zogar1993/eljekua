@@ -8,10 +8,10 @@ import type {HitStatus} from "core/virtual_machine/expressions/constants/HitStat
 import type {InteractionType} from "core/interactions/Interactions";
 import type {AttackRollResolutionMode} from "core/settings/AttackRollResolutionMode";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
-import {
+import type {
     TriggerInterception,
     TriggerTiming
-} from "core/expressions/parser/compile_power";
+} from "core/virtual_machine/Power";
 
 export const INSTRUCTION_TYPE_DEFINITION = {
     CONDITION: "condition",

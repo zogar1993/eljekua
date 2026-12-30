@@ -1,7 +1,5 @@
-import {
-    Power,
-    compile_power
-} from "core/expressions/parser/compile_power";
+import type {Power} from "core/virtual_machine/Power";
+import {compile_power} from "core/compiler/compile_power";
 import {add_creature_status} from "core/battlegrid/creatures/Creature";
 import type {Creature} from "core/battlegrid/creatures/Creature";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";

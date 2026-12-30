@@ -1,7 +1,5 @@
-import {
-    Power,
-    compile_power,
-} from "core/expressions/parser/compile_power";
+import type {Power} from "core/virtual_machine/Power";
+import {compile_power} from "core/compiler/compile_power";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {ATTRIBUTES} from "core/character_sheet/attributes";

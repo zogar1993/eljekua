@@ -1,13 +1,13 @@
 import {create_action_log} from "web/core/action_log/ActionLog";
 import type {Creature} from "core/battlegrid/creatures/Creature";
-import {compile_powers} from "core/expressions/parser/compile_powers";
+import {compile_powers} from "core/compiler/compile_powers";
 import type {Monster} from "data/monsters/Monster";
 import {evil_ritualist} from "data/monsters/EvilRitualist";
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
 import {transform_creature_rule} from "core/expressions/parser/transform_creature_ir";
 import {
     compile_power
-} from "core/expressions/parser/compile_power";
+} from "core/compiler/compile_power";
 import {create_hit_status_buttons_ui} from "web/core/hit_status_buttons/HitStatusButtonsUI";
 import {create_d20_roll_buttons_ui} from "web/core/d20_roll_buttons/D20RollButtonsUI";
 import {ATTRIBUTES} from "core/character_sheet/attributes";

@@ -1,5 +1,5 @@
 import {cast_power} from "core/game_state/GameQueries";
-import type {Power} from "core/expressions/parser/compile_power";
+import type {Power} from "core/virtual_machine/Power";
 import type {ExprString} from "core/virtual_machine/expressions/types";
 import type {EvaluateAstProps} from "core/virtual_machine/expressions/evaluators/EvaluateAstProps";
 import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunction";

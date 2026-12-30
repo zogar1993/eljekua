@@ -1,8 +1,6 @@
 import * as fs from "node:fs"
 import * as path from "node:path"
-import {
-    compile_power,
-} from "core/expressions/parser/compile_power";
+import {compile_power} from "core/compiler/compile_power";
 import {
     assert_ir_powers_have_unique_names,
     collect_ir_powers_from_exports,

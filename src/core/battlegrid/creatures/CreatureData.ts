@@ -1,5 +1,5 @@
 import type {Position} from "core/battlegrid/Position";
-import type {Power} from "core/expressions/parser/compile_power";
+import type {Power} from "core/virtual_machine/Power";
 import type {AttributeCode} from "core/character_sheet/attributes";
 import type {SkillCode} from "core/character_sheet/skills";
 import type {Size} from "core/battlegrid/creatures/SIZES";

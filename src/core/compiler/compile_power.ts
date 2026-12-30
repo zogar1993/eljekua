@@ -33,6 +33,8 @@ import {FUNCTION_NAME} from "core/expressions/function_names";
 import {ATTACK_ROLL_RESOLUTION_MODE, type AttackRollResolutionMode} from "core/settings/AttackRollResolutionMode"
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
+import type {Power, Trigger} from "core/virtual_machine/Power";
+import {TRIGGER_INTERCEPTION, TRIGGER_TIMING} from "core/virtual_machine/Power";
 
 const PRIMARY_TARGET_LABEL = "primary_target"
 const PRIMARY_DAMAGE_LABEL = "primary_damage"
@@ -72,39 +74,6 @@ export const compile_power = (power: PowerDefinition): Power => {
 
     return result
 }
-export type Power = {
-    name: string
-    description?: string
-    type: {
-        action: ActionType
-        cooldown: "at-will" | "encounter" | "daily"
-        attack: boolean
-        traits: Array<"melee_basic_attack">
-    }
-    targeting: InstructionSelectTarget | null
-    trigger: Trigger | null
-    instructions: Array<Instruction>
-}
-
-export type Trigger = {
-    type: TriggerTiming
-    intercepts: Array<TriggerInterception>
-    conditions: Array<AstNode>
-}
-
-export const TRIGGER_TIMING = {
-    INTERRUPTION: "interruption",
-    REACTION: "reaction",
-} as const
-
-export type TriggerTiming = typeof TRIGGER_TIMING[keyof typeof TRIGGER_TIMING]
-
-export const TRIGGER_INTERCEPTION = {
-    MOVEMENT: "movement",
-    CRITICAL_HIT: "critical_hit",
-} as const
-
-export type TriggerInterception = typeof TRIGGER_INTERCEPTION[keyof typeof TRIGGER_INTERCEPTION]
 
 const create_attack_roll_params = (roll: Required<PowerDefinition>["roll"]): InstructionAttackRollParams => ({
     attack: to_ast(standardize_attack(roll.attack)),

@@ -6,7 +6,7 @@ import {create_html_element} from "web/core/utils/create_html_element";
 import {create_expression_html} from "web/core/expression/create_expression_html";
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {Creature} from "core/battlegrid/creatures/Creature";
-import type {Power} from "core/expressions/parser/compile_power";
+import type {Power} from "core/virtual_machine/Power";
 import type {Position} from "core/battlegrid/Position";
 
 type FrameElements = {
@@ -358,17 +358,6 @@ const format_creature_names = (creatures: Array<Creature>): string =>
 
 const format_positions_summary = (positions: Array<Position>): string =>
     positions.map(position => `(${position.x}, ${position.y})`).join(", ")
-
-const format_hit_status = (hit_status: HitStatus): string => {
-    switch (hit_status) {
-        case HIT_STATUS.MISS:
-            return "miss"
-        case HIT_STATUS.HIT:
-            return "hit"
-        case HIT_STATUS.CRIT:
-            return "crit"
-    }
-}
 
 const create_visual_for_instruction = (instruction: Instruction) => {
     const html_instruction = create_html_element("div", "instruction")

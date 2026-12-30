@@ -1,7 +1,5 @@
-import {
-    Power,
-    compile_power,
-} from "core/expressions/parser/compile_power";
+import type {Power} from "core/virtual_machine/Power";
+import {compile_power} from "core/compiler/compile_power";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
 import {create_creature_test_helpers} from "tests/utils/creature_test_helpers";

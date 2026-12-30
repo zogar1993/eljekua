@@ -1,4 +1,4 @@
-import {compile_power} from "core/expressions/parser/compile_power";
+import {compile_power} from "core/compiler/compile_power";
 import {create_game_events} from "core/events/GameEvents";
 import {create_game_state} from "core/game_state/GameState";
 import {create_game_queries} from "core/game_state/GameQueries";
