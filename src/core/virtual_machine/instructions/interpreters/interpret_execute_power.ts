@@ -3,7 +3,7 @@ import type {InstructionExecutePower} from "core/virtual_machine/instructions/in
 import type {Expr} from "core/virtual_machine/expressions/types";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {VMState} from "core/virtual_machine/VMState";
-import {resolve_power} from "core/virtual_machine/resolve_power";
+import {power_registry} from "core/compiler/power_registry";
 import {Power} from "core/virtual_machine/Power";
 import {cast_power_id} from "core/game_state/GameQueries";
 
@@ -39,13 +39,11 @@ const resolve_power_for_execute_instruction = ({
     vm_state: VMState
 }): Power => {
     if (instruction.power_id !== null)
-        return resolve_power({power_id: instruction.power_id})
+        return power_registry.get(instruction.power_id)
 
     const variable_label = instruction.power_variable_label
     if (variable_label === null)
         throw new Error("execute_power requires power_id or power_variable_label")
 
-    return resolve_power({
-        power_id: cast_power_id(vm_state.get_variable(variable_label)),
-    })
+    return power_registry.get(cast_power_id(vm_state.get_variable(variable_label)))
 }

@@ -6,7 +6,7 @@ import {
     cast_attack_d20_rolls,
     cast_power_id,
 } from "core/game_state/GameQueries";
-import {resolve_power} from "core/virtual_machine/resolve_power";
+import {power_registry} from "core/compiler/power_registry";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
 import type {InstructionAssessAttackHitStatus} from "core/virtual_machine/instructions/instructions";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
@@ -25,9 +25,7 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
     const d20_rolls = cast_attack_d20_rolls(vm_state.get_variable(SYSTEM_KEYWORD.ATTACK_D20_ROLLS))
     const attacker = cast_creature(vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
     const defenders = cast_creatures(vm_state.get_variable(instruction.defender_label))
-    const power = resolve_power({
-        power_id: cast_power_id(vm_state.get_variable(SYSTEM_KEYWORD.CURRENT_POWER)),
-    })
+    const power = power_registry.get(cast_power_id(vm_state.get_variable(SYSTEM_KEYWORD.CURRENT_POWER)))
     const power_name = power.name
 
     const roll_hit_statuses: Array<ExprNumberResolved> = []

@@ -6,13 +6,13 @@ import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunctio
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import type {InstructionSelectTarget} from "core/virtual_machine/instructions/instructions";
 import {assert_unreachable} from "stdlib/assert";
-import {resolve_power} from "core/virtual_machine/resolve_power";
+import {power_registry} from "core/compiler/power_registry";
 
 export const evaluate_function_targeting_type = ({node, game_state, game_queries}: EvaluateAstProps<AstNodeFunction>): ExprString => {
     assert_parameters_amount_equals(node, 1)
 
     const power_id = cast_number(game_queries.evaluate(node.parameters[0]))
-    const power = resolve_power({power_id})
+    const power = power_registry.get(power_id)
 
     return {
         type: "string",

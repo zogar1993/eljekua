@@ -5,12 +5,12 @@ import type {AstNodeFunction} from "core/expressions/parser/nodes/AstNodeFunctio
 import type {ExprBoolean} from "core/virtual_machine/expressions/types";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import {AST} from "core/virtual_machine/expressions/AST_NODE";
-import {resolve_power} from "core/virtual_machine/resolve_power";
+import {power_registry} from "core/compiler/power_registry";
 
 export const evaluate_function_can_expend_power = ({node, game_queries}: EvaluateAstProps<AstNodeFunction>): ExprBoolean => {
     assert_parameters_amount_equals(node, 1)
     const power_id = cast_number(game_queries.evaluate(node.parameters[0]))
-    const power = resolve_power({power_id})
+    const power = power_registry.get(power_id)
     const owner = cast_creature(game_queries.evaluate(AST.OWNER))
 
     return {

@@ -5,13 +5,13 @@ import type {ExprBoolean} from "core/virtual_machine/expressions/types";
 import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/asserts";
 import {get_valid_targets} from "core/battlegrid/position/get_valid_targets";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
-import {resolve_power} from "core/virtual_machine/resolve_power";
+import {power_registry} from "core/compiler/power_registry";
 
 export const evaluate_function_has_valid_targeting = ({node, game_state, game_queries}: EvaluateAstProps<AstNodeFunction>): ExprBoolean => {
     assert_parameters_amount_equals(node, 1)
     const {battle_grid} = game_state
     const power_id = cast_number(game_queries.evaluate(node.parameters[0]))
-    const power = resolve_power({power_id})
+    const power = power_registry.get(power_id)
 
     const targeting_instruction = power.instructions.find(instruction => instruction.type === INSTRUCTION_TYPE.SELECT_TARGET)
 
