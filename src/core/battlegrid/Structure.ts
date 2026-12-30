@@ -1,9 +1,9 @@
-export const STRUCTURE_KIND = {
+const STRUCTURE_KIND = {
     WALL: "wall",
     COVER: "cover",
 } as const
 
-export type StructureKind = typeof STRUCTURE_KIND[keyof typeof STRUCTURE_KIND]
+type StructureKind = typeof STRUCTURE_KIND[keyof typeof STRUCTURE_KIND]
 
 export type Structure = {
     kind: StructureKind
