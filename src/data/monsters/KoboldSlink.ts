@@ -1,8 +1,8 @@
-import type {IRCreatureRuleRestrictTargeting, PowerDefinition} from "core/types";
+import type {CreatureRuleRestrictTargetingDefinition, PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {Monster} from "data/monsters/Monster";
 
-const SLINKS_BOON: IRCreatureRuleRestrictTargeting = {
+const SLINKS_BOON: CreatureRuleRestrictTargetingDefinition = {
     type: "restrict_targeting",
     targetable_when: "$is_lower_or_equal($distance(trigger_activator, trigger_owner), $min($map(targets, x, $distance(x, trigger_activator))))",
 }

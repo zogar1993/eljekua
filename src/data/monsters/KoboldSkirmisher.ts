@@ -1,4 +1,4 @@
-import type {IRCreatureRuleGainAttackBonus, PowerDefinition} from "core/types";
+import type {CreatureRuleGainAttackBonusDefinition, PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {Monster} from "data/monsters/Monster";
 
@@ -49,7 +49,7 @@ const shifty: PowerDefinition = {
     ],
 }
 
-const mob_attack: IRCreatureRuleGainAttackBonus = {
+const mob_attack: CreatureRuleGainAttackBonusDefinition = {
     name: "Mob Attack",
     type: "gain_attack_bonus",
     value: "$count($filter_creatures($adjacent_creatures(owner), $and($is_ally(owner, filter_creature), $is_race(filter_creature, \"kobold\"))))",

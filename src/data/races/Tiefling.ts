@@ -1,6 +1,6 @@
 import {SKILLS} from "core/character_sheet/skills";
 import type {Position} from "core/battlegrid/Position";
-import type {IRCreatureRuleGainAttackBonus, IRCreatureRuleGainResistance, PowerDefinition} from "core/types";
+import type {CreatureRuleGainAttackBonusDefinition, CreatureRuleGainResistanceDefinition, PowerDefinition} from "core/types";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 import {ATTACK_ROLL_RESOLUTION_MODE} from "core/settings/AttackRollResolutionMode";
@@ -33,13 +33,13 @@ const enemy_attacks_tiefling = (attacker: string) => [
     {step: "select_hit" as const, creature: attacker, target: "tiefling", hit_status: HIT_STATUS.HIT},
 ]
 
-const tiefling_fire_resistance: IRCreatureRuleGainResistance = {
+const tiefling_fire_resistance: CreatureRuleGainResistanceDefinition = {
     type: "gain_resistance",
     value: "$add(5, $half_level(status_bearer))",
     against_damage_types: ["fire"],
 }
 
-const tiefling_bloodhunt: IRCreatureRuleGainAttackBonus = {
+const tiefling_bloodhunt: CreatureRuleGainAttackBonusDefinition = {
     type: "gain_attack_bonus",
     value: 1,
     conditions: ["$is_bloodied(defender)"],

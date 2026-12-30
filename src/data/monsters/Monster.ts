@@ -2,7 +2,7 @@ import type {Size} from "core/battlegrid/creatures/SIZES";
 import type {AttributeCode} from "core/character_sheet/attributes";
 import type {DefenseCode} from "core/character_sheet/get_creature_defense";
 import type {SkillCode} from "core/character_sheet/skills";
-import type {IRCreatureRule, PowerDefinition} from "core/types";
+import type {CreatureRuleDefinition, PowerDefinition} from "core/types";
 
 export type Monster = {
     template: string
@@ -22,5 +22,5 @@ export type Monster = {
     powers: Array<PowerDefinition>
     attributes: Record<AttributeCode, number>
     skills?: Partial<Record<SkillCode, number>>
-    constant_rules: Array<IRCreatureRule>
+    constant_rules: Array<CreatureRuleDefinition>
 }

@@ -4,7 +4,7 @@ import {compile_powers} from "core/compiler/compile_powers";
 import type {Monster} from "data/monsters/Monster";
 import {evil_ritualist} from "data/monsters/EvilRitualist";
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
-import {transform_creature_rule} from "core/expressions/parser/transform_creature_ir";
+import {compile_creature_rule} from "core/compiler/compile_creature_rule";
 import {
     compile_power
 } from "core/compiler/compile_power";
@@ -214,7 +214,7 @@ const build_monster = (
         trained_skills: overrides.trained_skills ?? [],
         skills: overrides.skills ?? monster.skills ?? {},
         archetypes: overrides.archetypes ?? monster.archetypes,
-        constant_rules: overrides.constant_rules ?? monster.constant_rules.map(transform_creature_rule),
+        constant_rules: overrides.constant_rules ?? monster.constant_rules.map(compile_creature_rule),
         languages: overrides.languages ?? monster.languages,
         powers: overrides.powers ?? monster.powers.map(compile_power),
         initiative_modifier: overrides.initiative_modifier ?? monster.initiative,

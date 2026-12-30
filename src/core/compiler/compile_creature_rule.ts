@@ -1,13 +1,9 @@
 import {to_ast} from "core/expressions/parser/to_ast";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
-import type {IRCreatureRule} from "core/types";
+import type {CreatureRuleDefinition} from "core/types";
 import {assert_unreachable} from "stdlib/assert";
 
-export const transform_creature_rule = (rule: IRCreatureRule): CreatureRule => {
-    return transform_ir_creature_rule(rule)
-}
-
-export const transform_ir_creature_rule = (rule: IRCreatureRule): CreatureRule => {
+export const compile_creature_rule = (rule: CreatureRuleDefinition): CreatureRule => {
     if (rule.type === "restrict_targeting") {
         return {
             type: "restrict_targeting",
@@ -34,5 +30,5 @@ export const transform_ir_creature_rule = (rule: IRCreatureRule): CreatureRule =
             variables: {},
         }
     }
-    return assert_unreachable(`could not transform ir creature rule '${JSON.stringify(rule)}'`)
+    return assert_unreachable(`could not compile creature rule '${JSON.stringify(rule)}'`)
 }

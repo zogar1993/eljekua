@@ -1,6 +1,6 @@
 import type {Size} from "core/battlegrid/creatures/SIZES";
 import type {SkillCode} from "core/character_sheet/skills";
-import type {IRCreatureRule, PowerDefinition} from "core/types";
+import type {CreatureRuleDefinition, PowerDefinition} from "core/types";
 import type {RaceCode} from "data/races/race_codes";
 
 export type Race = {
@@ -14,5 +14,5 @@ export type Race = {
     languages: Array<string>
     skill_bonuses: Partial<Record<SkillCode, number>>
     powers: Array<PowerDefinition>
-    constant_rules: Array<IRCreatureRule>
+    constant_rules: Array<CreatureRuleDefinition>
 }

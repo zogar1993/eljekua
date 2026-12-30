@@ -302,25 +302,25 @@ type IRTrigger = {
     conditions: Array<string>
 }
 
-export type IRCreatureRuleRestrictTargeting = {
+export type CreatureRuleRestrictTargetingDefinition = {
     type: "restrict_targeting"
     targetable_when: string
 }
 
-export type IRCreatureRuleGainResistance = {
+export type CreatureRuleGainResistanceDefinition = {
     type: "gain_resistance"
     value: string
     against_damage_types: Array<string> | null
 }
 
-export type IRCreatureRuleGainAttackBonus = {
+export type CreatureRuleGainAttackBonusDefinition = {
     type: "gain_attack_bonus"
     value: number | string
     conditions?: Array<string>
     name?: string
 }
 
-export type IRCreatureRule =
-    IRCreatureRuleGainResistance |
-    IRCreatureRuleGainAttackBonus |
-    IRCreatureRuleRestrictTargeting
+export type CreatureRuleDefinition =
+    CreatureRuleGainResistanceDefinition |
+    CreatureRuleGainAttackBonusDefinition |
+    CreatureRuleRestrictTargetingDefinition
