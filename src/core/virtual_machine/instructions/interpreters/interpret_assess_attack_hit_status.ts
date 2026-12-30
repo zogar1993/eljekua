@@ -26,7 +26,6 @@ export const interpret_assess_attack_hit_status = (props: InterpretInstructionPr
     const attacker = cast_creature(vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
     const defenders = cast_creatures(vm_state.get_variable(instruction.defender_label))
     const power = resolve_power({
-        game_state,
         power_id: cast_power_id(vm_state.get_variable(SYSTEM_KEYWORD.CURRENT_POWER)),
     })
     const power_name = power.name

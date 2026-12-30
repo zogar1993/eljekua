@@ -2,7 +2,6 @@ import type {InterpretInstructionProps} from "core/virtual_machine/instructions/
 import type {InstructionExecutePower} from "core/virtual_machine/instructions/instructions";
 import type {Expr} from "core/virtual_machine/expressions/types";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
-import {GameState} from "core/game_state/GameState";
 import {VMState} from "core/virtual_machine/VMState";
 import {resolve_power} from "core/virtual_machine/resolve_power";
 import {Power} from "core/virtual_machine/Power";
@@ -13,7 +12,7 @@ export const interpret_execute_power = ({
                                             game_state,
                                         }: InterpretInstructionProps<InstructionExecutePower>) => {
     const {vm_state} = game_state
-    const power = resolve_power_for_execute_instruction({instruction, game_state, vm_state})
+    const power = resolve_power_for_execute_instruction({instruction, vm_state})
 
     const initialization = instruction.initialization ?? []
     const variables: Record<string, Expr> = {}
@@ -33,23 +32,20 @@ export const interpret_execute_power = ({
 
 //TODO P0 this is probably wrong too
 const resolve_power_for_execute_instruction = ({
-                                                          instruction,
-                                                          game_state,
-                                                          vm_state,
-                                                      }: {
+                                                   instruction,
+                                                   vm_state,
+                                               }: {
     instruction: InstructionExecutePower
-    game_state: GameState
     vm_state: VMState
 }): Power => {
     if (instruction.power_id !== null)
-        return resolve_power({game_state, power_id: instruction.power_id})
+        return resolve_power({power_id: instruction.power_id})
 
     const variable_label = instruction.power_variable_label
     if (variable_label === null)
         throw new Error("execute_power requires power_id or power_variable_label")
 
     return resolve_power({
-        game_state,
         power_id: cast_power_id(vm_state.get_variable(variable_label)),
     })
 }

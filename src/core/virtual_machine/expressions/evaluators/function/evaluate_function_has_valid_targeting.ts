@@ -11,7 +11,7 @@ export const evaluate_function_has_valid_targeting = ({node, game_state, game_qu
     assert_parameters_amount_equals(node, 1)
     const {battle_grid} = game_state
     const power_id = cast_number(game_queries.evaluate(node.parameters[0]))
-    const power = resolve_power({game_state, power_id})
+    const power = resolve_power({power_id})
 
     const targeting_instruction = power.instructions.find(instruction => instruction.type === INSTRUCTION_TYPE.SELECT_TARGET)
 

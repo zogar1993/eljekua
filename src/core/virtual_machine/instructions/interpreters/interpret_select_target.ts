@@ -43,6 +43,11 @@ export const interpret_select_target = ({
 
     const owner = cast_creature(vm_state.get_variable(SYSTEM_KEYWORD.OWNER))
 
+    // This variable is already set when the power is short-circuited.
+    // This can happen on powers that act as replacements,
+    // like for example opportunity attacks or charges
+    if (vm_state.has_variable(instruction.target_label)) return
+
     if (attempt_to_auto_resolve_target_selection({owner, clickable, battle_grid, instruction, vm_state})) return
 
     const target_label = instruction.target_label

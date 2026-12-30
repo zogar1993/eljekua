@@ -12,7 +12,7 @@ export const evaluate_function_targeting_type = ({node, game_state, game_queries
     assert_parameters_amount_equals(node, 1)
 
     const power_id = cast_number(game_queries.evaluate(node.parameters[0]))
-    const power = resolve_power({game_state, power_id})
+    const power = resolve_power({power_id})
 
     return {
         type: "string",

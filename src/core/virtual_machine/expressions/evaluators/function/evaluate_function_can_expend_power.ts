@@ -7,10 +7,10 @@ import {assert_parameters_amount_equals} from "core/virtual_machine/expressions/
 import {AST} from "core/virtual_machine/expressions/AST_NODE";
 import {resolve_power} from "core/virtual_machine/resolve_power";
 
-export const evaluate_function_can_expend_power = ({node, game_state, game_queries}: EvaluateAstProps<AstNodeFunction>): ExprBoolean => {
+export const evaluate_function_can_expend_power = ({node, game_queries}: EvaluateAstProps<AstNodeFunction>): ExprBoolean => {
     assert_parameters_amount_equals(node, 1)
     const power_id = cast_number(game_queries.evaluate(node.parameters[0]))
-    const power = resolve_power({game_state, power_id})
+    const power = resolve_power({power_id})
     const owner = cast_creature(game_queries.evaluate(AST.OWNER))
 
     return {
