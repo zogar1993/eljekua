@@ -81,7 +81,7 @@ export const power: PowerDefinition = {
                                                                 type: INSTRUCTION_TYPE.SELECT_TARGET,
                                                                 targeting_type: "movement",
                                                                 distance: 1,
-                                                                destination_requirement: "primary_target_original_position",
+                                                                destination_requirement: "$filter(targets, target, $share_surface(target, primary_target_original_position))",
                                                                 target_label: "path_to_follow"
                                                             },
                                                             {

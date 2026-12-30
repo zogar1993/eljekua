@@ -55,16 +55,8 @@ export const get_valid_targets = ({instruction, battle_grid, game_queries, game_
                 .filter(position => !battle_grid.blocks_movement(position, {exclude: [owner]}))
 
             if (instruction.destination_requirement) {
-            //TODO this is a bit fishy, check later
                 game_state.vm_state.set_variable(SYSTEM_KEYWORD.TARGETS, {type: "positions", value: valid_targets})
-                const possibilities = cast_positions(game_queries.evaluate(instruction.destination_requirement))
-
-                const restricted: Array<Position> = []
-                for (const position of valid_targets)
-                    for (const possibility of possibilities)
-                        if (positions_share_surface(position, possibility))
-                            restricted.push(position)
-                return restricted
+                return cast_positions(game_queries.evaluate(instruction.destination_requirement))
             } else
                 return valid_targets
         }

@@ -123,6 +123,9 @@ import {
     evaluate_function_skill
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_skill";
 import {
+    evaluate_function_share_surface
+} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_share_surface";
+import {
     evaluate_function_size
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_size";
 import {
@@ -229,6 +232,8 @@ export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstP
             return evaluate_function_skill({node, game_state, game_queries})
         case FUNCTION_NAME.SIZE:
             return evaluate_function_size({node, game_state, game_queries})
+        case FUNCTION_NAME.SHARE_SURFACE:
+            return evaluate_function_share_surface({node, game_state, game_queries})
         case FUNCTION_NAME.TARGETING_TYPE:
             return evaluate_function_targeting_type({node, game_state, game_queries})
         case FUNCTION_NAME.INCLUDES:

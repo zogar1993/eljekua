@@ -45,6 +45,7 @@ export const FUNCTION_NAME = {
     POSITION: "position",
     SKILL: "skill",
     SIZE: "size",
+    SHARE_SURFACE: "share_surface",
     TARGETING_TYPE: "targeting_type",
     INCLUDES: "includes",
     UNION: "union",
