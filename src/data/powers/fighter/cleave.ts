@@ -45,6 +45,7 @@ export const power: PowerDefinition = {
                 value: "primary_damage",
                 target_label: "primary_target"
             },
+            //TODO automatically selecting when only one target is available should be an optional variable
             //TODO these instructions could be simplified to "attempt select target" or something that can be transformed at transform time
             {
                 type: INSTRUCTION_TYPE_DEFINITION.CONDITION,
