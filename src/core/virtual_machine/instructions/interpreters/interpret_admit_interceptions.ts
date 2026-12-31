@@ -15,6 +15,7 @@ import type {InstructionAdmitInterceptions} from "core/virtual_machine/instructi
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import {ACTION_TYPE} from "core/battlegrid/creatures/ActionType";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
+import {create_power_option} from "core/virtual_machine/power_option_helpers";
 
 export const interpret_admit_interceptions = ({
                                                   instruction,
@@ -29,18 +30,23 @@ export const interpret_admit_interceptions = ({
         if (!has_critical_hit) return
     }
 
+    const only_creature = instruction.interception_owner_label === undefined
+        ? undefined
+        : cast_creature(game_state.vm_state.get_variable(instruction.interception_owner_label))
+
     const eligible = get_eligible_interception_powers({
         game_state,
         game_queries,
         activator,
         kind: instruction.kind,
         timing: instruction.timing,
+        only_creature,
     })
 
     if (eligible.length === 0) return
 
     for (const {creature: interception_owner, powers} of eligible) {
-        const frame = create_interception_options_frame({activator, interception_owner, powers})
+        const frame = create_interception_options_frame({activator, interception_owner, powers, kind: instruction.kind})
         game_state.vm_state.add_scoped_instruction_frame(frame)
     }
 }
@@ -51,19 +57,22 @@ const get_eligible_interception_powers = ({
                                              activator,
                                              kind,
                                              timing,
+                                             only_creature,
                                          }: {
     game_state: GameState
     game_queries: GameQueries
     activator: Creature
     kind: InterceptionKind
     timing: InterceptionTiming
+    only_creature?: Creature
 }): Array<{ creature: Creature, powers: Array<Power> }> => {
     const {vm_state, initiative_order, creatures} = game_state
 
     vm_state.set_variable(SYSTEM_KEYWORD.TRIGGER_ACTIVATOR, {type: "creatures", value: [activator]})
 
+    const creatures_to_test = only_creature ? [only_creature] : creatures.get_all()
     const current_turn_creature = initiative_order.get_current_creature()
-    return creatures.get_all().map(creature => {
+    return creatures_to_test.map(creature => {
         vm_state.set_variable(SYSTEM_KEYWORD.TRIGGER_OWNER, {type: "creatures", value: [creature]})
         const powers = creature.data.powers.filter(power => {
             if (!power.interception) return false
@@ -80,20 +89,35 @@ const get_eligible_interception_powers = ({
 }
 
 //TODO allow possibility of disregarding whole movement
-const create_interception_options_frame = ({activator, interception_owner: creature, powers}: {
+const create_interception_options_frame = ({
+                                               activator,
+                                               interception_owner: creature,
+                                               powers,
+                                               kind,
+                                           }: {
     activator: Creature
     interception_owner: Creature
     powers: Array<Power>
+    kind: InterceptionKind
 }): { instructions: Array<Instruction>; variables: Record<string, Expr> } => {
-
     return {
         instructions: [{
             type: INSTRUCTION_TYPE.OPTIONS,
             options: [
-                ...powers.map(power => ({
-                    text: power.name,
-                    instructions: power.instructions,
-                })),
+                ...powers.map(power => kind === INTERCEPTION_KIND.ON_BEING_HIT
+                    ? create_power_option({
+                        power,
+                        creature: {type: "keyword", value: SYSTEM_KEYWORD.OWNER},
+                        action_type_cost: power.type.action,
+                        initialization: [{
+                            from_label: SYSTEM_KEYWORD.TRIGGER_ACTIVATOR,
+                            to_label: SYSTEM_KEYWORD.PRIMARY_TARGET,
+                        }],
+                    })
+                    : {
+                        text: power.name,
+                        instructions: power.instructions,
+                    }),
                 {
                     text: "Ignore",
                     instructions: []

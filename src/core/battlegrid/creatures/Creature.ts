@@ -1,11 +1,11 @@
 import type {CreatureData} from "core/battlegrid/creatures/CreatureData";
 import type {CreatureRule} from "core/battlegrid/creatures/creature_rule";
-import type {ActionType} from "core/battlegrid/creatures/ActionType";
+import {ACTION_TYPE, ActionType} from "core/battlegrid/creatures/ActionType";
 import {ACTION_TYPE_EXPENDITURE_ORDER} from "core/battlegrid/creatures/ActionType";
 import type {Power} from "core/virtual_machine/Power";
 import {StatusCollection} from "core/battlegrid/creatures/StatusCollection";
 import {remove_from_array_at_index} from "stdlib/array";
-import {assert_unreachable} from "stdlib/assert";
+import {assert_are_not_equal, assert_unreachable} from "stdlib/assert";
 import {compile_powers} from "core/compiler/compile_powers";
 import {power as walk} from "data/basic_powers/walk";
 import {power as shift} from "data/basic_powers/shift";
@@ -84,6 +84,7 @@ export const remove_creature_statuses = ({creature, type, until_creature}: {
 }
 
 export const has_creature_action_available = ({creature, action}: { creature: Creature, action: ActionType }) => {
+    if (action === ACTION_TYPE.FREE) return true
     for (const expenditure of ACTION_TYPE_EXPENDITURE_ORDER[action])
         if (creature.available_actions.some(available => available === expenditure))
             return true
@@ -91,6 +92,7 @@ export const has_creature_action_available = ({creature, action}: { creature: Cr
 }
 
 export const expend_creature_action = ({creature, action}: { creature: Creature, action: ActionType }) => {
+    if (action === ACTION_TYPE.FREE) return
     for (const expenditure of ACTION_TYPE_EXPENDITURE_ORDER[action]) {
         const index = creature.available_actions.indexOf(expenditure)
 

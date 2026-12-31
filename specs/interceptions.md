@@ -10,6 +10,7 @@ Automatic **triggers** (creature-rule `trigger_instructions`, hit-pipeline promp
 |------|----------------|
 | `movement` | `interruption` only |
 | `critical_hit` | `reaction` only |
+| `on_being_hit` | `reaction` only |
 
 Compiling a power whose interception pairs a kind with the wrong timing throws.
 
@@ -24,6 +25,12 @@ Compiling a power whose interception pairs a kind with the wrong timing throws.
 - Fires after the attacking power's other instructions resolve, including attack roll consequences.
 - Runs only when at least one attack roll in the current `hit_status` is a critical hit.
 - The activator is the attacking creature (`owner`).
+
+## On being hit reaction
+
+- Compiled into the attack hit loop as `admit_interceptions` (after automatic `on_being_hit` triggers, before that defender's hit instructions).
+- Only the creature in `interception_owner_label` is checked for matching interception powers.
+- The activator is the attacking creature (`owner` of the attack).
 
 ## Interception variables
 

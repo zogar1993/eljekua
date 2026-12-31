@@ -548,7 +548,7 @@ const transform_apply_status_ir = (status: InstructionApplyStatusDefinition["sta
     }
 }
 
-const INTERCEPTION_ACTION_TYPES = [ACTION_TYPE.IMMEDIATE, ACTION_TYPE.OPPORTUNITY, ACTION_TYPE.FREE_ATTACK] as Array<ActionType>
+const INTERCEPTION_ACTION_TYPES = [ACTION_TYPE.IMMEDIATE, ACTION_TYPE.OPPORTUNITY, ACTION_TYPE.FREE_ATTACK, ACTION_TYPE.FREE] as Array<ActionType>
 
 const validate_interception_ir = (power: PowerDefinition) => {
     const interception = power.interception
@@ -560,6 +560,9 @@ const validate_interception_ir = (power: PowerDefinition) => {
                 assert_is_type(interception, INTERCEPTION_TIMING.INTERRUPTION)
                 break
             case INTERCEPTION_KIND.CRITICAL_HIT:
+                assert_is_type(interception, INTERCEPTION_TIMING.REACTION)
+                break
+            case INTERCEPTION_KIND.ON_BEING_HIT:
                 assert_is_type(interception, INTERCEPTION_TIMING.REACTION)
                 break
         }
@@ -592,6 +595,13 @@ const transform_attack_roll_consequences = ({
             instructions_if_true: [
                 //TODO move this trigger on being hit after the hit and miss happened
                 {type: INSTRUCTION_TYPE.TRIGGER_ON_BEING_HIT, defender_label},
+                {
+                    type: INSTRUCTION_TYPE.ADMIT_INTERCEPTIONS,
+                    activator_label: SYSTEM_KEYWORD.OWNER,
+                    kind: INTERCEPTION_KIND.ON_BEING_HIT,
+                    timing: INTERCEPTION_TIMING.REACTION,
+                    interception_owner_label: defender_label,
+                },
                 ...hit,
             ],
             instructions_if_false: [

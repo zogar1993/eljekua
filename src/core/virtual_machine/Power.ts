@@ -34,6 +34,7 @@ export type InterceptionTiming = typeof INTERCEPTION_TIMING[keyof typeof INTERCE
 export const INTERCEPTION_KIND = {
     MOVEMENT: "movement",
     CRITICAL_HIT: "critical_hit",
+    ON_BEING_HIT: "on_being_hit",
 } as const
 
 export type InterceptionKind = typeof INTERCEPTION_KIND[keyof typeof INTERCEPTION_KIND]

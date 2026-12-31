@@ -90,6 +90,8 @@ export type InstructionAdmitInterceptions = {
     activator_label: string
     kind: InterceptionKind
     timing: InterceptionTiming
+    //TODO this optional label is sketchy
+    interception_owner_label?: string
 }
 
 export type InstructionWalkStep = {

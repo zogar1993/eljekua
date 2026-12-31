@@ -53,10 +53,13 @@ export const infernal_wrath: PowerDefinition = {
         cooldown: "encounter",
         attack: false,
     },
-    targeting: {
-        targeting_type: "custom",
-        targets: "trigger_activator",
-        target_type: "enemy",
+    interception: {
+        type: "reaction",
+        intercepts: ["on_being_hit"],
+        conditions: [
+            "$are_enemies(trigger_activator, trigger_owner)",
+            "$is_lower_or_equal($distance(trigger_activator, trigger_owner), 10)",
+        ],
     },
     damage: {
         lvl_1: '$add({1d6}, $max($attr_mod(owner, "int"), $attr_mod(owner, "cha")))',

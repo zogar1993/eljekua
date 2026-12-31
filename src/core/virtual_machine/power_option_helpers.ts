@@ -62,10 +62,10 @@ const create_power_option_condition = ({
             parameters: [{type: "number", value: power.id}],
         },
         ...(power.type.cooldown !== "at-will" ? [{
-            type: "function" as const,
+            type: "function",
             name: FUNCTION_NAME.CAN_EXPEND_POWER,
             parameters: [{type: "number", value: power.id}],
-        }] : []),
+        }] as const : []),
         ...(!ACTION_TYPES_WITHOUT_ACTION_POOL.includes(action_type_cost) ? [{
             type: "function" as const,
             name: FUNCTION_NAME.CAN_EXPEND_ACTION_TYPE,
