@@ -10,7 +10,6 @@ export const FUNCTION_NAME = {
     HAS_COMBAT_ADVANTAGE: "has_combat_advantage",
     IS_ALLY: "is_ally",
     IS_MONSTER_TEMPLATE: "is_monster_template",
-    HAS_ACTION_TYPE_AVAILABLE: "has_action_type_available",
     IS_LOWER_OR_EQUAL: "is_lower_or_equal",
     IS_GREATER_OR_EQUAL: "is_greater_or_equal",
     IS_LOWER: "is_lower",

@@ -214,17 +214,6 @@ describe("$half_level", () => {
     })
 })
 
-describe("$has_action_type_available", () => {
-    test("is true when the creature has the action available", () => {
-        const {evaluate_expression, create_test_creature, bind_owner} = create_expression_test_context()
-        const owner = create_test_creature({name: "owner"})
-        owner.available_actions.push("standard")
-        bind_owner(owner)
-
-        expect(cast_boolean(evaluate_expression('$has_action_type_available(owner, "standard")'))).toBe(true)
-    })
-})
-
 describe("$has_combat_advantage", () => {
     test("is true when the attacker is flanking the defender", () => {
         const {evaluate_expression, create_test_creature} = create_expression_test_context()

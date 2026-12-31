@@ -53,9 +53,6 @@ import {
     evaluate_function_is_monster_template
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_is_monster_template";
 import {
-    evaluate_function_has_action_type_available
-} from "core/virtual_machine/expressions/evaluators/function/evaluate_function_has_action_type_available";
-import {
     evaluate_function_creature_by_id
 } from "core/virtual_machine/expressions/evaluators/function/evaluate_function_creature_by_id";
 import {
@@ -151,8 +148,6 @@ export const evaluate_function = ({node, game_state, game_queries}: EvaluateAstP
             return evaluate_function_exists({node, game_state, game_queries})
         case FUNCTION_NAME.EQUIPPED:
             return evaluate_function_equipped({node, game_state, game_queries})
-        case FUNCTION_NAME.HAS_ACTION_TYPE_AVAILABLE:
-            return evaluate_function_has_action_type_available({node, game_state, game_queries})
         case FUNCTION_NAME.NOT:
             return evaluate_function_not({node, game_state, game_queries})
         case FUNCTION_NAME.NOT_EQUALS:
