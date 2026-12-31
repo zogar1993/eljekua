@@ -181,15 +181,16 @@ export type InstructionSetHitStatus = {
 export type InstructionAddPowers = {
     type: typeof INSTRUCTION_TYPE.ADD_POWERS_AS_OPTIONS,
     creature: AstNode,
-    //TODO costs should only be normal and triger
-    cost: "normal" | "opportunity" | "free_attack",
-    filter: "turn" | "melee_basic_attack"
+    filter: "turn" | "melee_basic_attack",
+    //TODO Why both add powers and execute powers have this?
+    skip_action_expenditure: boolean,
 }
 
 export type InstructionExecutePower = {
     type: typeof INSTRUCTION_TYPE.EXECUTE_POWER,
     power_id: number
     initialization?: Array<{ from_label: string, to_label: string }>,
+    skip_action_expenditure: boolean,
 }
 
 export type InstructionForceMovement = {

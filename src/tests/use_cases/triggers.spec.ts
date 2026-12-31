@@ -17,7 +17,6 @@ const ALLY_CRITICAL_HIT_REACTION: Power = compile_power({
     effect: [{
         type: INSTRUCTION_TYPE.ADD_POWERS_AS_OPTIONS,
         creature: "owner",
-        cost: "free_attack",
         filter: "melee_basic_attack",
     }],
 })

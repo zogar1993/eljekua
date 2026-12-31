@@ -17,6 +17,6 @@ export const power: PowerDefinition = {
         ],
     },
     effect: [
-        {type: INSTRUCTION_TYPE.ADD_POWERS_AS_OPTIONS, creature: "owner", cost: "opportunity", filter: "melee_basic_attack"}
+        {type: INSTRUCTION_TYPE.ADD_POWERS_AS_OPTIONS, creature: "owner", filter: "melee_basic_attack"}
     ]
 }

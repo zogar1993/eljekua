@@ -34,3 +34,5 @@ export const TURN_ACTION_TYPES: Array<ActionType> = [
     ACTION_TYPE.MOVEMENT,
     ACTION_TYPE.STANDARD
 ]
+
+export const ACTION_TYPES_WITHOUT_ACTION_POOL: Array<ActionType> = [ACTION_TYPE.FREE] as const

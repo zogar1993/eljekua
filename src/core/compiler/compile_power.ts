@@ -268,6 +268,7 @@ const transform_generic_instruction = (
                 type: INSTRUCTION_TYPE.EXECUTE_POWER,
                 power_id,
                 initialization: instruction.initialization,
+                skip_action_expenditure: true,
             }]
         }
         case "push":
@@ -307,9 +308,9 @@ const transform_generic_instruction = (
         case INSTRUCTION_TYPE.ADD_POWERS_AS_OPTIONS:
             return [{
                 type: INSTRUCTION_TYPE.ADD_POWERS_AS_OPTIONS,
-                cost: instruction.cost,
                 filter: instruction.filter,
-                creature: to_ast(instruction.creature)
+                creature: to_ast(instruction.creature),
+                skip_action_expenditure: true,
             }]
         default:
             assert_unreachable(`instruction invalid ${JSON.stringify(instruction)}`)

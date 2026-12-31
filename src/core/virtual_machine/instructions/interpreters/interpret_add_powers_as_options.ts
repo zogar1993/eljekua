@@ -19,22 +19,22 @@ export const interpret_add_powers_as_options = ({
     const filtered_powers = filter_powers({powers: creature.data.powers, filter: instruction.filter})
         .filter(power => can_creature_expend_power({creature, power}))
 
+    const {skip_action_expenditure} = instruction
+    const initialization = skip_action_expenditure ? [{
+        from_label: SYSTEM_KEYWORD.TRIGGER_ACTIVATOR,
+        to_label: SYSTEM_KEYWORD.PRIMARY_TARGET,
+    }] : []
+
     const options: Array<InstructionOptionsItem> = []
 
-    for (const power of filtered_powers) {
-        const is_opportunity_attack = instruction.cost === "opportunity"
-        const action_type_cost = instruction.cost === "normal" ? power.type.action : instruction.cost
-        const initialization = is_opportunity_attack ? [{
-            from_label: SYSTEM_KEYWORD.TRIGGER_ACTIVATOR,
-            to_label: SYSTEM_KEYWORD.PRIMARY_TARGET,
-        }] : []
-
 //TODO P0 these changes seem ugly on oportunity attack
+    for (const power of filtered_powers) {
         options.push(create_power_option({
             power,
             creature: instruction.creature,
-            action_type_cost,
+            //TODO initialization could simply be variables as it is how it is named otherwise
             initialization,
+            skip_action_expenditure,
         }))
     }
 

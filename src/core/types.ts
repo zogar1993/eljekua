@@ -175,8 +175,7 @@ export type InstructionDefinition =
  | {
     type: typeof INSTRUCTION_TYPE.ADD_POWERS_AS_OPTIONS
     creature: string,
-    cost: "normal" | "opportunity" | "free_attack",
-    filter: "turn" | "melee_basic_attack"
+    filter: "turn" | "melee_basic_attack",
  }
 
 type IRApplyStatusEffect = {
