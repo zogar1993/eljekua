@@ -61,7 +61,7 @@ const unholy_vigor: PowerDefinition = {
         cooldown: "at-will",
         attack: true,
     },
-    trigger: {
+    interception: {
         type: "reaction",
         intercepts: ["critical_hit"],
         conditions: [

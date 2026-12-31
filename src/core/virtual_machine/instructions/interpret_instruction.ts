@@ -53,8 +53,8 @@ import {
     interpret_trigger_on_being_hit
 } from "core/virtual_machine/instructions/interpreters/interpret_trigger_on_being_hit";
 import {
-    interpret_trigger_intercept
-} from "core/virtual_machine/instructions/interpreters/interpret_trigger_intercept";
+    interpret_admit_interceptions
+} from "core/virtual_machine/instructions/interpreters/interpret_admit_interceptions";
 import {interpret_set_hit_status} from "core/virtual_machine/instructions/interpreters/interpret_set_hit_status";
 
 export const interpret_instruction = (props: InterpretInstructionProps<Instruction>): void => {
@@ -76,8 +76,8 @@ export const interpret_instruction = (props: InterpretInstructionProps<Instructi
             return interpret_trigger_on_attack({...props, instruction})
         case INSTRUCTION_TYPE.TRIGGER_ON_BEING_HIT:
             return interpret_trigger_on_being_hit({...props, instruction})
-        case INSTRUCTION_TYPE.TRIGGER_INTERCEPT:
-            return interpret_trigger_intercept({...props, instruction})
+        case INSTRUCTION_TYPE.ADMIT_INTERCEPTIONS:
+            return interpret_admit_interceptions({...props, instruction})
         case INSTRUCTION_TYPE.APPLY_DAMAGE:
             return interpret_apply_damage({...props, instruction})
         case INSTRUCTION_TYPE.ADD_TEMPORARY_HIT_POINTS:

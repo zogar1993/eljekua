@@ -5,58 +5,58 @@ import {
     type Creature,
     has_creature_action_available
 } from "core/battlegrid/creatures/Creature";
-import type {Power, TriggerInterception, TriggerTiming} from "core/virtual_machine/Power";
-import {TRIGGER_INTERCEPTION} from "core/virtual_machine/Power";
+import type {Power, InterceptionKind, InterceptionTiming} from "core/virtual_machine/Power";
+import {INTERCEPTION_KIND} from "core/virtual_machine/Power";
 import type {Expr} from "core/virtual_machine/expressions/types";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {type Instruction, INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
-import type {InstructionTriggerIntercept} from "core/virtual_machine/instructions/instructions";
+import type {InstructionAdmitInterceptions} from "core/virtual_machine/instructions/instructions";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import {ACTION_TYPE} from "core/battlegrid/creatures/ActionType";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 
-export const interpret_trigger_intercept = ({
-                                                 instruction,
-                                                 game_state,
-                                                 game_queries,
-                                             }: InterpretInstructionProps<InstructionTriggerIntercept>) => {
+export const interpret_admit_interceptions = ({
+                                                  instruction,
+                                                  game_state,
+                                                  game_queries,
+                                              }: InterpretInstructionProps<InstructionAdmitInterceptions>) => {
     const activator = cast_creature(game_state.vm_state.get_variable(instruction.activator_label))
 
-    if (instruction.intercept === TRIGGER_INTERCEPTION.CRITICAL_HIT) {
+    if (instruction.kind === INTERCEPTION_KIND.CRITICAL_HIT) {
         const hit_statuses = cast_numbers_resolved(game_state.vm_state.get_variable(SYSTEM_KEYWORD.HIT_STATUS_VALUES))
         const has_critical_hit = hit_statuses.some(hit_status => hit_status.value === HIT_STATUS.CRIT)
         if (!has_critical_hit) return
     }
 
-    const potential_triggers = get_potential_triggers({
+    const eligible = get_eligible_interception_powers({
         game_state,
         game_queries,
         activator,
-        intercept: instruction.intercept,
+        kind: instruction.kind,
         timing: instruction.timing,
     })
 
-    if (potential_triggers.length === 0) return
+    if (eligible.length === 0) return
 
-    for (const {creature: trigger_owner, powers} of potential_triggers) {
-        const frame = create_trigger_frame({activator, trigger_owner, powers})
+    for (const {creature: interception_owner, powers} of eligible) {
+        const frame = create_interception_options_frame({activator, interception_owner, powers})
         game_state.vm_state.add_scoped_instruction_frame(frame)
     }
 }
 
-const get_potential_triggers = ({
-                                    game_state,
-                                    game_queries,
-                                    activator,
-                                    intercept,
-                                    timing,
-                                }: {
+const get_eligible_interception_powers = ({
+                                             game_state,
+                                             game_queries,
+                                             activator,
+                                             kind,
+                                             timing,
+                                         }: {
     game_state: GameState
     game_queries: GameQueries
     activator: Creature
-    intercept: TriggerInterception
-    timing: TriggerTiming
+    kind: InterceptionKind
+    timing: InterceptionTiming
 }): Array<{ creature: Creature, powers: Array<Power> }> => {
     const {vm_state, initiative_order, creatures} = game_state
 
@@ -66,13 +66,13 @@ const get_potential_triggers = ({
     return creatures.get_all().map(creature => {
         vm_state.set_variable(SYSTEM_KEYWORD.TRIGGER_OWNER, {type: "creatures", value: [creature]})
         const powers = creature.data.powers.filter(power => {
-            if (!power.trigger) return false
-            if (!power.trigger.intercepts.includes(intercept)) return false
-            if (power.trigger.type !== timing) return false
+            if (!power.interception) return false
+            if (!power.interception.intercepts.includes(kind)) return false
+            if (power.interception.type !== timing) return false
             if (!can_use_power_on_own_turn(power) && creature === current_turn_creature) return false
             if (!has_creature_action_available({creature, action: power.type.action})) return false
             if (!can_creature_expend_power({creature, power})) return false
-            return power.trigger.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))
+            return power.interception.conditions.every(condition => cast_boolean(game_queries.evaluate(condition)))
         })
         return {creature, powers}
     })
@@ -80,9 +80,9 @@ const get_potential_triggers = ({
 }
 
 //TODO allow possibility of disregarding whole movement
-const create_trigger_frame = ({activator, trigger_owner: creature, powers}: {
+const create_interception_options_frame = ({activator, interception_owner: creature, powers}: {
     activator: Creature
-    trigger_owner: Creature
+    interception_owner: Creature
     powers: Array<Power>
 }): { instructions: Array<Instruction>; variables: Record<string, Expr> } => {
 

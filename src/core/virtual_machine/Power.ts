@@ -14,26 +14,26 @@ export type Power = {
         traits: Array<"melee_basic_attack">
     }
     targeting: InstructionSelectTarget | null
-    trigger: Trigger | null
+    interception: Interception | null
     instructions: Array<Instruction>
 }
 
-export type Trigger = {
-    type: TriggerTiming
-    intercepts: Array<TriggerInterception>
+export type Interception = {
+    type: InterceptionTiming
+    intercepts: Array<InterceptionKind>
     conditions: Array<AstNode>
 }
 
-export const TRIGGER_TIMING = {
+export const INTERCEPTION_TIMING = {
     INTERRUPTION: "interruption",
     REACTION: "reaction",
 } as const
 
-export type TriggerTiming = typeof TRIGGER_TIMING[keyof typeof TRIGGER_TIMING]
+export type InterceptionTiming = typeof INTERCEPTION_TIMING[keyof typeof INTERCEPTION_TIMING]
 
-export const TRIGGER_INTERCEPTION = {
+export const INTERCEPTION_KIND = {
     MOVEMENT: "movement",
     CRITICAL_HIT: "critical_hit",
 } as const
 
-export type TriggerInterception = typeof TRIGGER_INTERCEPTION[keyof typeof TRIGGER_INTERCEPTION]
+export type InterceptionKind = typeof INTERCEPTION_KIND[keyof typeof INTERCEPTION_KIND]

@@ -9,8 +9,8 @@ import type {InteractionType} from "core/interactions/Interactions";
 import type {AttackRollResolutionMode} from "core/settings/AttackRollResolutionMode";
 import {INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {
-    TriggerInterception,
-    TriggerTiming
+    InterceptionKind,
+    InterceptionTiming
 } from "core/virtual_machine/Power";
 
 export const INSTRUCTION_TYPE_DEFINITION = {
@@ -40,7 +40,7 @@ export type PowerDefinition = {
     prerequisites?: Array<string>,
     damage?: PowerDamageDefinition
     targeting?: Targeting,
-    trigger?: IRTrigger,
+    interception?: IRInterception,
     roll?: {
         attack: string
         defense: DefenseCode
@@ -296,9 +296,9 @@ type InstructionSelectTargetCustomDefinition = {
     target_type: IRCreatureTargetType
 }
 
-type IRTrigger = {
-    type: TriggerTiming
-    intercepts: Array<TriggerInterception>
+type IRInterception = {
+    type: InterceptionTiming
+    intercepts: Array<InterceptionKind>
     conditions: Array<string>
 }
 

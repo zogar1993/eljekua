@@ -33,8 +33,8 @@ import {FUNCTION_NAME} from "core/expressions/function_names";
 import {ATTACK_ROLL_RESOLUTION_MODE, type AttackRollResolutionMode} from "core/settings/AttackRollResolutionMode"
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
-import type {Power, Trigger} from "core/virtual_machine/Power";
-import {TRIGGER_INTERCEPTION, TRIGGER_TIMING} from "core/virtual_machine/Power";
+import type {Power, Interception} from "core/virtual_machine/Power";
+import {INTERCEPTION_KIND, INTERCEPTION_TIMING} from "core/virtual_machine/Power";
 import {power_registry} from "core/compiler/power_registry";
 
 const PRIMARY_TARGET_LABEL = "primary_target"
@@ -53,18 +53,18 @@ export const compile_power = (power: PowerDefinition): Power => {
 
     assert(!(TURN_ACTION_TYPES.includes(power.type.action) && power.targeting === undefined), () => `Power '${power.name}' does not have a targeting defined despite being a turn action`)
 
-    assert(!(power.type.action === "opportunity" && power.trigger === undefined), () => `Power '${power.name}' does not have a trigger defined despite being an opportunity action`)
+    assert(!(power.type.action === "opportunity" && power.interception === undefined), () => `Power '${power.name}' does not have an interception defined despite being an opportunity action`)
 
-    if (power.trigger) {
-        assert_is_included(power.type.action, TRIGGER_ACTION_TYPES)
-        validate_trigger_ir(power)
+    if (power.interception) {
+        assert_is_included(power.type.action, INTERCEPTION_ACTION_TYPES)
+        validate_interception_ir(power)
     }
 
     const registered = power_registry.register({
         name: power.name,
         description: power.description,
         targeting: power.targeting ? transform_select_target_ir(power.targeting, attack_roll_params) : null,
-        trigger: power.trigger ? transform_trigger(power.trigger) : null,
+        interception: power.interception ? transform_interception(power.interception) : null,
         type: {
             ...power.type,
             cooldown,
@@ -135,10 +135,10 @@ const transform_primary_roll = (roll: Required<PowerDefinition>["roll"]): Array<
         ...before_attack_roll_consequences,
         ...attack_roll_consequences,
         {
-            type: INSTRUCTION_TYPE.TRIGGER_INTERCEPT,
+            type: INSTRUCTION_TYPE.ADMIT_INTERCEPTIONS,
             activator_label: SYSTEM_KEYWORD.OWNER,
-            intercept: TRIGGER_INTERCEPTION.CRITICAL_HIT,
-            timing: TRIGGER_TIMING.REACTION,
+            kind: INTERCEPTION_KIND.CRITICAL_HIT,
+            timing: INTERCEPTION_TIMING.REACTION,
         },
     ]
 }
@@ -356,15 +356,15 @@ const transform_primary_damage = (damage: NonNullable<PowerDefinition["damage"]>
     }) : below_lvl_21_block
 }
 
-const transform_trigger = (trigger: NonNullable<PowerDefinition["trigger"]>): Trigger => {
-    const conditions = trigger.conditions.map(x => to_ast(x))
+const transform_interception = (interception: NonNullable<PowerDefinition["interception"]>): Interception => {
+    const conditions = interception.conditions.map(x => to_ast(x))
 
     for (const condition of conditions)
         assert_ast_does_not_contain_keywords(condition, [SYSTEM_KEYWORD.OWNER])
 
     return {
-        type: trigger.type,
-        intercepts: trigger.intercepts,
+        type: interception.type,
+        intercepts: interception.intercepts,
         conditions
     }
 }
@@ -548,19 +548,19 @@ const transform_apply_status_ir = (status: InstructionApplyStatusDefinition["sta
     }
 }
 
-const TRIGGER_ACTION_TYPES = [ACTION_TYPE.IMMEDIATE, ACTION_TYPE.OPPORTUNITY, ACTION_TYPE.FREE_ATTACK] as Array<ActionType>
+const INTERCEPTION_ACTION_TYPES = [ACTION_TYPE.IMMEDIATE, ACTION_TYPE.OPPORTUNITY, ACTION_TYPE.FREE_ATTACK] as Array<ActionType>
 
-const validate_trigger_ir = (power: PowerDefinition) => {
-    const trigger = power.trigger
-    if (trigger === undefined) return
+const validate_interception_ir = (power: PowerDefinition) => {
+    const interception = power.interception
+    if (interception === undefined) return
 
-    for (const intercept of trigger.intercepts) {
-        switch (intercept) {
-            case TRIGGER_INTERCEPTION.MOVEMENT:
-                assert_is_type(trigger, TRIGGER_TIMING.INTERRUPTION)
+    for (const kind of interception.intercepts) {
+        switch (kind) {
+            case INTERCEPTION_KIND.MOVEMENT:
+                assert_is_type(interception, INTERCEPTION_TIMING.INTERRUPTION)
                 break
-            case TRIGGER_INTERCEPTION.CRITICAL_HIT:
-                assert_is_type(trigger, TRIGGER_TIMING.REACTION)
+            case INTERCEPTION_KIND.CRITICAL_HIT:
+                assert_is_type(interception, INTERCEPTION_TIMING.REACTION)
                 break
         }
     }
@@ -652,10 +652,10 @@ const transform_walk = ({target_label, destination_label}: {
             condition: to_ast(`$is_greater($count(${destination_label}), 1)`),
         },
         {
-            type: INSTRUCTION_TYPE.TRIGGER_INTERCEPT,
+            type: INSTRUCTION_TYPE.ADMIT_INTERCEPTIONS,
             activator_label: target_label,
-            intercept: TRIGGER_INTERCEPTION.MOVEMENT,
-            timing: TRIGGER_TIMING.INTERRUPTION,
+            kind: INTERCEPTION_KIND.MOVEMENT,
+            timing: INTERCEPTION_TIMING.INTERRUPTION,
         },
         {
             type: INSTRUCTION_TYPE.WALK_STEP,

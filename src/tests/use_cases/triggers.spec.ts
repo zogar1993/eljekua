@@ -9,7 +9,7 @@ import {create_test_game} from "tests/utils/create_test_game";
 const ALLY_CRITICAL_HIT_REACTION: Power = compile_power({
     name: "Critical Hit Reaction",
     type: {action: "free_attack", cooldown: "at-will", attack: true},
-    trigger: {
+    interception: {
         type: "reaction",
         intercepts: ["critical_hit"],
         conditions: ["$is_ally(trigger_activator, trigger_owner)"],
@@ -37,12 +37,12 @@ const MELEE_ATTACK: Power = compile_power({
     },
 })
 
-describe("trigger transform validation", () => {
-    test("throws when a movement trigger uses reaction timing", () => {
+describe("interception transform validation", () => {
+    test("throws when a movement interception uses reaction timing", () => {
         expect(() => compile_power({
-            name: "Invalid Movement Trigger",
+            name: "Invalid Movement Interception",
             type: {action: "opportunity", cooldown: "at-will", attack: true},
-            trigger: {
+            interception: {
                 type: "reaction",
                 intercepts: ["movement"],
                 conditions: [],
@@ -51,11 +51,11 @@ describe("trigger transform validation", () => {
         })).toThrow(/Expected type 'interruption', got 'reaction'/)
     })
 
-    test("throws when a critical hit trigger uses interruption timing", () => {
+    test("throws when a critical hit interception uses interruption timing", () => {
         expect(() => compile_power({
-            name: "Invalid Critical Hit Trigger",
+            name: "Invalid Critical Hit Interception",
             type: {action: "free_attack", cooldown: "at-will", attack: true},
-            trigger: {
+            interception: {
                 type: "interruption",
                 intercepts: ["critical_hit"],
                 conditions: [],
@@ -64,7 +64,7 @@ describe("trigger transform validation", () => {
         })).toThrow(/Expected type 'reaction', got 'interruption'/)
     })
 
-    test("places critical hit reaction triggers after attack roll consequences", () => {
+    test("admits critical hit reactions after attack roll consequences", () => {
         const attack = compile_power({
             name: "Attack",
             type: {action: "standard", cooldown: "at-will", attack: true},
@@ -84,23 +84,23 @@ describe("trigger transform validation", () => {
             instruction => instruction.type === INSTRUCTION_TYPE.SAVE_NUMBER_AS_RESOLVED
                 && instruction.label === "hit_status_index",
         )
-        const trigger_index = attack.instructions.findIndex(
-            instruction => instruction.type === INSTRUCTION_TYPE.TRIGGER_INTERCEPT,
+        const admit_index = attack.instructions.findIndex(
+            instruction => instruction.type === INSTRUCTION_TYPE.ADMIT_INTERCEPTIONS,
         )
 
         expect(loop_index).toBeGreaterThanOrEqual(0)
-        expect(trigger_index).toBeGreaterThan(loop_index)
+        expect(admit_index).toBeGreaterThan(loop_index)
         expect(attack.instructions.some(instruction => instruction.type === INSTRUCTION_TYPE.TRIGGER_ON_BEING_HIT)).toBe(true)
-        expect(attack.instructions[trigger_index]).toEqual({
-            type: INSTRUCTION_TYPE.TRIGGER_INTERCEPT,
+        expect(attack.instructions[admit_index]).toEqual({
+            type: INSTRUCTION_TYPE.ADMIT_INTERCEPTIONS,
             activator_label: "owner",
-            intercept: "critical_hit",
+            kind: "critical_hit",
             timing: "reaction",
         })
     })
 })
 
-describe("movement interruption triggers", () => {
+describe("movement interruption interceptions", () => {
     const test_game = create_test_game({attack_roll_resolution: ATTACK_ROLL_RESOLUTION_MODE.HIT_STATUS})
     const {given_a_creature_is_created, given_creature, when_creature, then_creature} = create_creature_test_helpers({...test_game})
 
@@ -126,7 +126,7 @@ describe("movement interruption triggers", () => {
     })
 })
 
-describe("critical hit reaction triggers", () => {
+describe("critical hit reaction interceptions", () => {
     let test_game: ReturnType<typeof create_test_game>
     let available_interaction: ReturnType<typeof create_test_game>["game_state"]["available_interaction"]
     let given_a_creature_is_created: ReturnType<typeof create_creature_test_helpers>["given_a_creature_is_created"]

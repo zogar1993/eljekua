@@ -1,7 +1,7 @@
 import type {AstNode} from "core/expressions/parser/nodes/AstNode";
 import type {
-    TriggerInterception,
-    TriggerTiming,
+    InterceptionKind,
+    InterceptionTiming,
 } from "core/virtual_machine/Power";
 import type {CreatureRuleTrigger} from "core/battlegrid/creatures/creature_rule";
 import type {DefenseCode} from "core/character_sheet/get_creature_defense";
@@ -17,7 +17,7 @@ export const INSTRUCTION_TYPE = {
     //TODO check if we can model triggers better, particularly those that are ad hoc, not the immediate or interrupts
     TRIGGER_ON_ATTACK_CONSEQUENCE: "trigger_on_attack_consequence",
     TRIGGER_ON_BEING_HIT: "trigger_on_being_hit",
-    TRIGGER_INTERCEPT: "trigger_intercept",
+    ADMIT_INTERCEPTIONS: "admit_interceptions",
     WALK_STEP: "walk_step",
     APPLY_DAMAGE: "apply_damage",
     ADD_TEMPORARY_HIT_POINTS: "add_temporary_hit_points",
@@ -85,11 +85,11 @@ export type InstructionTriggerOnBeingHit = {
     defender_label: string
 }
 
-export type InstructionTriggerIntercept = {
-    type: typeof INSTRUCTION_TYPE.TRIGGER_INTERCEPT
+export type InstructionAdmitInterceptions = {
+    type: typeof INSTRUCTION_TYPE.ADMIT_INTERCEPTIONS
     activator_label: string
-    intercept: TriggerInterception
-    timing: TriggerTiming
+    kind: InterceptionKind
+    timing: InterceptionTiming
 }
 
 export type InstructionWalkStep = {
@@ -274,7 +274,7 @@ export type Instruction =
     InstructionRaiseAttackMiss |
     InstructionTriggerOnAttackConsequence |
     InstructionTriggerOnBeingHit |
-    InstructionTriggerIntercept
+    InstructionAdmitInterceptions
 
 
 export type InstructionSelectTarget =

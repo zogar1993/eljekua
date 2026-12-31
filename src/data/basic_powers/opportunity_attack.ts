@@ -8,7 +8,7 @@ export const power: PowerDefinition = {
         cooldown: "at-will",
         attack: true,
     },
-    trigger: {
+    interception: {
         type: "interruption",
         intercepts: ["movement"],
         conditions: [
