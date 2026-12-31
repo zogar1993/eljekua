@@ -23,6 +23,7 @@ export const power: PowerDefinition = {
         defense: "will",
         hit: [
             {
+                //TODO there may be a cleaner way to do this without arbitrary power names
                 type: INSTRUCTION_TYPE.SAVE_VARIABLE,
                 label: "cause_fear__forced_movement",
                 power: {
