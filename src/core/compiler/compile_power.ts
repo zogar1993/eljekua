@@ -135,7 +135,7 @@ const transform_primary_roll = (roll: Required<PowerDefinition>["roll"]): Array<
         ...before_attack_roll_consequences,
         ...attack_roll_consequences,
         {
-            type: INSTRUCTION_TYPE.TRIGGER_INTERVENTION,
+            type: INSTRUCTION_TYPE.TRIGGER_INTERCEPT,
             activator_label: SYSTEM_KEYWORD.OWNER,
             intercept: TRIGGER_INTERCEPTION.CRITICAL_HIT,
             timing: TRIGGER_TIMING.REACTION,
@@ -652,7 +652,7 @@ const transform_walk = ({target_label, destination_label}: {
             condition: to_ast(`$is_greater($count(${destination_label}), 1)`),
         },
         {
-            type: INSTRUCTION_TYPE.TRIGGER_INTERVENTION,
+            type: INSTRUCTION_TYPE.TRIGGER_INTERCEPT,
             activator_label: target_label,
             intercept: TRIGGER_INTERCEPTION.MOVEMENT,
             timing: TRIGGER_TIMING.INTERRUPTION,

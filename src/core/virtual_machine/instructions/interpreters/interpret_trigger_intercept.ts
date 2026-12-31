@@ -11,16 +11,16 @@ import type {Expr} from "core/virtual_machine/expressions/types";
 import {SYSTEM_KEYWORD} from "core/virtual_machine/expressions/AST_NODE";
 import {type Instruction, INSTRUCTION_TYPE} from "core/virtual_machine/instructions/instructions";
 import type {InterpretInstructionProps} from "core/virtual_machine/instructions/InterpretInstructionProps";
-import type {InstructionTriggerIntervention} from "core/virtual_machine/instructions/instructions";
+import type {InstructionTriggerIntercept} from "core/virtual_machine/instructions/instructions";
 import type {ActionType} from "core/battlegrid/creatures/ActionType";
 import {ACTION_TYPE} from "core/battlegrid/creatures/ActionType";
 import {HIT_STATUS} from "core/virtual_machine/expressions/constants/HitStatus";
 
-export const interpret_trigger_intervention = ({
-                                                   instruction,
-                                                   game_state,
-                                                   game_queries,
-                                               }: InterpretInstructionProps<InstructionTriggerIntervention>) => {
+export const interpret_trigger_intercept = ({
+                                                 instruction,
+                                                 game_state,
+                                                 game_queries,
+                                             }: InterpretInstructionProps<InstructionTriggerIntercept>) => {
     const activator = cast_creature(game_state.vm_state.get_variable(instruction.activator_label))
 
     if (instruction.intercept === TRIGGER_INTERCEPTION.CRITICAL_HIT) {

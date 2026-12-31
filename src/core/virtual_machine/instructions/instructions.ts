@@ -17,7 +17,7 @@ export const INSTRUCTION_TYPE = {
     //TODO check if we can model triggers better, particularly those that are ad hoc, not the immediate or interrupts
     TRIGGER_ON_ATTACK_CONSEQUENCE: "trigger_on_attack_consequence",
     TRIGGER_ON_BEING_HIT: "trigger_on_being_hit",
-    TRIGGER_INTERVENTION: "trigger_intervention",
+    TRIGGER_INTERCEPT: "trigger_intercept",
     WALK_STEP: "walk_step",
     APPLY_DAMAGE: "apply_damage",
     ADD_TEMPORARY_HIT_POINTS: "add_temporary_hit_points",
@@ -85,8 +85,8 @@ export type InstructionTriggerOnBeingHit = {
     defender_label: string
 }
 
-export type InstructionTriggerIntervention = {
-    type: typeof INSTRUCTION_TYPE.TRIGGER_INTERVENTION
+export type InstructionTriggerIntercept = {
+    type: typeof INSTRUCTION_TYPE.TRIGGER_INTERCEPT
     activator_label: string
     intercept: TriggerInterception
     timing: TriggerTiming
@@ -274,7 +274,7 @@ export type Instruction =
     InstructionRaiseAttackMiss |
     InstructionTriggerOnAttackConsequence |
     InstructionTriggerOnBeingHit |
-    InstructionTriggerIntervention
+    InstructionTriggerIntercept
 
 
 export type InstructionSelectTarget =
